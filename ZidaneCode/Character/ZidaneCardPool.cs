@@ -16,9 +16,9 @@ public class ZidaneCardPool : CustomCardPoolModel
     They are applied as a shader onto an already colored image,
     so it may take some experimentation to find a color you like.
     Generally they should be values between 0 and 1. */
-    public override float H => 0.33f; //Hue; changes the color.
-    public override float S => 0.7f; //Saturation
-    public override float V => 0.9f; //Brightness
+    public override float H => 0.55f;
+    public override float S => 0.65f;
+    public override float V => 0.65f;
 
     //Alternatively, leave these values at 1 and provide a custom frame image.
     /*public override Texture2D CustomFrame(CustomCardModel card)
@@ -28,7 +28,7 @@ public class ZidaneCardPool : CustomCardPoolModel
     }*/
 
     //Color of small card icons
-    public override Color DeckEntryCardColor => new("6fa64a");
+    public override Color DeckEntryCardColor => new("3a859a");
 
     public override bool IsColorless => false;
 }

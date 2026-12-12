@@ -1,7 +1,9 @@
 using System.Reflection;
+using BaseLib.Config;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using Zidane.ZidaneCode.Extensions;
 
 namespace Zidane.ZidaneCode;
 
@@ -20,5 +22,9 @@ public partial class MainFile : Node
         var assembly = Assembly.GetExecutingAssembly();
         Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(assembly);
         harmony.PatchAll();
+        
+        ModConfigRegistry.Register(
+            ModId,
+            new ZidaneConfig());
     }
 }

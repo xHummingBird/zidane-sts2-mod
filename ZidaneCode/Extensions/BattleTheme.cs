@@ -1,0 +1,800 @@
+﻿using System;
+using BaseLib.Utils;
+using Godot;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Audio;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
+
+namespace Zidane.ZidaneCode.Extensions;
+
+public static class BattleTheme
+{
+    // ============================================================
+    // CONFIGURATION
+    // ============================================================
+
+    private const string MusicBus =
+        "bus:/master/music";
+
+    private const float MusicVolume = 0f;
+    private const float FanfareVolume = 0f;
+    private const float GameOverVolume = 0f;
+
+    // ============================================================
+    // MUSIC TRACK
+    // ============================================================
+
+    private sealed record MusicTrack(
+        string Path,
+        float VolumeDb = 0f
+    );
+
+    // ============================================================
+    // STATE
+    // ============================================================
+
+    private static bool _vanillaMusicMuted;
+    private static float _savedMusicBusVolume = 1f;
+
+    private static AudioStreamPlayer? _battlePlayer;
+    private static AudioStreamPlayer? _fanfarePlayer;
+    private static AudioStreamPlayer? _gameOverPlayer;
+
+    private static float _currentBattleVolumeDb = MusicVolume;
+    private static float _currentFanfareVolumeDb = FanfareVolume;
+    private static float _currentGameOverVolumeDb = GameOverVolume;
+
+    public static bool IsBattleThemeActive =>
+        _vanillaMusicMuted;
+
+    // ============================================================
+    // VICTORY / GAME OVER
+    // ============================================================
+
+    private static readonly MusicTrack VictoryFanfare =
+        new(
+            "res://Zidane/music/119 Fanfare.mp3",
+            5f
+        );
+
+    private static readonly MusicTrack VictoryFanfareShort =
+        new(
+            "res://Zidane/music/119 Fanfare.mp3",
+            5f
+        );
+
+    private static readonly MusicTrack GameOverTheme =
+        new(
+            "res://Zidane/music/122 Game Over.mp3",
+            5f
+        );
+
+    // ============================================================
+    // NORMAL
+    // ============================================================
+
+    private static readonly MusicTrack[] Act1Normal =
+    [
+        new(
+            "res://Zidane/music/B09_01.mp3",
+            -8f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act2Normal =
+    [
+        new(
+            "res://Zidane/music/109 Battle.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/211 Blitz Off.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/106 Hurry!!.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/308 Pursuit.mp3",
+            0f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act3Normal =
+    [
+        new(
+            "res://Zidane/music/109 Battle.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/211 Blitz Off.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/106 Hurry!!.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/308 Pursuit.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/314 Assault.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/408 Someday the Dream Will End.mp3",
+            0f
+        )
+    ];
+
+    // ============================================================
+    // ELITE
+    // ============================================================
+
+    private static readonly MusicTrack[] Act1Elite =
+    [
+        new(
+            "res://Zidane/music/106 Hurry!!.mp3",
+            0f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act2Elite =
+    [
+        new(
+            "res://Zidane/music/106 Hurry!!.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/116 Enemy Attack.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/310 Crisis.mp3",
+            0f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act3Elite =
+    [
+        new(
+            "res://Zidane/music/106 Hurry!!.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/116 Enemy Attack.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/310 Crisis.mp3",
+            0f
+        )
+    ];
+
+    // ============================================================
+    // BOSS
+    // ============================================================
+
+    private static readonly MusicTrack[] Act1Boss =
+    [
+        new(
+            "res://Zidane/music/116 Enemy Attack.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/310 Crisis.mp3",
+            0f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act2Boss =
+    [
+        new(
+            "res://Zidane/music/410 Challenge.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/415 Seymour Battle.mp3",
+            0f
+        )
+    ];
+
+    private static readonly MusicTrack[] Act3Boss =
+    [
+        new(
+            "res://Zidane/music/105b Other World (Alternate 2).mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/417 Aeon Battle.mp3",
+            0f
+        ),
+
+        new(
+            "res://Zidane/music/418 Decisive Battle.mp3",
+            0f
+        )
+    ];
+
+    // ============================================================
+    // VANILLA MUSIC CONTROL
+    // ============================================================
+
+    public static void StopVanillaMusicOnly()
+    {
+        var controller =
+            NRunMusicController.Instance;
+
+        if (controller == null)
+            return;
+
+        var proxy = AccessTools.Field(
+                typeof(NRunMusicController),
+                "_proxy")
+            .GetValue(controller) as Node;
+
+        proxy?.Call("stop_music");
+    }
+
+    public static void ResumeVanillaMusic()
+    {
+        var controller =
+            NRunMusicController.Instance;
+
+        if (controller == null)
+            return;
+
+        var proxy = AccessTools.Field(
+                typeof(NRunMusicController),
+                "_proxy")
+            .GetValue(controller) as Node;
+
+        string? currentTrack =
+            AccessTools.Field(
+                    typeof(NRunMusicController),
+                    "_currentTrack")
+                .GetValue(controller) as string;
+
+        proxy?.Call("stop_music");
+
+        if (!string.IsNullOrEmpty(currentTrack))
+        {
+            proxy?.Call(
+                "update_music",
+                currentTrack);
+
+            proxy?.Call(
+                "update_global_parameter",
+                "Progress",
+                7);
+        }
+    }
+
+    public static void RestoreVanillaMusic()
+    {
+        if (!_vanillaMusicMuted)
+            return;
+
+        if (FmodAudio.BusExists(MusicBus))
+        {
+            float currentBgmVolume =
+                SaveManager.Instance?
+                    .SettingsSave?
+                    .VolumeBgm
+                ?? _savedMusicBusVolume;
+
+            FmodAudio.SetBusVolume(
+                MusicBus,
+                currentBgmVolume);
+
+            GD.Print(
+                $"Restored STS2 music bus to " +
+                $"{currentBgmVolume}");
+        }
+
+        _vanillaMusicMuted = false;
+    }
+
+    // ============================================================
+    // VOLUME
+    // ============================================================
+
+    private static float ScaleDbByBgmSetting(
+        float baseVolumeDb)
+    {
+        float bgmSetting =
+            SaveManager.Instance?
+                .SettingsSave?
+                .VolumeBgm
+            ?? 1f;
+
+        if (bgmSetting <= 0f)
+            return -80f;
+
+        float linearVolume =
+            Mathf.DbToLinear(baseVolumeDb);
+
+        linearVolume *= bgmSetting;
+
+        return Mathf.LinearToDb(
+            Math.Max(
+                linearVolume,
+                0.0001f));
+    }
+
+    public static void RefreshCustomMusicVolumes()
+    {
+        SetPlayerVolume(
+            _battlePlayer,
+            _currentBattleVolumeDb);
+
+        SetPlayerVolume(
+            _fanfarePlayer,
+            _currentFanfareVolumeDb);
+
+        SetPlayerVolume(
+            _gameOverPlayer,
+            _currentGameOverVolumeDb);
+    }
+
+    private static void SetPlayerVolume(
+        AudioStreamPlayer? player,
+        float baseVolumeDb)
+    {
+        if (player == null)
+            return;
+
+        if (!GodotObject.IsInstanceValid(player))
+            return;
+
+        player.VolumeDb =
+            ScaleDbByBgmSetting(
+                baseVolumeDb);
+    }
+
+    // ============================================================
+    // BATTLE MUSIC
+    // ============================================================
+
+    public static void Play(
+        ulong netId,
+        int actIndex,
+        RoomType roomType)
+    {
+        if (!ZidaneConfig.EnableCustomBattleMusic)
+            return;
+
+        if (!IsLocalPlayer(netId))
+            return;
+
+        StopBattleMusic();
+        StopFanfare();
+        StopGameOverMusic();
+
+        StopVanillaMusicOnly();
+
+        MusicTrack[] pool =
+            GetPool(actIndex, roomType);
+
+        if (pool.Length == 0)
+        {
+            ResumeVanillaMusic();
+            return;
+        }
+
+        MusicTrack track =
+            pool[Random.Shared.Next(pool.Length)];
+
+        AudioStream? stream =
+            GD.Load<AudioStream>(track.Path);
+
+        if (stream == null)
+        {
+            GD.PrintErr(
+                $"Failed to load Zidane battle music: " +
+                $"{track.Path}");
+
+            ResumeVanillaMusic();
+            return;
+        }
+
+        if (stream is AudioStreamMP3 mp3)
+        {
+            mp3.Loop = true;
+        }
+
+        _currentBattleVolumeDb =
+            MusicVolume + track.VolumeDb;
+
+        var player = new AudioStreamPlayer
+        {
+            Name = "ZidaneBattleMusic",
+
+            Stream = stream,
+
+            Bus = "Master",
+
+            VolumeDb =
+                ScaleDbByBgmSetting(
+                    _currentBattleVolumeDb)
+        };
+
+        _battlePlayer = player;
+
+        player.Finished += () =>
+        {
+            if (ReferenceEquals(
+                    _battlePlayer,
+                    player))
+            {
+                _battlePlayer = null;
+            }
+
+            if (GodotObject.IsInstanceValid(player))
+            {
+                player.QueueFree();
+            }
+        };
+
+        Node? parent = NRun.Instance;
+
+        if (parent == null)
+            parent = NGame.Instance;
+
+        if (parent == null)
+        {
+            _battlePlayer = null;
+            player.QueueFree();
+
+            ResumeVanillaMusic();
+            return;
+        }
+
+        parent.AddChild(player);
+
+        player.Play();
+
+        GD.Print(
+            $"Playing looping Zidane music: " +
+            $"{track.Path} " +
+            $"(Volume: {_currentBattleVolumeDb} dB)");
+    }
+
+    private static void StopBattleMusic()
+    {
+        StopPlayer(
+            ref _battlePlayer);
+    }
+
+    // ============================================================
+    // VICTORY FANFARE
+    // ============================================================
+
+    public static void PlayVictoryFanfare(
+        ulong netId,
+        bool isBoss)
+    {
+        if (!ZidaneConfig.EnableCustomVictoryMusic)
+            return;
+
+        if (!IsLocalPlayer(netId))
+            return;
+
+        StopBattleMusic();
+        StopFanfare();
+        StopGameOverMusic();
+
+        StopVanillaMusicOnly();
+
+        MusicTrack track =
+            isBoss
+                ? VictoryFanfare
+                : VictoryFanfareShort;
+
+        AudioStream? stream =
+            GD.Load<AudioStream>(track.Path);
+
+        if (stream == null)
+        {
+            ResumeVanillaMusic();
+            return;
+        }
+
+        _currentFanfareVolumeDb =
+            FanfareVolume + track.VolumeDb;
+
+        var player = new AudioStreamPlayer
+        {
+            Name = "ZidaneVictoryFanfare",
+
+            Stream = stream,
+
+            Bus = "Master",
+
+            VolumeDb =
+                ScaleDbByBgmSetting(
+                    _currentFanfareVolumeDb)
+        };
+
+        _fanfarePlayer = player;
+
+        player.Finished += () =>
+        {
+            if (ReferenceEquals(
+                    _fanfarePlayer,
+                    player))
+            {
+                _fanfarePlayer = null;
+            }
+
+            if (GodotObject.IsInstanceValid(player))
+            {
+                player.QueueFree();
+            }
+        };
+
+        Node? parent = NRun.Instance;
+
+        if (parent == null)
+            parent = NGame.Instance;
+
+        if (parent == null)
+        {
+            _fanfarePlayer = null;
+            player.QueueFree();
+            return;
+        }
+
+        parent.AddChild(player);
+
+        player.Play();
+
+        GD.Print(
+            $"Playing Zidane victory fanfare: " +
+            $"{track.Path} " +
+            $"(Volume: {_currentFanfareVolumeDb} dB)");
+    }
+
+    private static void StopFanfare()
+    {
+        StopPlayer(
+            ref _fanfarePlayer);
+    }
+
+    // ============================================================
+    // GAME OVER
+    // ============================================================
+
+    public static void PlayGameOverTheme()
+    {
+        if (!ZidaneConfig.EnableCustomGameOverMusic)
+            return;
+
+        StopBattleMusic();
+        StopFanfare();
+        StopGameOverMusic();
+
+        StopVanillaMusicOnly();
+
+        MusicTrack track =
+            GameOverTheme;
+
+        AudioStream? stream =
+            GD.Load<AudioStream>(track.Path);
+
+        if (stream == null)
+        {
+            ResumeVanillaMusic();
+            return;
+        }
+
+        _currentGameOverVolumeDb =
+            GameOverVolume + track.VolumeDb;
+
+        var player = new AudioStreamPlayer
+        {
+            Name = "ZidaneGameOverMusic",
+
+            Stream = stream,
+
+            Bus = "Master",
+
+            VolumeDb =
+                ScaleDbByBgmSetting(
+                    _currentGameOverVolumeDb)
+        };
+
+        _gameOverPlayer = player;
+
+        player.Finished += () =>
+        {
+            if (ReferenceEquals(
+                    _gameOverPlayer,
+                    player))
+            {
+                _gameOverPlayer = null;
+            }
+
+            if (GodotObject.IsInstanceValid(player))
+            {
+                player.QueueFree();
+            }
+        };
+
+        Node? parent = NRun.Instance;
+
+        if (parent == null)
+            parent = NGame.Instance;
+
+        if (parent == null)
+        {
+            _gameOverPlayer = null;
+            player.QueueFree();
+            return;
+        }
+
+        parent.AddChild(player);
+
+        player.Play();
+
+        GD.Print(
+            $"Playing Zidane game over theme: " +
+            $"{track.Path} " +
+            $"(Volume: {_currentGameOverVolumeDb} dB)");
+    }
+
+    private static void StopGameOverMusic()
+    {
+        StopPlayer(
+            ref _gameOverPlayer);
+    }
+
+    // ============================================================
+    // CLEANUP
+    // ============================================================
+
+    public static void Stop()
+    {
+        StopBattleMusic();
+        StopFanfare();
+        StopGameOverMusic();
+
+        ResumeVanillaMusic();
+
+        GD.Print(
+            "Stopped all Zidane music");
+    }
+
+    private static void StopPlayer(
+        ref AudioStreamPlayer? playerField)
+    {
+        AudioStreamPlayer? player =
+            playerField;
+
+        playerField = null;
+
+        if (player == null)
+            return;
+
+        if (!GodotObject.IsInstanceValid(player))
+            return;
+
+        player.Stop();
+        player.QueueFree();
+    }
+
+    // ============================================================
+    // POOL SELECTION
+    // ============================================================
+
+    private static MusicTrack[] GetPool(
+        int actIndex,
+        RoomType roomType)
+    {
+        if (roomType == RoomType.Boss)
+        {
+            return actIndex switch
+            {
+                1 => Act1Boss,
+                2 => Act2Boss,
+                _ => Act3Boss
+            };
+        }
+
+        if (roomType == RoomType.Elite)
+        {
+            return actIndex switch
+            {
+                1 => Act1Elite,
+                2 => Act2Elite,
+                _ => Act3Elite
+            };
+        }
+
+        return actIndex switch
+        {
+            1 => Act1Normal,
+            2 => Act2Normal,
+            _ => Act3Normal
+        };
+    }
+
+    private static bool IsLocalPlayer(
+        ulong netId)
+    {
+        return RunManager.Instance != null
+            && RunManager.Instance.NetService != null
+            && netId ==
+                RunManager.Instance.NetService.NetId;
+    }
+}
+
+// ================================================================
+// PROCEED CLEANUP
+// ================================================================
+
+[HarmonyPatch(
+    typeof(NProceedButton),
+    "OnRelease")]
+public static class StopZidaneMusicOnProceedPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix()
+    {
+        BattleTheme.Stop();
+    }
+}
+
+// ================================================================
+// MAIN MENU RESTORE
+// ================================================================
+
+[HarmonyPatch(
+    typeof(NMainMenu),
+    "_Ready")]
+public static class RestoreZidaneMusicOnMainMenuPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix()
+    {
+        BattleTheme.Stop();
+    }
+}
+
+// ================================================================
+// BGM SLIDER SYNC
+// ================================================================
+
+[HarmonyPatch(
+    typeof(NAudioManager),
+    nameof(NAudioManager.SetBgmVol))]
+public static class ZidaneBgmVolumePatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(float __0)
+    {
+        BattleTheme.RefreshCustomMusicVolumes();
+    }
+}

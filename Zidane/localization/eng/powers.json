@@ -1,5 +1,9 @@
 {
   "ZIDANE-TRANCE_POWER.description": "Increase damage by 50% for [blue]3[/blue] turns.",
   "ZIDANE-TRANCE_POWER.smartDescription": "Increase damage by 50% for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
-  "ZIDANE-TRANCE_POWER.title": "Trance"
+  "ZIDANE-TRANCE_POWER.title": "Trance",
+  
+  "ZIDANE-AGILITY_POWER.title": "Agility",
+  "ZIDANE-AGILITY_POWER.description": "Increases [gold]Gil[/gold] gained from [gold]Steal[/gold] by 1 and [gold]Critical[/gold] damage by 0.5% per stack.",
+  "ZIDANE-AGILITY_POWER.smartDescription": "Increases [gold]Gil[/gold] gained from [gold]Steal[/gold] by {Amount}.\nIncreases [gold]Critical[/gold] damage by {CritDamage}%."
 }

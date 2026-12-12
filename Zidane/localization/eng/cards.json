@@ -1,4 +1,13 @@
 {
-  "ZIDANE-STRIKE_ZIDANE.description": "",
-  "ZIDANE-STRIKE_ZIDANE.title": "Strike"
+  "ZIDANE-STRIKE_ZIDANE.description": "Deal {Damage:diff()} damage.",
+  "ZIDANE-STRIKE_ZIDANE.title": "Strike",
+
+  "ZIDANE-SWIFT_ATTACK.description": "Deal {Damage:diff()} damage 2 times.",
+  "ZIDANE-SWIFT_ATTACK.title": "Swift Attack",
+
+  "ZIDANE-STEAL.description": "[gold]Steal[/gold] {Gil:diff()} [gold]Gil[/gold].\nDraw {Cards:diff()} card{Cards:plural:|s}.",
+  "ZIDANE-STEAL.title": "Steal",
+
+  "ZIDANE-DEFEND_ZIDANE.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "ZIDANE-DEFEND_ZIDANE.title": "Defend"
 }

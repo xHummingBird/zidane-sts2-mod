@@ -1,3 +1,9 @@
 {
-  
+  "ZIDANE-MAGE_MASHER.title": "Mage Masher",
+  "ZIDANE-MAGE_MASHER.description": "Gain 1 [green]Agility[/green] whenever you play an Attack.",
+  "ZIDANE-MAGE_MASHER.flavor": "Weapon originally used for combating mages.",
+
+  "ZIDANE-ULTIMA_WEAPON.title": "Ultima Weapon",
+  "ZIDANE-ULTIMA_WEAPON.description": "Gain 2 [green]Agility[/green] whenever you play an Attack. Maximum [gold]Gil[/gold] is increased to 750.",
+  "ZIDANE-ULTIMA_WEAPON.flavor": "Considered the most powerful weapon in the world."
 }

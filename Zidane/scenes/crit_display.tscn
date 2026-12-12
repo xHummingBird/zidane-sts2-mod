@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpw5e3qbku1x8"]
+
+[ext_resource type="Texture2D" uid="uid://b5cyyunouos71" path="res://Zidane/images/charui/crit_ui.png" id="1_1vni8"]
+
+[node name="CritDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -157.0
+offset_right = 122.0
+offset_bottom = -61.0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 1
+
+[node name="Overlay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.1
+anchor_top = -0.042000003
+anchor_right = 1.2320001
+anchor_bottom = 0.514
+offset_left = 0.011766434
+offset_top = 0.03200054
+offset_right = -0.017112732
+offset_bottom = -0.010658264
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1vni8")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24300002
+anchor_top = 0.028
+anchor_right = 1.1880001
+anchor_bottom = 0.45100003
+offset_left = 0.0053310394
+offset_top = -0.021334171
+offset_right = -0.04800415
+offset_bottom = 0.03731537
+bbcode_enabled = true

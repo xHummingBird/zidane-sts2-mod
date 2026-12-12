@@ -1,11 +1,16 @@
-﻿using BaseLib.Abstracts;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
 using Zidane.ZidaneCode.Extensions;
+using Zidane.ZidaneCode.Mechanics;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Animation;
-using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
@@ -13,12 +18,14 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
-using Zidane.ZidaneCode.Mechanics;
+using Zidane.ZidaneCode.Cards.Basic;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Character;
 
@@ -27,378 +34,863 @@ public class Zidane : PlaceholderCharacterModel
     public const string CharacterId = "Zidane";
 
     public static readonly Color Color = new("ffffff");
+
     private Vector2? _originalPosition;
 
     public override Color NameColor => Color;
-    public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 67;
+
+    public override CharacterGender Gender =>
+        CharacterGender.Neutral;
+
+    public override int StartingHp => 72;
 
     public override IEnumerable<CardModel> StartingDeck =>
     [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
+        ModelDb.Card<StrikeZidane>(),
+        ModelDb.Card<StrikeZidane>(),
+        ModelDb.Card<StrikeZidane>(),
+        ModelDb.Card<StrikeZidane>(),
+        ModelDb.Card<StrikeZidane>(),
+        ModelDb.Card<SwiftAttack>(),
+        ModelDb.Card<Steal>(),
+        ModelDb.Card<DefendZidane>(),
+        ModelDb.Card<DefendZidane>(),
+        ModelDb.Card<DefendZidane>(),
+        ModelDb.Card<DefendZidane>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<MageMasher>()
     ];
 
-    public override CardPoolModel CardPool => ModelDb.CardPool<ZidaneCardPool>();
-    public override RelicPoolModel RelicPool => ModelDb.RelicPool<ZidaneRelicPool>();
-    public override PotionPoolModel PotionPool => ModelDb.PotionPool<ZidanePotionPool>();
+    public override CardPoolModel CardPool =>
+        ModelDb.CardPool<ZidaneCardPool>();
 
-    /*  PlaceholderCharacterModel will utilize placeholder basegame assets for most of your character assets until you
-        override all the other methods that define those assets.
-        These are just some of the simplest assets, given some placeholders to differentiate your character with.
-        You don't have to, but you're suggested to rename these images. */
+    public override RelicPoolModel RelicPool =>
+        ModelDb.RelicPool<ZidaneRelicPool>();
+
+    public override PotionPoolModel PotionPool =>
+        ModelDb.PotionPool<ZidanePotionPool>();
+
+    // =============================================================
+    // CHARACTER UI
+    // =============================================================
+
     public override Control CustomIcon
     {
         get
         {
-            var icon = NodeFactory<Control>.CreateFromResource(CustomIconTexturePath);
-            icon.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+            var icon =
+                NodeFactory<Control>.CreateFromResource(
+                    CustomIconTexturePath);
+
+            icon.SetAnchorsAndOffsetsPreset(
+                Control.LayoutPreset.FullRect);
+
             return icon;
         }
     }
-    private const string CustomVisualScenePath = "res://Zidane/scenes/zidane.tscn";
-    public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
-    public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
-    public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
-    public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+
+    public override CustomEnergyCounter? CustomEnergyCounter =>
+        new(
+            EnergyCounterPaths,
+            new Color(0.2f, 0.2f, 0.2f),
+            new Color(1f, 1f, 1f));
+
+    private string EnergyCounterPaths(int i)
+    {
+        return i switch
+        {
+            1 => "charui/big_energy.png".ImagePath(),
+            _ => "charui/blank.png".ImagePath()
+        };
+    }
+
+    public override string CustomIconTexturePath =>
+        "character_icon_zidane.png".CharacterUiPath();
+
+    public override string CustomCharacterSelectIconPath =>
+        "char_select_zidane.png".CharacterUiPath();
+
+    public override string CustomCharacterSelectLockedIconPath =>
+        "char_select_char_name_locked.png".CharacterUiPath();
+
+    public override string CustomCharacterSelectBg =>
+        "res://Zidane/images/charui/char_selection_bg_zidane.tscn";
+
+    public override string CustomMapMarkerPath =>
+        "map_marker_zidane.png".CharacterUiPath();
     
+    // public override string CustomRestSiteAnimPath =>
+    //     "res://Zidane/scenes/zidane_rest_site.tscn";
+    // public override string CustomMerchantAnimPath =>
+    //     "res://Zidane/scenes/zidane_merchant.tscn";
+
+    public override string CharacterSelectSfx =>
+        ZidaneConfig.Voice switch
+        {
+            VoiceLanguage.Japanese =>
+                "res://Zidane/sounds/jp/run_start.wav",
+
+            _ =>
+                "res://Zidane/sounds/eng/run_start.wav"
+        };
+
+    private const string CustomVisualScenePath =
+        "res://Zidane/scenes/zidane.tscn";
+
     public override NCreatureVisuals? CreateCustomVisuals()
     {
-        return NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualScenePath);
+        ZidaneAssets.EnsurePreloaded();
+        
+        return NodeFactory<NCreatureVisuals>.CreateFromScene(
+            CustomVisualScenePath);
     }
-    
+
+    // =============================================================
+    // TRANCE ANIMATION
+    // =============================================================
+
+    private string GetAnimationMode(Creature creature)
+    {
+        return creature.IsTrance()
+            ? "trance"
+            : "normal";
+    }
+
     private string GetIdleAnimation(Creature creature)
     {
-        var mode = creature.IsTrance() ? "trance" : "normal";
-
-        return $"idle_{mode}";
+        return $"idle_{GetAnimationMode(creature)}";
     }
-    
-    public (float total, float[] impacts) PlayAnimation(Creature creature, string trigger)
+
+    private string ResolveAnimation(
+        Creature creature,
+        string trigger)
     {
-        if (creature == null || string.IsNullOrEmpty(trigger))
-            return (0f, Array.Empty<float>());
+        string mode = GetAnimationMode(creature);
 
-        var node = NCombatRoom.Instance?.GetCreatureNode(creature);
-        if (node?.Visuals == null)
-            return (0f, Array.Empty<float>());
+        string normalized =
+            trigger.Trim().ToLowerInvariant();
 
-        var animPlayer = node.Visuals.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-        if (animPlayer == null)
-            return (0f, Array.Empty<float>());
-
-        var t = trigger.ToLowerInvariant();
-        var mode = creature.IsTrance() ? "trance" : "normal";
-
-        string godotTrigger = t switch
+        // These animations are shared between both forms.
+        if (normalized is
+            "die" or
+            "dead")
         {
+            return "die";
+        }
 
+        if (normalized is
+            "victory" or
+            "victory_before")
+        {
+            return normalized;
+        }
+
+        // Already explicitly specified.
+        if (normalized.EndsWith("_normal") ||
+            normalized.EndsWith("_trance"))
+        {
+            return normalized;
+        }
+
+        return normalized switch
+        {
             "attack" => $"attack_{mode}",
 
             "block" => $"block_{mode}",
-            
-            "hit" => $"hit_{mode}",
+
+            "hit" or "hurt" => $"hit_{mode}",
 
             "dash" => $"dash_{mode}",
 
-            ("idle") or ("idle_loop") => $"idle_{mode}",
+            "retreat" => $"retreat_{mode}",
 
-            "dead" or "die" => "dead",
+            "idle" or "idle_loop" => $"idle_{mode}",
 
             "cast" => $"cast_{mode}",
-            
-            "retreat " => $"retreat_{mode}",
 
-            _ => trigger
+            _ => $"{normalized}_{mode}"
         };
+    }
+
+    // =============================================================
+    // ANIMATION
+    // =============================================================
+
+    public (
+        float total,
+        float[] impacts
+    ) PlayAnimation(
+        Creature creature,
+        string trigger)
+    {
+        if (creature == null ||
+            string.IsNullOrWhiteSpace(trigger))
+        {
+            return (
+                0f,
+                Array.Empty<float>());
+        }
+
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(creature);
+
+        if (node?.Visuals == null)
+        {
+            return (
+                0f,
+                Array.Empty<float>());
+        }
+
+        var animPlayer =
+            node.Visuals.GetNodeOrNull<AnimationPlayer>(
+                "AnimationPlayer");
+
+        if (animPlayer == null)
+        {
+            return (
+                0f,
+                Array.Empty<float>());
+        }
+
+        string godotTrigger =
+            ResolveAnimation(
+                creature,
+                trigger);
 
         if (!animPlayer.HasAnimation(godotTrigger))
-            return (0f, Array.Empty<float>());
+        {
+            return (
+                0f,
+                Array.Empty<float>());
+        }
 
-        bool shouldRestartIfAlreadyPlaying =
-            t == "attack" || t == "cast";
+        var animation =
+            animPlayer.GetAnimation(godotTrigger);
 
+        // Zidane has no Haste speed modifier.
+        animPlayer.SpeedScale = 1f;
 
-        if (shouldRestartIfAlreadyPlaying && animPlayer.CurrentAnimation == godotTrigger)
+        bool restart =
+            godotTrigger.StartsWith("attack_") ||
+            godotTrigger.StartsWith("cast_");
+
+        if (restart &&
+            animPlayer.CurrentAnimation == godotTrigger)
         {
             animPlayer.Seek(0, true);
         }
-
         else
         {
             animPlayer.Play(godotTrigger);
         }
 
-        var anim = animPlayer.GetAnimation(godotTrigger);
-        float totalLength = (float)anim.Length;
-
-        if (godotTrigger is not ("die" or "dead"))
+        // Queue the appropriate idle animation.
+        if (godotTrigger != "die" &&
+            godotTrigger != "victory" &&
+            godotTrigger != "victory_before" &&
+            !godotTrigger.StartsWith("idle_"))
         {
-            string nextIdle = GetIdleAnimation(creature);
-            animPlayer.Queue(nextIdle);
+            string idle =
+                GetIdleAnimation(creature);
+
+            if (animPlayer.HasAnimation(idle))
+            {
+                animPlayer.Queue(idle);
+            }
         }
 
-        return (totalLength, Array.Empty<float>());
+        return (
+            (float)animation.Length,
+            Array.Empty<float>());
     }
-    
+
+    // =============================================================
+    // REFRESH IDLE
+    // =============================================================
+
     public void RefreshIdle(Creature creature)
     {
-	    var node = NCombatRoom.Instance?.GetCreatureNode(creature);
-	    var animPlayer = node?.Visuals?.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(creature);
 
-	    if (animPlayer == null)
-		    return;
+        var animPlayer =
+            node?
+                .Visuals?
+                .GetNodeOrNull<AnimationPlayer>(
+                    "AnimationPlayer");
 
-	    string idle = GetIdleAnimation(creature);
+        if (animPlayer == null)
+            return;
 
-	    if (animPlayer.CurrentAnimation != idle)
-		    animPlayer.Play(idle);
+        string idle =
+            GetIdleAnimation(creature);
+
+        if (!animPlayer.HasAnimation(idle))
+            return;
+
+        if (animPlayer.CurrentAnimation != idle)
+        {
+            animPlayer.SpeedScale = 1f;
+            animPlayer.Play(idle);
+        }
     }
-    
-    public void DoScreenShake(ShakeStrength strength = ShakeStrength.Medium,
-		ShakeDuration duration = ShakeDuration.Short)
-	{
-		NGame.Instance?.ScreenShake(strength, duration);
-	}
 
-	public Node2D PlayVfxOnTarget(Creature target, string path, string animName)
-	{
-		var targetNode = NCombatRoom.Instance?.GetCreatureNode(target);
-		if (targetNode?.Visuals == null)
-			return null;
+    // =============================================================
+    // DASH TO
+    // =============================================================
 
-		var scene = GD.Load<PackedScene>(path);
-		var vfx = scene.Instantiate<Node2D>();
+    public async Task DashTo(
+        Creature player,
+        Creature target,
+        float durationSeconds = 0.3f,
+        float distance = 200f,
+        bool dashBehind = false,
+        string? overrideAnim = "dash")
+    {
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(player);
 
-		targetNode.Visuals.AddChild(vfx);
-		vfx.Position = Vector2.Zero;
+        var targetNode =
+            NCombatRoom.Instance?
+                .GetCreatureNode(target);
 
-		var animPlayer = vfx.GetNode<AnimationPlayer>("AnimationPlayer");
+        if (node == null ||
+            targetNode == null)
+        {
+            return;
+        }
 
-		if (animPlayer.HasAnimation(animName))
-			animPlayer.Play(animName);
+        if (!_originalPosition.HasValue)
+        {
+            _originalPosition = node.Position;
+        }
 
-		return vfx;
-	}
+        if (!string.IsNullOrEmpty(overrideAnim))
+        {
+            PlayAnimation(
+                player,
+                overrideAnim);
+        }
 
+        bool playerIsLeftOfTarget =
+            node.Position.X <
+            targetNode.Position.X;
 
+        Vector2 offsetDirection =
+            playerIsLeftOfTarget
+                ? Vector2.Left
+                : Vector2.Right;
 
-	private string ResolveDashAnimation(Creature creature)
-	{
-		return creature.IsTrance() ? "dash_trance" : "dash_normal";
-	}
-	
-	public async Task DashTo(
-		Creature player,
-		Creature target,
-		float durationSeconds = 0.3f,
-		float distance = 200f,
-		bool dashBehind = false,
-		string? overrideAnim = null)
-	{
-		var node = NCombatRoom.Instance?.GetCreatureNode(player);
-		var targetNode = NCombatRoom.Instance?.GetCreatureNode(target);
-		if (node == null || targetNode == null) return;
+        if (dashBehind)
+        {
+            offsetDirection = -offsetDirection;
+        }
 
-		if (!_originalPosition.HasValue)
-			_originalPosition = node.GlobalPosition;
+        Vector2 targetPosition =
+            targetNode.Position +
+            offsetDirection * distance;
 
-		string anim = overrideAnim ?? ResolveDashAnimation(player);
-		PlayAnimation(player, anim);
-		
-		bool playerIsLeftOfTarget = node.GlobalPosition.X < targetNode.GlobalPosition.X;
-		
-		Vector2 offsetDir = playerIsLeftOfTarget ? Vector2.Left : Vector2.Right;
-		
-		if (dashBehind)
-			offsetDir = -offsetDir;
+        if (durationSeconds <= 0f)
+        {
+            node.Position = targetPosition;
+            return;
+        }
 
-		Vector2 targetPos = targetNode.GlobalPosition + offsetDir * distance;
+        var tween = node.CreateTween();
 
-		var tween = node.CreateTween();
-		tween.TweenProperty(node, "global_position", targetPos, durationSeconds)
-			.SetTrans(Tween.TransitionType.Quad)
-			.SetEase(Tween.EaseType.Out);
+        tween.TweenProperty(
+                node,
+                "position",
+                targetPosition,
+                durationSeconds)
+            .SetTrans(Tween.TransitionType.Quad)
+            .SetEase(Tween.EaseType.Out);
 
-		await node.ToSignal(tween, Tween.SignalName.Finished);
-	}
+        await node.ToSignal(
+            tween,
+            Tween.SignalName.Finished);
+    }
 
-	
+    // =============================================================
+    // DASH PAST
+    // =============================================================
 
+    public async Task DashPast(
+        Creature player,
+        Creature target,
+        string? attackAnim = null,
+        float durationSeconds = 0.3f,
+        float behindDistance = 200f,
+        float overshoot = 0f)
+    {
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(player);
 
-	public async Task DashPast(
-		Creature player,
-		Creature target,
-		string attackAnim = null,
-		float durationSeconds = 0.3f,
-		float behindDistance = 200f,
-		float overshoot = 0f)
-	{
-		var node = NCombatRoom.Instance?.GetCreatureNode(player);
-		var targetNode = NCombatRoom.Instance?.GetCreatureNode(target);
-		if (node == null || targetNode == null) return;
+        var targetNode =
+            NCombatRoom.Instance?
+                .GetCreatureNode(target);
 
-		if (!_originalPosition.HasValue)
-			_originalPosition = node.GlobalPosition;
+        if (node == null ||
+            targetNode == null)
+        {
+            return;
+        }
 
-		Vector2 frontDir = (player.Side == CombatSide.Player) ? Vector2.Left : Vector2.Right;
-		Vector2 behindDir = -frontDir;
+        if (!_originalPosition.HasValue)
+        {
+            _originalPosition = node.Position;
+        }
 
-		Vector2 endPos = targetNode.GlobalPosition + behindDir * (behindDistance + overshoot);
+        Vector2 frontDirection =
+            player.Side == CombatSide.Player
+                ? Vector2.Left
+                : Vector2.Right;
 
-		PlayAnimation(player, attackAnim);
+        Vector2 behindDirection =
+            -frontDirection;
 
-		var tween = node.CreateTween();
-		tween.TweenProperty(node, "global_position", endPos, durationSeconds)
-			.SetTrans(Tween.TransitionType.Quad)
-			.SetEase(Tween.EaseType.Out);
+        Vector2 endPosition =
+            targetNode.Position +
+            behindDirection *
+            (behindDistance + overshoot);
 
-		await node.ToSignal(tween, Tween.SignalName.Finished);
-	}
+        if (!string.IsNullOrEmpty(attackAnim))
+        {
+            PlayAnimation(
+                player,
+                attackAnim);
+        }
 
+        if (durationSeconds <= 0f)
+        {
+            node.Position = endPosition;
+            return;
+        }
 
-	public async Task Retreat(Creature player)
-	{
-		var node = NCombatRoom.Instance?.GetCreatureNode(player);
-		if (node == null || !_originalPosition.HasValue) return;
+        var tween = node.CreateTween();
 
-		PlayAnimation(player, "retreat");
+        tween.TweenProperty(
+                node,
+                "position",
+                endPosition,
+                durationSeconds)
+            .SetTrans(Tween.TransitionType.Quad)
+            .SetEase(Tween.EaseType.Out);
 
-		var tween = node.CreateTween();
-		tween.TweenProperty(node, "global_position", _originalPosition.Value, 0.3f)
-			.SetTrans(Tween.TransitionType.Quad)
-			.SetEase(Tween.EaseType.InOut);
+        await node.ToSignal(
+            tween,
+            Tween.SignalName.Finished);
+    }
 
-		await node.ToSignal(tween, Tween.SignalName.Finished);
+    // =============================================================
+    // RETREAT
+    // =============================================================
 
-		_originalPosition = null;
+    public async Task Retreat(
+        Creature player,
+        string? animation = "retreat",
+        bool goIdle = true,
+        float duration = 0.3f)
+    {
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(player);
 
-		var visuals = node.Visuals.GetNodeOrNull<Node2D>("Visuals");
-		if (visuals != null)
-			visuals.Position = Vector2.Zero;
+        if (node == null ||
+            !_originalPosition.HasValue)
+        {
+            return;
+        }
 
-		PlayAnimation(player, "idle");
-	}
+        if (!string.IsNullOrEmpty(animation))
+        {
+            PlayAnimation(
+                player,
+                animation);
+        }
 
-	[HarmonyPatch(typeof(NCreature), nameof(NCreature.SetAnimationTrigger))]
-	public static class NCreatureSetTriggerPatch
-	{
-		[HarmonyPrefix]
-		public static bool Prefix(NCreature __instance, string trigger)
-		{
-			if (__instance.Entity?.Player?.Character is Zidane character)
-			{
-				character.PlayAnimation(__instance.Entity, trigger);
-				return false;
-			}
+        if (duration <= 0f)
+        {
+            node.Position =
+                _originalPosition.Value;
+        }
+        else
+        {
+            var tween = node.CreateTween();
 
-			return true;
-		}
-	}
+            tween.TweenProperty(
+                    node,
+                    "position",
+                    _originalPosition.Value,
+                    duration)
+                .SetTrans(Tween.TransitionType.Quad)
+                .SetEase(Tween.EaseType.InOut);
 
-	[HarmonyPatch(typeof(NCreature), nameof(NCreature.StartDeathAnim))]
-	public static class StartDeathAnimPatch
-	{
-		[HarmonyPostfix]
-		public static void Postfix(NCreature __instance, ref float __result)
-		{
-			if (__instance.Entity?.Player?.Character is Zidane character)
-			{
-				AudioHelper.PlayRandomGameover();
-				character.PlayAnimation(__instance.Entity, "die");
+            await node.ToSignal(
+                tween,
+                Tween.SignalName.Finished);
+        }
 
-				var animPlayer = __instance.Visuals.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-				__result = animPlayer?.GetAnimation("die")?.Length ?? 1.5f;
-			}
-		}
-	}
+        _originalPosition = null;
 
-	[HarmonyPatch(typeof(Hook), nameof(Hook.AfterCombatVictory))]
-	public static class ZidaneVictoryAnimationPatch
-	{
-		[HarmonyPostfix]
-		public static void Postfix(IRunState runState, CombatState? combatState)
-		{
+        if (node.Visuals != null)
+        {
+            node.Visuals.Position =
+                Vector2.Zero;
+        }
 
-			var creatures = combatState?.Creatures?.Where(c => c.IsPlayer);
+        if (goIdle)
+        {
+            PlayAnimation(
+                player,
+                "idle");
+        }
+    }
 
-			if (creatures == null)
-				return;
+    // =============================================================
+    // ORIGINAL POSITION MANAGEMENT
+    // =============================================================
 
-			foreach (var creature in creatures)
-			{
-				if (creature.Player?.Character is not Zidane)
-					continue;
+    public void RememberCombatPosition(
+        Creature creature)
+    {
+        var node =
+            NCombatRoom.Instance?
+                .GetCreatureNode(creature);
 
-				var node = NCombatRoom.Instance?.GetCreatureNode(creature);
-				var animPlayer = node?.Visuals?.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        if (node == null)
+            return;
 
-				TranceManager.SetTrance(creature.Player, 0);
+        if (!_originalPosition.HasValue)
+        {
+            _originalPosition = node.Position;
+        }
+    }
 
-				if (animPlayer == null)
-					continue;
+    public void ForgetCombatPosition()
+    {
+        _originalPosition = null;
+    }
 
-				if (animPlayer.HasAnimation("victory_before"))
-				{
-					AudioHelper.PlayRandomVictory();
-					animPlayer.Play("victory_before");
+    public Vector2? GetOriginalCombatPosition()
+    {
+        return _originalPosition;
+    }
 
-					if (animPlayer.HasAnimation("victory"))
-						animPlayer.Queue("victory");
-				}
-			}
-		}
+    // =============================================================
+    // SCREEN SHAKE
+    // =============================================================
 
-		[HarmonyPatch(typeof(Hook), nameof(Hook.AfterDamageReceived))]
-		public static class ZidaneDamageAnimationPatch
-		{
-			[HarmonyPostfix]
-			public static void Postfix(Creature target, DamageResult result, ValueProp props, Creature? dealer)
-			{
-				if (target.Player?.Character is not Zidane character)
-					return;
-				
-				if (dealer == null || dealer.Side != CombatSide.Enemy)
-					return;
-				
-				if (props.HasFlag(ValueProp.SkipHurtAnim) || props.HasFlag(ValueProp.Unpowered))
-					return;
+    public void DoScreenShake(
+        ShakeStrength strength =
+            ShakeStrength.Medium,
+        ShakeDuration duration =
+            ShakeDuration.Short)
+    {
+        NGame.Instance?.ScreenShake(
+            strength,
+            duration);
+    }
 
-				if (result.WasFullyBlocked && result.BlockedDamage > 0)
-				{
-					character.PlayAnimation(target, "block");
-				}
-				
-				else if (result.UnblockedDamage > 0 && !target.IsDead)
-				{
-					character.PlayAnimation(target, "hit");
-					if (target.CurrentHp < 20)
-					{
-						AudioHelper.PlayRandomDamagedCritical();
-					}
-					else if (result.UnblockedDamage < 10)
-					{
-						AudioHelper.PlayRandomDamaged();
-					}
-					else
-					{
-						AudioHelper.PlayRandomDamagedHigh();
-					}
-				}
-			}
-		}
-	}
+    // =============================================================
+    // VFX
+    // =============================================================
+
+    public Node2D? PlayVfxOnTarget(
+        Creature target,
+        string path,
+        string animName)
+    {
+        var targetNode =
+            NCombatRoom.Instance?
+                .GetCreatureNode(target);
+
+        if (targetNode?.Visuals == null)
+            return null;
+
+        var scene =
+            GD.Load<PackedScene>(path);
+
+        if (scene == null)
+            return null;
+
+        var vfx =
+            scene.Instantiate<Node2D>();
+
+        targetNode.Visuals.AddChild(vfx);
+
+        vfx.Position = Vector2.Zero;
+
+        var animPlayer =
+            vfx.GetNodeOrNull<AnimationPlayer>(
+                "AnimationPlayer");
+
+        if (animPlayer != null &&
+            animPlayer.HasAnimation(animName))
+        {
+            animPlayer.Play(animName);
+        }
+
+        return vfx;
+    }
+
+    // =============================================================
+    // AUTOMATIC ANIMATION TRIGGERS
+    // =============================================================
+
+    [HarmonyPatch(
+        typeof(NCreature),
+        nameof(NCreature.SetAnimationTrigger))]
+    public static class NCreatureSetTriggerPatch
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(
+            NCreature __instance,
+            string trigger)
+        {
+            if (__instance.Entity?
+                    .Player?
+                    .Character
+                is Zidane character)
+            {
+                character.PlayAnimation(
+                    __instance.Entity,
+                    trigger);
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+
+    // =============================================================
+    // DEATH ANIMATION
+    // =============================================================
+
+    [HarmonyPatch(
+        typeof(NCreature),
+        nameof(NCreature.StartDeathAnim))]
+    public static class ZidaneStartDeathAnimPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(
+            NCreature __instance,
+            ref float __result)
+        {
+            if (__instance.Entity?
+                    .Player?
+                    .Character
+                is not Zidane character)
+            {
+                return;
+            }
+
+            AudioHelper.PlayRandomGameover();
+
+            BattleTheme.Stop();
+
+            var animation =
+                character.PlayAnimation(
+                    __instance.Entity,
+                    "die");
+
+            __result =
+                animation.total > 0f
+                    ? animation.total
+                    : 1.5f;
+        }
+    }
+
+    // =============================================================
+    // GAME OVER MUSIC
+    // =============================================================
+
+    [HarmonyPatch(
+        typeof(NAudioManager),
+        nameof(NAudioManager.PlayMusic))]
+    public static class ZidaneGameOverMusicPatch
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(string music)
+        {
+            if (music != "event:/temp/sfx/game_over")
+                return true;
+
+            if (RunManager.Instance == null)
+                return true;
+
+            var runState =
+                RunManager.Instance.DebugOnlyGetState();
+
+            if (runState == null)
+                return true;
+
+            var localPlayer =
+                LocalContext.GetMe(runState);
+
+            if (localPlayer?.Character is not Zidane)
+                return true;
+
+            BattleTheme.PlayGameOverTheme();
+
+            return false;
+        }
+    }
+
+    // =============================================================
+    // VICTORY ANIMATION
+    // =============================================================
+
+    [HarmonyPatch(
+        typeof(Hook),
+        nameof(Hook.AfterCombatVictory))]
+    public static class ZidaneVictoryAnimationPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(
+            IRunState runState,
+            CombatState? combatState)
+        {
+            var creatures =
+                combatState?
+                    .Creatures?
+                    .Where(creature =>
+                        creature.IsPlayer);
+
+            if (creatures == null)
+                return;
+
+            foreach (var creature in creatures)
+            {
+                if (creature.Player?.Character
+                    is not Zidane)
+                {
+                    continue;
+                }
+
+                TranceManager.SetTrance(
+                    creature.Player,
+                    0);
+
+                var node =
+                    NCombatRoom.Instance?
+                        .GetCreatureNode(creature);
+
+                var animPlayer =
+                    node?
+                        .Visuals?
+                        .GetNodeOrNull<AnimationPlayer>(
+                            "AnimationPlayer");
+
+                if (animPlayer == null)
+                    continue;
+
+                animPlayer.SpeedScale = 1f;
+
+                AudioHelper.PlayRandomVictory();
+
+                if (animPlayer.HasAnimation(
+                    "victory_before"))
+                {
+                    animPlayer.Play(
+                        "victory_before");
+
+                    if (animPlayer.HasAnimation(
+                        "victory"))
+                    {
+                        animPlayer.Queue(
+                            "victory");
+                    }
+                }
+                else if (animPlayer.HasAnimation(
+                    "victory"))
+                {
+                    animPlayer.Play(
+                        "victory");
+                }
+            }
+        }
+    }
+
+    // =============================================================
+    // DAMAGE ANIMATION
+    // =============================================================
+
+    [HarmonyPatch(
+        typeof(Hook),
+        nameof(Hook.AfterDamageReceived))]
+    public static class ZidaneDamageAnimationPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(
+            Creature target,
+            DamageResult result,
+            ValueProp props,
+            Creature? dealer)
+        {
+            if (target.Player?.Character
+                is not Zidane character)
+            {
+                return;
+            }
+
+            if (dealer == null ||
+                dealer.Side != CombatSide.Enemy)
+            {
+                return;
+            }
+
+            if (props.HasFlag(
+                    ValueProp.SkipHurtAnim) ||
+                props.HasFlag(
+                    ValueProp.Unpowered))
+            {
+                return;
+            }
+
+            if (result.WasFullyBlocked &&
+                result.BlockedDamage > 0)
+            {
+                character.PlayAnimation(
+                    target,
+                    "block");
+
+                return;
+            }
+
+            if (result.UnblockedDamage <= 0 ||
+                target.IsDead)
+            {
+                return;
+            }
+
+            character.PlayAnimation(
+                target,
+                "hit");
+
+            if (target.CurrentHp < 20)
+            {
+                AudioHelper
+                    .PlayRandomDamagedCritical();
+            }
+            else if (result.UnblockedDamage < 10)
+            {
+                AudioHelper
+                    .PlayRandomDamaged();
+            }
+            else
+            {
+                AudioHelper
+                    .PlayRandomDamagedHigh();
+            }
+        }
+    }
 }

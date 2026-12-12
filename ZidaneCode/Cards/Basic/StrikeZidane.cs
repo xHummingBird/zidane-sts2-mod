@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
 
-namespace Zidane.ZidaneCode.Cards;
+namespace Zidane.ZidaneCode.Cards.Basic;
 
 public class StrikeZidane()
     : ZidaneCard(1, CardType.Attack,
@@ -24,14 +24,27 @@ public class StrikeZidane()
         if (ownerCreature != null && Owner?.Character is Character.Zidane zidane)
         {
             AudioHelper.PlayRandomAttack();
-            float duration = zidane.PlayAnimation(ownerCreature, "attack").total;
-            if (duration > 0f)
-                await Task.Delay((int)(0.1f * 1000f));
-            SfxCmd.Play("res://Zidane/sfx/swing_2.wav");
+            zidane.DashTo(ownerCreature, play.Target, 0.2F, 250f, false,"attack");
+            await Task.Delay(150);
+            SfxCmd.Play("res://Zidane/sfx/imported/swing_1.wav", 0.6f);
+            await Task.Delay(50);
+            zidane.PlayVfxOnTarget
+            (
+                play.Target,
+                "res://Zidane/scenes/vfx.tscn",
+                "hit_normal"
+            );
+            await CommonActions.CardAttack(this, play.Target)
+                .Execute(choiceContext);
+            await Task.Delay(50);
+            await zidane.Retreat(ownerCreature, duration: 0.2F);
+            await Task.Delay(50);
+
         }
-        await CommonActions.CardAttack(this, play.Target)
-            .WithHitFx("vfx/vfx_attack_slash", "res://Zidane/sfx/hit_1.wav")
-            .Execute(choiceContext);
+        else
+            await CommonActions.CardAttack(this, play.Target)
+                .WithHitFx("vfx/vfx_attack_slash", "res://Zidane/sfx/hit_1.wav")
+                .Execute(choiceContext);
     }
     
     protected override void OnUpgrade()

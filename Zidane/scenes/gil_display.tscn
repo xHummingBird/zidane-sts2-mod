@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxcubxl0tl30m"]
+
+[ext_resource type="Texture2D" uid="uid://didgqlcfwqgq2" path="res://Zidane/images/charui/gil_ui.png" id="1_cgtg4"]
+
+[node name="TranceDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -157.0
+offset_right = 98.0
+offset_bottom = -85.0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 1
+
+[node name="Overlay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.75000006
+anchor_bottom = 0.75000006
+offset_right = 17.999996
+offset_bottom = 17.999996
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cgtg4")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055000003
+anchor_top = 0.055000003
+anchor_right = 0.93500006
+anchor_bottom = 0.92600006
+offset_left = 0.029333353
+offset_top = 0.02934289
+offset_right = 0.013328552
+offset_bottom = -0.005355835
+bbcode_enabled = true

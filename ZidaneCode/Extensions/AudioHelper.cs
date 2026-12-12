@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using System;
+using MegaCrit.Sts2.Core.Commands;
 
 namespace Zidane.ZidaneCode.Extensions;
 
@@ -6,178 +7,239 @@ public static class AudioHelper
 {
     private static readonly Random rng = new Random();
 
-    private static readonly string[] battleStartSfx =
+    private const float VoiceVolume = 0.8f;
+
+    // =============================================================
+    // VOICE CONFIGURATION
+    // =============================================================
+
+    private static bool VoiceEnabled =>
+        ZidaneConfig.EnableVoice;
+
+    private static string VoiceFolder()
     {
-        "res://Cloud/sounds/battle_start_3.wav",
-        "res://Cloud/sounds/not_interested.wav",
-        "res://Cloud/sounds/battle_start_4.wav",
-        "res://Cloud/sounds/battle_start_2.wav"
-    };
-    
+        return ZidaneConfig.Voice switch
+        {
+            VoiceLanguage.Japanese => "jp",
+            _ => "eng"
+        };
+    }
+
+    private static string GetVoicePath(string fileName)
+    {
+        return $"res://Zidane/sounds/{VoiceFolder()}/{fileName}";
+    }
+
+    // =============================================================
+    // VOICE POOLS
+    // =============================================================
     private static readonly string[] attackSfx =
     {
-        "res://Cloud/sounds/generic_attack_1.wav",
-        "res://Cloud/sounds/generic_attack_2.wav",
-        "res://Cloud/sounds/generic_attack_3.wav",
-        "res://Cloud/sounds/generic_attack_4.wav",
-        "res://Cloud/sounds/generic_attack_5.wav",
-        "res://Cloud/sounds/generic_attack_6.wav"
-    };
-    
-    private static readonly string[] magicSfx =
-    {
-        "res://Cloud/sounds/kurae.wav",
-        "res://Cloud/sounds/murata.wav",
-        "res://Cloud/sounds/generic_magic_1.wav",
-        "res://Cloud/sounds/generic_magic_2.wav",
-        "res://Cloud/sounds/akiramero.wav"
-    };
-    
-    private static readonly string[] damagedSfx =
-    {
-        "res://Cloud/sounds/damaged_1.wav",
-        "res://Cloud/sounds/damaged_2.wav",
-        "res://Cloud/sounds/damaged_3.wav",
-        "res://Cloud/sounds/damaged_4.wav"
-    };
-    
-    private static readonly string[] buffSfx =
-    {
-        "res://Cloud/sounds/kurae.wav",
-        "res://Cloud/sounds/murata.wav",
-        "res://Cloud/sounds/generic_magic_1.wav",
-        "res://Cloud/sounds/generic_magic_2.wav",
-        "res://Cloud/sounds/akiramero.wav"
-    };
-    
-    private static readonly string[] highDamagedSfx =
-    {
-        "res://Cloud/sounds/damaged_high_1.wav",
-        "res://Cloud/sounds/damaged_high_2.wav",
-        "res://Cloud/sounds/damaged_high_3.wav",
-        "res://Cloud/sounds/damaged_high_4.wav",
-        "res://Cloud/sounds/damaged_high_5.wav"
-    };
-    
-    private static readonly string[] criticalDamagedSfx =
-    {
-        "res://Cloud/sounds/damaged_critical_1.wav",
-        "res://Cloud/sounds/damaged_critical_2.wav",
-        "res://Cloud/sounds/damaged_critical_3.wav",
-        "res://Cloud/sounds/damaged_critical_4.wav",
-        "res://Cloud/sounds/damaged_critical_5.wav"
+        "attack (1).wav",
+        "attack (2).wav",
+        "attack (3).wav",
+        "attack (4).wav",
+        "attack (5).wav",
+        "attack (6).wav"
     };
 
-    private static readonly string[] fireSfx =
+    private static readonly string[] phraseSfx =
     {
-        "res://Cloud/sounds/fire_1.wav",
-        "res://Cloud/sounds/fire_2.wav",
-        "res://Cloud/sounds/fire_3.wav",
+        "phrase (1).wav",
+        "phrase (2).wav",
+        "phrase (3).wav",
+        "phrase (4).wav",
+        "phrase (5).wav",
+        "phrase (6).wav",
+        "phrase (7).wav",
+        "phrase (8).wav",
+        "phrase (9).wav",
+        "phrase (10).wav",
+        "phrase (11).wav",
+        "phrase (12).wav",
+        "phrase (13).wav",
+        "phrase (14).wav",
+    };
+
+    private static readonly string[] damagedSfx =
+    {
+        "hit-low (1).wav",
+        "hit-low (2).wav",
+        "hit-low (3).wav",
+    };
+
+    private static readonly string[] highDamagedSfx =
+    {
+        "hit-high (1).wav",
+        "hit-high (2).wav",
+        "hit-high (3).wav",
+    };
+
+    private static readonly string[] criticalDamagedSfx =
+    {
+        "hit-critical (1).wav",
+        "hit-critical (2).wav",
+        "hit-critical (3).wav",
+    };
+
+    private static readonly string[] tidalFlameSfx =
+    {
+        "tidal_flame_1.wav",
+        "tidal_flame_2.wav",
+        "tidal_flame_3.wav",
+    };
+
+    private static readonly string[] tranceSfx =
+    {
+        "trance_1.wav",
+        "trance_2.wav",
+        "trance_3.wav",
+        "trance_4.wav",
+        "trance_5.wav"
     };
     
-    private static readonly string[] blizzardSfx =
-    {
-        "res://Cloud/sounds/blizzard.wav",
-        "res://Cloud/sounds/blizzard_2.wav",
-        "res://Cloud/sounds/blizzard_3.wav",
-    };
-    
-    private static readonly string[] thunderSfx =
-    {
-        "res://Cloud/sounds/thunder_1.wav",
-        "res://Cloud/sounds/thunder_2.wav",
-        "res://Cloud/sounds/thunder_3.wav",
-    };
 
     private static readonly string[] victorySfx =
     {
-        "res://Cloud/sounds/not_interested.wav",
-        "res://Cloud/sounds/victory_2.wav",
-        "res://Cloud/sounds/victory_3.wav",
-        "res://Cloud/sounds/victory_4.wav",
-        "res://Cloud/sounds/victory_5.wav"
+        "victory (1).wav",
+        "victory (2).wav",
+        "victory (3).wav",
+        "victory (4).wav",
     };
     
-    private static readonly string[] defendSfx =
+    private static readonly string[] stealSfx =
     {
-        "res://Cloud/sounds/generic_defend_1.wav",
-        "res://Cloud/sounds/generic_defend_2.wav",
-        "res://Cloud/sounds/generic_defend_3.wav",
-        "res://Cloud/sounds/generic_defend_4.wav",
+        "steal (1).wav",
+        "steal (2).wav",
+        "steal (3).wav",
+        "steal (4).wav",
+        "steal (5).wav",
+        "steal (6).wav",
+        "steal (7).wav",
+        "steal (8).wav",
     };
-    
+
     private static readonly string[] gameoverSfx =
     {
-        "res://Cloud/sounds/gameover_ (1).wav",
-        "res://Cloud/sounds/gameover_ (2).wav",
-        "res://Cloud/sounds/gameover_ (3).wav",
-        "res://Cloud/sounds/gameover_ (4).wav",
-        "res://Cloud/sounds/gameover_ (5).wav"
+        "gameover (1).wav",
+        "gameover (2).wav",
     };
-    
-    public static void PlayRandomBattleStart()
+
+    // =============================================================
+    // DIRECT VOICE PLAYBACK
+    // =============================================================
+
+    public static void PlayVoice(string fileName)
     {
-        PlayRandom(battleStartSfx);
+        if (!VoiceEnabled)
+            return;
+
+        if (string.IsNullOrWhiteSpace(fileName))
+            return;
+
+        SfxCmd.Play(
+            GetVoicePath(fileName),
+            VoiceVolume);
+    }
+
+    // =============================================================
+    // RANDOM VOICE PLAYBACK
+    // =============================================================
+
+    public static void PlayRandom(string[] pool)
+    {
+        if (!VoiceEnabled)
+            return;
+
+        if (pool == null || pool.Length == 0)
+            return;
+
+        int index = rng.Next(pool.Length);
+
+        SfxCmd.Play(
+            GetVoicePath(pool[index]),
+            VoiceVolume);
     }
     
+    // =============================================================
+    // ATTACK
+    // =============================================================
+
     public static void PlayRandomAttack()
     {
         PlayRandom(attackSfx);
     }
-    
-    public static void PlayRandomMagic()
+
+    // =============================================================
+    // MAGIC
+    // =============================================================
+
+    public static void PlayRandomPhrase()
     {
-        PlayRandom(magicSfx);
+        PlayRandom(phraseSfx);
     }
-    
-    public static void PlayRandomGameover()
+
+    // =============================================================
+    // BUFF
+    // =============================================================
+
+    public static void PlayRandomTidalFlame()
     {
-        PlayRandom(gameoverSfx);
+        PlayRandom(tidalFlameSfx);
     }
-    
+
+    // =============================================================
+    // DAMAGED
+    // =============================================================
+
     public static void PlayRandomDamaged()
     {
         PlayRandom(damagedSfx);
     }
-    
+
+    // =============================================================
+    // HIGH DAMAGE
+    // =============================================================
+
     public static void PlayRandomDamagedHigh()
     {
         PlayRandom(highDamagedSfx);
     }
-    
+
+    // =============================================================
+    // CRITICAL DAMAGE
+    // =============================================================
+
     public static void PlayRandomDamagedCritical()
     {
         PlayRandom(criticalDamagedSfx);
     }
-    
-    public static void PlayRandomDefend()
+
+    public static void PlayRandomTrance()
     {
-        PlayRandom(defendSfx);
+        PlayRandom(tranceSfx);
     }
-    
-    public static void PlayRandomFire()
-    {
-        PlayRandom(fireSfx);
-    }
-    
-    public static void PlayRandomBlizzard()
-    {
-        PlayRandom(blizzardSfx);
-    }
-    
-    public static void PlayRandomThunder()
-    {
-        PlayRandom(thunderSfx);
-    }
+
+    // =============================================================
+    // VICTORY
+    // =============================================================
 
     public static void PlayRandomVictory()
     {
         PlayRandom(victorySfx);
     }
 
-    public static void PlayRandom(string[] pool)
+    // =============================================================
+    // GAME OVER
+    // =============================================================
+
+    public static void PlayRandomGameover()
     {
-        int index = rng.Next(pool.Length);
-        SfxCmd.Play(pool[index]);
+        PlayRandom(gameoverSfx);
+    }
+    
+    public static void PlayRandomSteal()
+    {
+        PlayRandom(stealSfx);
     }
 }

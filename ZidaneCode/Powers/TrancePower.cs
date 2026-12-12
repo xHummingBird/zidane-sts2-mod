@@ -1,27 +1,40 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using Zidane.ZidaneCode.Mechanics;
 
 namespace Zidane.ZidaneCode.Powers;
 
 public class TrancePower : ZidanePower
 {
-    private const string _damageIncrease = "DamageIncrease";
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerType Type =>
+        PowerType.Buff;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new DynamicVar("DamageIncrease", 1.5m),
-    ];
-    
-    public override async Task AfterBlockCleared(Creature creature)
+    public override PowerStackType StackType =>
+        PowerStackType.Counter;
+
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants)
     {
-        if (creature == base.Owner)
+        if (side != Owner.Side)
+            return;
+
+        if (!participants.Contains(Owner))
+            return;
+
+        // Reset Trance only when the final turn expires.
+        if (Owner.GetPowerAmount<TrancePower>() <= 1)
         {
-            Flash();
-            await PowerCmd.Decrement(this);
+            TranceManager.Reset(Owner.Player);
         }
+
+        await PowerCmd.Decrement(this);
     }
 }
