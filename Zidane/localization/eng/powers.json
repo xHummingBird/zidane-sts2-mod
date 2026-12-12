@@ -1,0 +1,5 @@
+{
+  "ZIDANE-TRANCE_POWER.description": "Increase damage by 50% for [blue]3[/blue] turns.",
+  "ZIDANE-TRANCE_POWER.smartDescription": "Increase damage by 50% for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+  "ZIDANE-TRANCE_POWER.title": "Trance"
+}
