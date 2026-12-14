@@ -63,12 +63,13 @@ public class Steal() : ZidaneCard(
             // SECOND DASH
             // =====================================================
 
-            await zidane.DashPast(
+            await zidane.DashTo(
                 ownerCreature,
                 play.Target,
-                attackAnim: null,
                 durationSeconds: 0.05f,
-                behindDistance: 250f);
+                distance: -250f,
+                false,
+                "steal");
 
             // =====================================================
             // STEAL GIL
@@ -85,8 +86,7 @@ public class Steal() : ZidaneCard(
                 SfxCmd.Play(play.Target.Monster.HurtSfx);
 
             relic?.StealGil(DynamicVars["Gil"].IntValue);
-            
-            await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+            await Task.Delay(150);
             await zidane.Retreat(ownerCreature, duration: 0.2f);
             await Task.Delay(50);
         }
@@ -97,12 +97,8 @@ public class Steal() : ZidaneCard(
 
             relic?.StealGil(
                 DynamicVars["Gil"].IntValue);
-
-            await CardPileCmd.Draw(
-                choiceContext,
-                DynamicVars.Cards.IntValue,
-                Owner);
         }
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
     }
 
     protected override void OnUpgrade()

@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
+using Zidane.ZidaneCode.Powers;
 
 namespace Zidane.ZidaneCode.Cards.Basic;
 
@@ -23,7 +24,8 @@ public class SwiftAttack()
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(4, ValueProp.Move),
-        new HitCountVar(2)
+        new HitCountVar(2),
+        new PowerVar<AgilityPower>(2)
     ];
 
     private static async Task WaitUntil(
@@ -84,7 +86,7 @@ public class SwiftAttack()
 
                     await WaitUntil(
                         timer,
-                        hitIndex == 1 ? 50 : 400);
+                        hitIndex == 1 ? 200 : 400);
 
                     if (currentTarget != null)
                     {
@@ -117,6 +119,7 @@ public class SwiftAttack()
                     hitCount: DynamicVars.HitCount.IntValue)
                 .Execute(choiceContext);
         }
+        await PowerCmd.Apply<AgilityPower>(choiceContext, Owner.Creature, DynamicVars["AgilityPower"].IntValue, Owner.Creature, this, false);
     }
 
     private static async Task PlaySwingSounds(
@@ -138,5 +141,6 @@ public class SwiftAttack()
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars["AgilityPower"].UpgradeValueBy(1);
     }
 }

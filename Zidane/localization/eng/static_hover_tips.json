@@ -6,11 +6,11 @@
   "ZIDANE_GIL.description": "[gold]Gil[/gold] is primarily gained through [gold]Steal[/gold].\nEvery 10 [gold]Gil[/gold] increases [gold]Critical Chance[/gold] by 1%.\nAt the end of combat, 10% of remaining [gold]Gil[/gold] is converted into Gold.\nMaximum %MAX_GIL% [gold]Gil[/gold].",
 
   "ZIDANE_TRANCE.title": "Trance",
-  "ZIDANE_TRANCE.description": "At 100 [purple]Trance[/purple], transform for 2 turns. \nDuring [purple]Trance[/purple], [gold]Thievery[/gold] cards activate their Dyne counterparts, and all Attacks have 100% [gold]Critical[/gold] chance.\nGain 3 [purple]Trance[/purple] at the start of each turn and when dealing [gold]Critical[/gold] damage.\nGain 5 [purple]Trance[/purple] whenever you play an Attack, [gold]Steal[/gold], or [gold]Thievery[/gold] card.",
+  "ZIDANE_TRANCE.description": "At 100 [purple]Trance[/purple], transform for 2 turns. \nDuring [purple]Trance[/purple], [gold]Thief Skills[/gold] activate their [purple]Dyne[/purple] counterparts, and all Attacks have 100% [gold]Critical[/gold] chance.\nGain 3 [purple]Trance[/purple] at the start of each turn and when dealing [gold]Critical[/gold] damage.\nGain 5 [purple]Trance[/purple] whenever you play an Attack, [gold]Steal[/gold], or [gold]Thievery[/gold] card.",
 
   "ZIDANE_STEAL.title": "Steal",
   "ZIDANE_STEAL.description": "Gain 5 [purple]Trance[/purple] when played. Increase [gold]Gil[/gold] stolen by your [green]Agility[/green].",
 
-  "ZIDANE_THIEVERY.title": "Thievery",
-  "ZIDANE_THIEVERY.description": "Gain 5 [purple]Trance[/purple] when played.\nDuring [purple]Trance[/purple], play this card's more powerful [red]Dyne[/red] counterpart instead."
+  "ZIDANE_THIEVERY.title": "Thief Skills",
+  "ZIDANE_THIEVERY.description": "Gain 5 [purple]Trance[/purple] when played.\nDuring [purple]Trance[/purple], play this card's more powerful [purple]Dyne[/purple] counterpart instead."
 }

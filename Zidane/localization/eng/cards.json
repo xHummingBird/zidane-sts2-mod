@@ -9,5 +9,14 @@
   "ZIDANE-STEAL.title": "Steal",
 
   "ZIDANE-DEFEND_ZIDANE.description": "Gain {Block:diff()} [gold]Block[/gold].",
-  "ZIDANE-DEFEND_ZIDANE.title": "Defend"
+  "ZIDANE-DEFEND_ZIDANE.title": "Defend",
+
+  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
+  "ZIDANE-FLEE.title": "Flee",
+
+  "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.",
+  "ZIDANE-FREE_ENERGY.title": "Free Energy",
+
+  "ZIDANE-TRANCE.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turns.",
+  "ZIDANE-TRANCE.title": "Trance"
 }

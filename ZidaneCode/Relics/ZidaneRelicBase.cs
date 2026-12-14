@@ -399,18 +399,6 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
     public override async Task AfterCombatVictory(CombatRoom room)
     {
-        int gold = (int)Math.Floor(
-            StoredGil * GoldConversionRate);
-
-        if (gold > 0)
-        {
-            await PlayerCmd.GainGold(
-                gold,
-                Owner);
-        }
-
-        SetGil(0);
-        
         Creature? creature = Owner?.Creature;
     
         if (creature == null)
