@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace Tidus.TidusCode.Extensions;
+namespace Zidane.ZidaneCode.Extensions;
 
 public static class CenterCardCinematic
 {

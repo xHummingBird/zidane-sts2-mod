@@ -1,24 +1,30 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
+using Zidane.ZidaneCode.Mechanics;
 
 namespace Zidane.ZidaneCode.Cards.Token;
 
-public class FreeEnergy() : ZidaneCard(1, CardType.Attack,
-    CardRarity.Token, TargetType.AnyEnemy)
+public class FreeEnergy() : ZidaneCard(0, CardType.Attack,
+    CardRarity.Token, TargetType.AnyEnemy), IDyneCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(14, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => 
+        [
+            new DamageVar(15, ValueProp.Move)
+        ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         var ownerCreature = Owner?.Creature;
-
+        CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
         if (ownerCreature != null && Owner?.Character is Character.Zidane zidane)
         {
             AudioHelper.PlayRandomPhrase();
@@ -36,10 +42,11 @@ public class FreeEnergy() : ZidaneCard(1, CardType.Attack,
         }
         await CommonActions.CardAttack(this, play.Target)
             .Execute(choiceContext);
+        CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(4m);
+        DynamicVars.Damage.UpgradeValueBy(4m);
     }
 }

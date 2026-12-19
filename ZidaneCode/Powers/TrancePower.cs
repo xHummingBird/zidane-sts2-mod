@@ -27,6 +27,7 @@ public class TrancePower : ZidanePower
         if (ownerCreature != null && zidane != null)
         {
             AudioHelper.PlayRandomTrance();
+            zidane.PlayAnimation(ownerCreature, "transform");
             SfxCmd.Play("res://Zidane/sfx/trance_2.wav", 0.7f);
             await Task.Delay(67);
             SfxCmd.Play("res://Zidane/sfx/trance_1.wav", 0.7f);

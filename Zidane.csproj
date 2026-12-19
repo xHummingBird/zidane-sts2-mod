@@ -60,7 +60,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="ZidaneCode\Cards\Rare\" />
         <Folder Include="ZidaneCode\Cards\Uncommon\" />
         <Folder Include="Zidane\images\card_portraits\big\"/>
         <Folder Include="Zidane\images\powers\big\"/>

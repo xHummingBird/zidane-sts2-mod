@@ -7,7 +7,9 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Powers;
@@ -27,6 +29,11 @@ public class SwiftAttack()
         new HitCountVar(2),
         new PowerVar<AgilityPower>(2)
     ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<AgilityPower>()
+    ];
 
     private static async Task WaitUntil(
         Stopwatch timer,
@@ -44,7 +51,7 @@ public class SwiftAttack()
         CardPlay play)
     {
         var ownerCreature = Owner?.Creature;
-
+        CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
         if (ownerCreature != null &&
             Owner?.Character is Character.Zidane zidane)
         {
@@ -53,16 +60,15 @@ public class SwiftAttack()
             int hitIndex = 0;
 
             Creature? currentTarget = null;
+            
+            var distance = 200f;
+            if (Owner.Creature.HasPower<TrancePower>())
+                distance = 320f;
 
             var timer = Stopwatch.StartNew();
 
             // Start dash without awaiting.
-            _ = zidane.DashTo(
-                ownerCreature,
-                play.Target,
-                durationSeconds: 0.2f,
-                distance: 200f,
-                overrideAnim: "swift");
+            zidane.DashTo(ownerCreature, play.Target, durationSeconds: 0.2f, distance: distance, overrideAnim: "swift");
 
             // Schedule the two swing sounds.
             Task swingSounds = PlaySwingSounds(timer);
@@ -89,12 +95,7 @@ public class SwiftAttack()
                         hitIndex == 1 ? 200 : 400);
 
                     if (currentTarget != null)
-                    {
-                        zidane.PlayVfxOnTarget(
-                            currentTarget,
-                            "res://Zidane/scenes/vfx.tscn",
-                            "hit_trance");
-                    }
+                        zidane.PlayHitVfx(ownerCreature, currentTarget);
                 })
                 .Execute(choiceContext);
 
@@ -119,6 +120,7 @@ public class SwiftAttack()
                     hitCount: DynamicVars.HitCount.IntValue)
                 .Execute(choiceContext);
         }
+        CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
         await PowerCmd.Apply<AgilityPower>(choiceContext, Owner.Creature, DynamicVars["AgilityPower"].IntValue, Owner.Creature, this, false);
     }
 

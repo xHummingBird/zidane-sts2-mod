@@ -19,4 +19,14 @@ public static class ZidaneStaticHoverTips
         new LocString("static_hover_tips", "ZIDANE_TRANCE.title"),
         new LocString("static_hover_tips", "ZIDANE_TRANCE.description")
     );
+    
+    public static readonly IHoverTip ThiefSkill = new HoverTip(
+        new LocString("static_hover_tips", "ZIDANE_THIEF_SKILL.title"),
+        new LocString("static_hover_tips", "ZIDANE_THIEF_SKILL.description")
+    );
+    
+    public static readonly IHoverTip Steal = new HoverTip(
+        new LocString("static_hover_tips", "ZIDANE_STEAL.title"),
+        new LocString("static_hover_tips", "ZIDANE_STEAL.description")
+    );
 }

@@ -10,6 +10,7 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -25,6 +26,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Cards.Basic;
+using Zidane.ZidaneCode.Powers;
 using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Character;
@@ -818,6 +820,23 @@ public class Zidane : PlaceholderCharacterModel
                 }
             }
         }
+    }
+    
+    public void PlayHitVfx(Creature attacker, Creature target)
+    {
+        PlayVfxOnTarget(
+            target,
+            "res://Zidane/scenes/vfx.tscn",
+            attacker.IsTrance() ? "hit_trance" : "hit_normal");
+    }
+
+    public void PlaySwingSfx(Creature creature)
+    {
+        SfxCmd.Play(
+            creature.HasPower<TrancePower>()
+                ? "res://Zidane/sfx/imported/swift_attack_swing.wav"
+                : "res://Zidane/sfx/imported/swing_1.wav",
+            0.6f);
     }
 
     // =============================================================

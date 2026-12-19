@@ -83,6 +83,10 @@ public static class BattleTheme
         new(
             "res://Zidane/music/B09_01.mp3",
             -8f
+        ),
+        new (
+        "res://Zidane/music/118 Battle.mp3",
+        5f
         )
     ];
 
@@ -157,8 +161,8 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act2Elite =
     [
         new(
-            "res://Zidane/music/106 Hurry!!.mp3",
-            0f
+            "res://Zidane/music/B09_02.mp3",
+            -7f
         ),
 
         new(
@@ -197,13 +201,8 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act1Boss =
     [
         new(
-            "res://Zidane/music/116 Enemy Attack.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/310 Crisis.mp3",
-            0f
+            "res://Zidane/music/B09_02.mp3",
+            -7f
         )
     ];
 
@@ -223,8 +222,8 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act3Boss =
     [
         new(
-            "res://Zidane/music/105b Other World (Alternate 2).mp3",
-            0f
+            "res://Zidane/music/BS09.mp3",
+            -8f
         ),
 
         new(
@@ -244,52 +243,76 @@ public static class BattleTheme
 
     public static void StopVanillaMusicOnly()
     {
-        var controller =
-            NRunMusicController.Instance;
+        if (_vanillaMusicMuted)
+            return;
+
+        var controller = NRunMusicController.Instance;
 
         if (controller == null)
             return;
 
-        var proxy = AccessTools.Field(
-                typeof(NRunMusicController),
-                "_proxy")
-            .GetValue(controller) as Node;
+        var proxyField = AccessTools.Field(
+            typeof(NRunMusicController),
+            "_proxy");
 
-        proxy?.Call("stop_music");
+        if (proxyField == null)
+            return;
+
+        var proxy =
+            proxyField.GetValue(controller) as Node;
+
+        if (proxy == null)
+            return;
+
+        proxy.Call("stop_music");
+
+        _vanillaMusicMuted = true;
     }
 
     public static void ResumeVanillaMusic()
     {
-        var controller =
-            NRunMusicController.Instance;
+        if (!_vanillaMusicMuted)
+            return;
+
+        var controller = NRunMusicController.Instance;
 
         if (controller == null)
             return;
 
-        var proxy = AccessTools.Field(
-                typeof(NRunMusicController),
-                "_proxy")
-            .GetValue(controller) as Node;
+        var proxyField = AccessTools.Field(
+            typeof(NRunMusicController),
+            "_proxy");
+
+        var currentTrackField = AccessTools.Field(
+            typeof(NRunMusicController),
+            "_currentTrack");
+
+        if (proxyField == null ||
+            currentTrackField == null)
+            return;
+
+        var proxy =
+            proxyField.GetValue(controller) as Node;
 
         string? currentTrack =
-            AccessTools.Field(
-                    typeof(NRunMusicController),
-                    "_currentTrack")
-                .GetValue(controller) as string;
+            currentTrackField.GetValue(controller) as string;
 
-        proxy?.Call("stop_music");
+        if (proxy == null)
+            return;
 
-        if (!string.IsNullOrEmpty(currentTrack))
-        {
-            proxy?.Call(
-                "update_music",
-                currentTrack);
+        _vanillaMusicMuted = false;
 
-            proxy?.Call(
-                "update_global_parameter",
-                "Progress",
-                7);
-        }
+        if (string.IsNullOrEmpty(currentTrack))
+            return;
+
+        proxy.Call(
+            "update_music",
+            currentTrack);
+
+        proxy.Call(
+            "update_global_parameter",
+            "Progress",
+            7);
     }
 
     public static void RestoreVanillaMusic()

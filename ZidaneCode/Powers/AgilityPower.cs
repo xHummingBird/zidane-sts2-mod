@@ -1,9 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
+using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Mechanics;
 
 namespace Zidane.ZidaneCode.Powers;
@@ -37,6 +40,26 @@ public class AgilityPower : ZidanePower
     {
         DynamicVars["CritDamage"].BaseValue =
             Amount * 0.5m;
+    }
+    
+    public override decimal ModifyDamageAdditive(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (dealer != Owner)
+            return 0m;
+
+        if (cardSource is not FreeEnergy)
+            return 0m;
+
+        if (!props.IsPoweredAttack())
+            return 0m;
+
+        return Amount;
     }
 
     public override Task AfterRemoved(Creature oldOwner)

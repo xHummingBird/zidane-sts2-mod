@@ -2,7 +2,7 @@
   "ZIDANE-STRIKE_ZIDANE.description": "Deal {Damage:diff()} damage.",
   "ZIDANE-STRIKE_ZIDANE.title": "Strike",
 
-  "ZIDANE-SWIFT_ATTACK.description": "Deal {Damage:diff()} damage 2 times.",
+  "ZIDANE-SWIFT_ATTACK.description": "Deal {Damage:diff()} damage 2 times. \nGain {AgilityPower:diff()} [green]Agility[/green]",
   "ZIDANE-SWIFT_ATTACK.title": "Swift Attack",
 
   "ZIDANE-STEAL.description": "[gold]Steal[/gold] {Gil:diff()} [gold]Gil[/gold].\nDraw {Cards:diff()} card{Cards:plural:|s}.",
@@ -11,12 +11,31 @@
   "ZIDANE-DEFEND_ZIDANE.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "ZIDANE-DEFEND_ZIDANE.title": "Defend",
 
-  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
+  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} [green]Agility[/green]. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
 
-  "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.",
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
+  "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your [gold]Agility[/gold].",
 
   "ZIDANE-TRANCE.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turns.",
-  "ZIDANE-TRANCE.title": "Trance"
+  "ZIDANE-TRANCE.title": "Trance",
+
+  "ZIDANE-MEO_TWISTER.description": "Deal {Damage:diff()} damage to ALL enemies. \n[gold]Exhaust[/gold] up to 2 cards from your [gold]Hand[/gold].\nDeal {ExtraDamage:diff()} additional damage for each card [gold]Exhausted[/gold]",
+  "ZIDANE-MEO_TWISTER.selectionScreenPrompt": "Choose up to 2 cards to exhaust.",
+  "ZIDANE-MEO_TWISTER.title": "Meo Twister",
+  
+  "ZIDANE-STELLAR_CIRCLE.title": "Stellar Circle 5",
+  "ZIDANE-STELLAR_CIRCLE.description": "Deal {CalculatedDamage:diff()} damage.\nDeal {IfUpgraded:show:75|50}% more damage to enemies with debuffs.",
+  
+  "ZIDANE-THIEVERY.title": "Thievery",
+  "ZIDANE-THIEVERY.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Steal[/gold] card played this combat.",
+  
+  "ZIDANE-GRAND_LETHAL.title": "Grand Lethal",
+  "ZIDANE-GRAND_LETHAL.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Steal[/gold] card played this combat.",
+
+  "ZIDANE-TIDAL_FLAME.description": "Deal {Damage:diff()} damage to ALL enemies. \nApply 2 [gold]Vulnerable[/gold] and [gold]Weak[/gold] to ALL enemies.",
+  "ZIDANE-TIDAL_FLAME.title": "Tidal Flame",
+
+  "ZIDANE-SHIFT_BREAK.description": "Remove all [gold]Block[/gold] from ALL enemies. \nDeal {Damage:diff()} damage to ALL enemies.",
+  "ZIDANE-SHIFT_BREAK.title": "Shift Break"
 }

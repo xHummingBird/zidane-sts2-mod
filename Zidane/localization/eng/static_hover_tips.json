@@ -11,6 +11,6 @@
   "ZIDANE_STEAL.title": "Steal",
   "ZIDANE_STEAL.description": "Gain 5 [purple]Trance[/purple] when played. Increase [gold]Gil[/gold] stolen by your [green]Agility[/green].",
 
-  "ZIDANE_THIEVERY.title": "Thief Skills",
-  "ZIDANE_THIEVERY.description": "Gain 5 [purple]Trance[/purple] when played.\nDuring [purple]Trance[/purple], play this card's more powerful [purple]Dyne[/purple] counterpart instead."
+  "ZIDANE_THIEF_SKILL.title": "Thief Skill",
+  "ZIDANE_THIEF_SKILL.description": "Gain 5 [purple]Trance[/purple] when played.\nDuring [purple]Trance[/purple], play its [purple]Dyne[/purple] counterpart instead. You can only play one [purple]Dyne[/purple] per turn."
 }
