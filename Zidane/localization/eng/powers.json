@@ -67,6 +67,10 @@
   "ZIDANE-TROUBLE_POWER.description": "Whenever this enemy takes unblocked Attack damage, deal that much damage to ALL other enemies.",
   "ZIDANE-TROUBLE_POWER.smartDescription": "Whenever this enemy takes unblocked Attack damage, deal that much damage to ALL other enemies.\nLasts for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
 
+  "ZIDANE-BRIGHT_EYES_POWER.title": "Bright Eyes",
+  "ZIDANE-BRIGHT_EYES_POWER.description": "Your [gold]Critical[/gold] chance is doubled.",
+  "ZIDANE-BRIGHT_EYES_POWER.smartDescription": "Your [gold]Critical[/gold] chance is doubled.\nLasts for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+
   "ZIDANE-TRANCE_READY_POWER.title": "Trance Ready",
   "ZIDANE-TRANCE_READY_POWER.description": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold].",
   "ZIDANE-TRANCE_READY_POWER.smartDescription": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold]."

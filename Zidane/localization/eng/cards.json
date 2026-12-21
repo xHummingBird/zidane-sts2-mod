@@ -14,6 +14,9 @@
   "ZIDANE-AVOIDANCE.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} card{Cards:plural:|s}.",
   "ZIDANE-AVOIDANCE.title": "Avoidance",
 
+  "ZIDANE-BRIGHT_EYES.description": "For {BrightEyesPower:diff()} {BrightEyesPower:plural:turn|turns}, double your [gold]Critical[/gold] chance.",
+  "ZIDANE-BRIGHT_EYES.title": "Bright Eyes",
+
   "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
 
