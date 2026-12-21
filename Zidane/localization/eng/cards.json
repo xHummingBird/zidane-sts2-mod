@@ -42,6 +42,9 @@
   "ZIDANE-PICKPOCKET.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}. Apply {WeakPower:diff()} [gold]Weak[/gold].",
   "ZIDANE-PICKPOCKET.title": "Pickpocket",
 
+  "ZIDANE-PILFER.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}. If the enemy has [gold]Trouble[/gold], double the steal amount.",
+  "ZIDANE-PILFER.title": "Pilfer",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
