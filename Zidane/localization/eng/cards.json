@@ -39,6 +39,9 @@
   "ZIDANE-PARRY.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {Trance:diff()} {TranceIcon}.",
   "ZIDANE-PARRY.title": "Parry",
 
+  "ZIDANE-PICKPOCKET.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}. Apply {WeakPower:diff()} [gold]Weak[/gold].",
+  "ZIDANE-PICKPOCKET.title": "Pickpocket",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
