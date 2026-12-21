@@ -16,6 +16,8 @@
 
   "ZIDANE-BRIGHT_EYES.description": "For {BrightEyesPower:diff()} {BrightEyesPower:plural:turn|turns}, double your [gold]Critical[/gold] chance.",
   "ZIDANE-BRIGHT_EYES.title": "Bright Eyes",
+  "ZIDANE-COUNTER.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {ThornsPower:diff()} [gold]Thorns[/gold] this turn.",
+  "ZIDANE-COUNTER.title": "Counter",
 
   "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
