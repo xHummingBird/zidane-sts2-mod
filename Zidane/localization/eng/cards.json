@@ -36,6 +36,9 @@
   "ZIDANE-MISDIRECTION.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a [gold]Thief Skill[/gold] this turn, this card costs 0{energyPrefix:energyIcons(1)}.",
   "ZIDANE-MISDIRECTION.title": "Misdirection",
 
+  "ZIDANE-PARRY.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {Trance:diff()} {TranceIcon}.",
+  "ZIDANE-PARRY.title": "Parry",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
