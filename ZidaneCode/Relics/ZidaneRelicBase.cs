@@ -166,6 +166,15 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         CriticalChanged?.Invoke();
     }
 
+    public void RemoveCriticalChance(decimal amount)
+    {
+        if (amount <= 0m)
+            return;
+    
+        _bonusCritChance -= amount;
+        CriticalChanged?.Invoke();
+    }
+
     public void ResetCriticalBonuses()
     {
         _bonusCritChance = 0m;
