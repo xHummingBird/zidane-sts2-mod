@@ -24,6 +24,9 @@
   "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
 
+  "ZIDANE-FLEE_GIL.description": "Gain {Block:diff()} [gold]Block[/gold]. If you have more than 150 {GilIcon}, gain {BlockNextTurnPower:diff()} [gold]Block[/gold] next turn.",
+  "ZIDANE-FLEE_GIL.title": "Flee Gil",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
