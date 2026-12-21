@@ -33,6 +33,9 @@
   "ZIDANE-LEAVE_IT_TO_ME.description": "Draw {Cards:diff()} {Cards:plural:card|cards}. Gain {AgilityPower:diff()} {AgilityIcon}.",
   "ZIDANE-LEAVE_IT_TO_ME.title": "Leave it to me",
 
+  "ZIDANE-MISDIRECTION.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a [gold]Thief Skill[/gold] this turn, this card costs 0{energyPrefix:energyIcons(1)}.",
+  "ZIDANE-MISDIRECTION.title": "Misdirection",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
