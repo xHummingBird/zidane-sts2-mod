@@ -11,6 +11,9 @@
   "ZIDANE-DEFEND_ZIDANE.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "ZIDANE-DEFEND_ZIDANE.title": "Defend",
 
+  "ZIDANE-AVOIDANCE.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} card{Cards:plural:|s}.",
+  "ZIDANE-AVOIDANCE.title": "Avoidance",
+
   "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
 
