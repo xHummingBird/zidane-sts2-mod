@@ -30,6 +30,9 @@
   "ZIDANE-GAMBLE_DEFENSE.description": "Spend {IfUpgraded:show:30|50} {GilIcon}. Gain {Block:diff()} [gold]Block[/gold].",
   "ZIDANE-GAMBLE_DEFENSE.title": "Gamble Defense",
 
+  "ZIDANE-LEAVE_IT_TO_ME.description": "Draw {Cards:diff()} {Cards:plural:card|cards}. Gain {AgilityPower:diff()} {AgilityIcon}.",
+  "ZIDANE-LEAVE_IT_TO_ME.title": "Leave it to me",
+
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
