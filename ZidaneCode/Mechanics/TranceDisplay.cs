@@ -1,6 +1,7 @@
 ﻿using Godot;
 using MegaCrit.Sts2.Core.HoverTips;
 using Zidane.ZidaneCode.Extensions;
+using Zidane.ZidaneCode.Powers;
 
 namespace Zidane.ZidaneCode.Mechanics;
 
@@ -10,7 +11,9 @@ public partial class TranceDisplay : ZidaneResourceDisplay
         "res://Zidane/scenes/trance_display.tscn";
 
     protected override string TexturePath =>
-        "res://Zidane/images/charui/trance_ui.png";
+        Player?.Creature.HasPower<TrancePower>() == true
+            ? "res://Zidane/images/charui/trance_full.png"
+            : "res://Zidane/images/charui/trance_ui.png";
 
     protected override Vector2 DisplayPosition =>
         new(-50f, -50f);

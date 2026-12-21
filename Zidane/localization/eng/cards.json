@@ -2,20 +2,20 @@
   "ZIDANE-STRIKE_ZIDANE.description": "Deal {Damage:diff()} damage.",
   "ZIDANE-STRIKE_ZIDANE.title": "Strike",
 
-  "ZIDANE-SWIFT_ATTACK.description": "Deal {Damage:diff()} damage 2 times. \nGain {AgilityPower:diff()} [green]Agility[/green]",
+  "ZIDANE-SWIFT_ATTACK.description": "Deal {Damage:diff()} damage 2 times. \nGain {AgilityPower:diff()} {AgilityIcon}.",
   "ZIDANE-SWIFT_ATTACK.title": "Swift Attack",
 
-  "ZIDANE-STEAL.description": "[gold]Steal[/gold] {Gil:diff()} [gold]Gil[/gold].\nDraw {Cards:diff()} card{Cards:plural:|s}.",
+  "ZIDANE-STEAL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDraw {Cards:diff()} card{Cards:plural:|s}.",
   "ZIDANE-STEAL.title": "Steal",
 
   "ZIDANE-DEFEND_ZIDANE.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "ZIDANE-DEFEND_ZIDANE.title": "Defend",
 
-  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} [green]Agility[/green]. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
+  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
   "ZIDANE-FLEE.title": "Flee",
 
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
-  "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your [gold]Agility[/gold].",
+  "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
   "ZIDANE-TRANCE.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turns.",
   "ZIDANE-TRANCE.title": "Trance",
@@ -43,5 +43,80 @@
   "ZIDANE-REVERSE_GAIA.description": "Deal {CalculatedDamage:diff()} damage.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Thief Skill[/gold] played this combat.\nRemove [purple]Trance[/purple].",
   
   "ZIDANE-SCOOP_ART.title": "Scoop Art",
-  "ZIDANE-SCOOP_ART.description": "Deal {Damage:diff()} damage twice.\nThis Attack deals double [gold]Critical[/gold] damage."
+  "ZIDANE-SCOOP_ART.description": "Deal {Damage:diff()} damage twice.\nThis Attack deals double [gold]Critical[/gold] damage.",
+  
+  "ZIDANE-BAKUS_CREW.title": "Baku's Crew",
+  "ZIDANE-BAKUS_CREW.description": "Gain {StrengthPower:diff()} [red]Strength[/red] and [green]Dexterity[/green].",
+  
+  "ZIDANE-MILLIONAIRE.title": "Millionaire",
+  "ZIDANE-MILLIONAIRE.description": "Whenever you play a [gold]Steal[/gold] card, draw {MillionairePower:diff()} {MillionairePower:plural:card|cards}.",
+  
+  "ZIDANE-A_PLACE_TO_CALL_HOME.title": "A Place to Call Home",
+  "ZIDANE-A_PLACE_TO_CALL_HOME.description": "At the start of your turn, add 1 random [gold]Steal[/gold] card or [gold]Thief Skill[/gold] into your [gold]Hand[/gold]. It gains [gold]Exhaust[/gold].",
+  
+  "ZIDANE-LONG_REACH.title": "Long Reach",
+  "ZIDANE-LONG_REACH.description": "Whenever you apply [gold]Trouble[/gold], gain {LongReachPower:diff()} [gold]Strength[/gold].",
+
+  "ZIDANE-MASTER_THIEF.title": "Master Thief",
+  "ZIDANE-MASTER_THIEF.description": "The first time you play a [gold]Steal[/gold] card each turn, gain {energyPrefix:energyIcons(1)}.",
+
+  "ZIDANE-ALERT.title": "Alert",
+  "ZIDANE-ALERT.description": "Whenever you play a [gold]Steal[/gold] card, gain {AlertPower:diff()} [gold]Block[/gold].",
+
+  "ZIDANE-LEVEL_UP.title": "Level Up",
+  "ZIDANE-LEVEL_UP.description": "Increase your [gold]Critical[/gold] Damage by [blue]25%[/blue].",
+
+  "ZIDANE-BANDIT.title": "Bandit",
+  "ZIDANE-BANDIT.description": "Whenever you play a [gold]Steal[/gold] card, gain {BanditPower:diff()} {GilIcon}.",
+  
+  "ZIDANE-DUAL_WIELD.title": "Dual Wield",
+  "ZIDANE-DUAL_WIELD.description": "The first non-[purple]Dyne[/purple] Attack you play each turn is played an additional time.",
+  
+  "ZIDANE-CHAIN_MASTER.title": "Chain Master",
+  "ZIDANE-CHAIN_MASTER.description": "Every 3 Attacks you play in a turn, gain {ChainMasterPower:diff()} [gold]Strength[/gold].",
+
+  "ZIDANE-GREED_IS_GOOD.title": "Greed is Good",
+  "ZIDANE-GREED_IS_GOOD.description": "At the end of combat, gain additional [gold]Gold[/gold] equal to {GreedIsGoodPower:diff()}% of your {GilIcon}.",
+
+  "ZIDANE-STICKY_FINGERS.title": "Sticky Fingers",
+  "ZIDANE-STICKY_FINGERS.description": "Whenever you play a [gold]Steal[/gold] card, deal {StickyFingersPower:diff()} damage to ALL enemies.",
+
+  "ZIDANE-VIGILANTE.title": "Vigilante",
+  "ZIDANE-VIGILANTE.description": "Enemies with [gold]Trouble[/gold] take {VigilantePower:diff()}% more damage from your Attacks.",
+
+  "ZIDANE-POWER_OF_GENOME.title": "Power of Genome",
+  "ZIDANE-POWER_OF_GENOME.description": "Whenever you play a [gold]Thief Skill[/gold], deal {PowerOfGenomePower:diff()} damage to ALL enemies.",
+
+  "ZIDANE-HIGH_TIDE.title": "High Tide",
+  "ZIDANE-HIGH_TIDE.description": "[purple]Dyne[/purple] is always [gold]Upgraded[/gold].\nGain {HighTidePower:diff()} [purple]Trance[/purple] at the start of each turn.",
+
+  "ZIDANE-NIMBLE_SLASH.title": "Nimble Slash",
+  "ZIDANE-NIMBLE_SLASH.description": "Deal damage equal to your {AgilityIcon}.{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
+
+  "ZIDANE-EYE_FOR_EYE.title": "Eye 4 Eye",
+  "ZIDANE-EYE_FOR_EYE.description": "Deal {Damage:diff()} damage.\nIf you have less than {HpThreshold:diff()}% HP, hit twice.",
+
+  "ZIDANE-MUG.title": "Mug",
+  "ZIDANE-MUG.description": "Deal {Damage:diff()} damage.\n[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
+
+  "ZIDANE-LIFE_DRAIN.title": "Life Drain",
+  "ZIDANE-LIFE_DRAIN.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDeal {Damage:diff()} damage.\nHeal HP equal to damage dealt.",
+
+  "ZIDANE-SWIPE.title": "Swipe",
+  "ZIDANE-SWIPE.description": "Deal {Damage:diff()} damage.\nGain [gold]Block[/gold] equal to damage dealt.",
+
+  "ZIDANE-BACKSTAB.title": "Backstab",
+  "ZIDANE-BACKSTAB.description": "Deal {Damage:diff()} damage.\nApply {TroublePower:diff()} [gold]Trouble[/gold].",
+
+  "ZIDANE-SNEAK_ATTACK.title": "Sneak Attack",
+  "ZIDANE-SNEAK_ATTACK.description": "Deal {Damage:diff()} damage.\nApply {TroublePower:diff()} [gold]Trouble[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "ZIDANE-DASH_AND_SLASH.title": "Dash and Slash",
+  "ZIDANE-DASH_AND_SLASH.description": "Deal {Damage:diff()} damage.\nYour next Attack costs 0{energyPrefix:energyIcons(1)}.",
+
+  "ZIDANE-SPARE_CHANGE.title": "Spare Change",
+  "ZIDANE-SPARE_CHANGE.description": "Spend 40 {GilIcon}.\nDeal {Damage:diff()} damage.\nIf you have less than 100 {GilIcon} afterward, hit twice.",
+
+  "ZIDANE-QUICK_STRIKE.title": "Quick Strike",
+  "ZIDANE-QUICK_STRIKE.description": "Deal {Damage:diff()} damage.\nIf you have 10+ {AgilityIcon}, this costs 0{energyPrefix:energyIcons(1)}."
 }

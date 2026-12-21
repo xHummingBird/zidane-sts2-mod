@@ -5,5 +5,9 @@
 
   "ZIDANE-ULTIMA_WEAPON.title": "Ultima Weapon",
   "ZIDANE-ULTIMA_WEAPON.description": "Gain 2 [green]Agility[/green] whenever you play an Attack. Maximum [gold]Gil[/gold] is increased to 750.",
-  "ZIDANE-ULTIMA_WEAPON.flavor": "Considered the most powerful weapon in the world."
+  "ZIDANE-ULTIMA_WEAPON.flavor": "Considered the most powerful weapon in the world.",
+  
+  "ZIDANE-EXPLODA.title": "Exploda",
+  "ZIDANE-EXPLODA.description": "Your [purple]Trance[/purple] lasts 1 more turn.",
+  "ZIDANE-EXPLODA.flavor": "Sword made by processing trouble knife."
 }

@@ -1,6 +1,8 @@
-﻿namespace Zidane.ZidaneCode.Relics;
+﻿using MegaCrit.Sts2.Core.Entities.Relics;
 
-public class Exploda
+namespace Zidane.ZidaneCode.Relics;
+
+public class Exploda : ZidaneRelic
 {
-    
+    public override RelicRarity Rarity => RelicRarity.Rare;
 }

@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Zidane.ZidaneCode.Cards.Common;
 using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Mechanics;
 
@@ -67,5 +68,28 @@ public class AgilityPower : ZidanePower
         DisplayAmountChanged -= UpdateCritDamage;
 
         return Task.CompletedTask;
+    }
+    
+    public override bool TryModifyEnergyCostInCombatLate(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+
+        if (card is not QuickStrike)
+            return false;
+
+        if (card.Owner.Creature != Owner)
+            return false;
+
+        if (Amount < 10)
+            return false;
+
+        if (card.Pile?.Type is not (PileType.Hand or PileType.Play))
+            return false;
+
+        modifiedCost = 0m;
+        return true;
     }
 }

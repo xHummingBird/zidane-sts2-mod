@@ -4,6 +4,7 @@ using BaseLib.Utils;
 using Zidane.ZidaneCode.Character;
 using Zidane.ZidaneCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Localization;
 
 namespace Zidane.ZidaneCode.Cards;
 
@@ -23,4 +24,22 @@ public abstract class ZidaneCard(int cost, CardType type, CardRarity rarity, Tar
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    
+    protected override void AddExtraArgsToDescription(
+        LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+
+        description.Add(
+            "TranceIcon",
+            "[img]res://Zidane/images/charui/trance_text.png[/img]");
+
+        description.Add(
+            "GilIcon",
+            "[img]res://Zidane/images/charui/gil_text.png[/img]");
+        
+        description.Add(
+            "AgilityIcon",
+            "[img]res://Zidane/images/charui/agility_text.png[/img]");
+    }
 }

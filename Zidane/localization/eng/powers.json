@@ -5,5 +5,69 @@
   
   "ZIDANE-AGILITY_POWER.title": "Agility",
   "ZIDANE-AGILITY_POWER.description": "Increases [gold]Gil[/gold] gained from [gold]Steal[/gold] by 1 and [gold]Critical[/gold] damage by 0.5% per stack.",
-  "ZIDANE-AGILITY_POWER.smartDescription": "Increases [gold]Gil[/gold] gained from [gold]Steal[/gold] by {Amount}.\nIncreases [gold]Critical[/gold] damage by {CritDamage}%."
+  "ZIDANE-AGILITY_POWER.smartDescription": "Increases [gold]Gil[/gold] gained from [gold]Steal[/gold] by {Amount}.\nIncreases [gold]Critical[/gold] damage by {CritDamage}%.",
+  
+  "ZIDANE-MILLIONAIRE_POWER.title": "Millionaire",
+  "ZIDANE-MILLIONAIRE_POWER.description": "Whenever you play a [gold]Steal[/gold] card, draw 1 card.",
+  "ZIDANE-MILLIONAIRE_POWER.smartDescription": "Whenever you play a [gold]Steal[/gold] card, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+  
+  "ZIDANE-A_PLACE_TO_CALL_HOME_POWER.title": "A Place to Call Home",
+  "ZIDANE-A_PLACE_TO_CALL_HOME_POWER.description": "At the start of your turn, add 1 random [gold]Steal[/gold] or [gold]Thief Skill[/gold] into your [gold]Hand[/gold]. It gains [gold]Exhaust[/gold].",
+  "ZIDANE-A_PLACE_TO_CALL_HOME_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] random [gold]Steal[/gold] or [gold]Thief Skill[/gold] {Amount:plural:card|cards} into your [gold]Hand[/gold]. {Amount:plural:It gains|They gain} [gold]Exhaust[/gold].",
+  
+  "ZIDANE-LONG_REACH_POWER.title": "Long Reach",
+  "ZIDANE-LONG_REACH_POWER.description": "Whenever you apply [gold]Trouble[/gold], gain [blue]1[/blue] [gold]Strength[/gold].",
+  "ZIDANE-LONG_REACH_POWER.smartDescription": "Whenever you apply [gold]Trouble[/gold], gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+
+  "ZIDANE-MASTER_THIEF_POWER.title": "Master Thief",
+  "ZIDANE-MASTER_THIEF_POWER.description": "The first time you play a [gold]Steal[/gold] card each turn, gain [gold]Energy[/gold].",
+  "ZIDANE-MASTER_THIEF_POWER.smartDescription": "The first time you play a [gold]Steal[/gold] card each turn, gain {Amount} {energyPrefix:energyIcons(1)}.",
+
+  "ZIDANE-ALERT_POWER.title": "Alert",
+  "ZIDANE-ALERT_POWER.description": "Whenever you play a [gold]Steal[/gold] card, gain [blue]4[/blue] [gold]Block[/gold].",
+  "ZIDANE-ALERT_POWER.smartDescription": "Whenever you play a [gold]Steal[/gold] card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+
+  "ZIDANE-LEVEL_UP_POWER.title": "Level Up",
+  "ZIDANE-LEVEL_UP_POWER.description": "Increases [gold]Critical[/gold] Damage.",
+  "ZIDANE-LEVEL_UP_POWER.smartDescription": "Increases [gold]Critical[/gold] Damage by [blue]{Amount}%[/blue].",
+
+  "ZIDANE-BANDIT_POWER.title": "Bandit",
+  "ZIDANE-BANDIT_POWER.description": "Whenever you play a [gold]Steal[/gold] card, gain [blue]10[/blue] [gold]Gil[/gold].",
+  "ZIDANE-BANDIT_POWER.smartDescription": "Whenever you play a [gold]Steal[/gold] card, gain [blue]{Amount}[/blue] [gold]Gil[/gold].",
+
+  "ZIDANE-DUAL_WIELD_POWER.title": "Dual Wield",
+  "ZIDANE-DUAL_WIELD_POWER.description": "The first non-[purple]Dyne[/purple] Attack you play each turn is played an additional time.",
+  "ZIDANE-DUAL_WIELD_POWER.smartDescription": "The first [blue]{Amount}[/blue] non-[purple]Dyne[/purple] {Amount:plural:Attack|Attacks} you play each turn {Amount:plural:is|are} played an additional time.",
+  
+  "ZIDANE-CHAIN_MASTER_POWER.title": "Chain Master",
+  "ZIDANE-CHAIN_MASTER_POWER.description": "Every 3 Attacks you play in a turn, gain Strength.",
+  "ZIDANE-CHAIN_MASTER_POWER.smartDescription": "Every 3 Attacks you play in a turn, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+
+  "ZIDANE-GREED_IS_GOOD_POWER.title": "Greed is Good",
+  "ZIDANE-GREED_IS_GOOD_POWER.description": "Gain additional [gold]Gold[/gold] at the end of combat.",
+  "ZIDANE-GREED_IS_GOOD_POWER.smartDescription": "At the end of combat, gain additional [gold]Gold[/gold] equal to [blue]{Amount}%[/blue] of your [gold]Gil[/gold].",
+
+  "ZIDANE-STICKY_FINGERS_POWER.title": "Sticky Fingers",
+  "ZIDANE-STICKY_FINGERS_POWER.description": "Whenever you play a [gold]Steal[/gold] card, deal damage to ALL enemies.",
+  "ZIDANE-STICKY_FINGERS_POWER.smartDescription": "Whenever you play a [gold]Steal[/gold] card, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+
+  "ZIDANE-VIGILANTE_POWER.title": "Vigilante",
+  "ZIDANE-VIGILANTE_POWER.description": "Enemies with [gold]Trouble[/gold] take more damage from your Attacks.",
+  "ZIDANE-VIGILANTE_POWER.smartDescription": "Enemies with [gold]Trouble[/gold] take [blue]{Amount}%[/blue] more damage from your Attacks.",
+
+  "ZIDANE-POWER_OF_GENOME_POWER.title": "Power of Genome",
+  "ZIDANE-POWER_OF_GENOME_POWER.description": "Whenever you play a [gold]Thief Skill[/gold], deal damage to ALL enemies.",
+  "ZIDANE-POWER_OF_GENOME_POWER.smartDescription": "Whenever you play a [gold]Thief Skill[/gold], deal [blue]{Amount}[/blue] damage to ALL enemies.",
+  
+  "ZIDANE-HIGH_TIDE_POWER.title": "High Tide",
+  "ZIDANE-HIGH_TIDE_POWER.description": "[purple]Dyne[/purple] cards are always [gold]Upgraded[/gold].\nAt the start of your turn, gain [blue]5[/blue] [purple]Trance[/purple].",
+  "ZIDANE-HIGH_TIDE_POWER.smartDescription": "[purple]Dyne[/purple] cards are always [gold]Upgraded[/gold].\nAt the start of your turn, gain [blue]{Amount}[/blue] [purple]Trance[/purple].",
+  
+  "ZIDANE-TROUBLE_POWER.title": "Trouble",
+  "ZIDANE-TROUBLE_POWER.description": "Whenever this enemy takes unblocked Attack damage, deal that much damage to ALL other enemies.",
+  "ZIDANE-TROUBLE_POWER.smartDescription": "Whenever this enemy takes unblocked Attack damage, deal that much damage to ALL other enemies.\nLasts for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+
+  "ZIDANE-TRANCE_READY_POWER.title": "Trance Ready",
+  "ZIDANE-TRANCE_READY_POWER.description": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold].",
+  "ZIDANE-TRANCE_READY_POWER.smartDescription": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold]."
 }

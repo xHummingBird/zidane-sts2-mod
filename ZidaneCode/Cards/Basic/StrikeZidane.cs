@@ -10,10 +10,14 @@ using Zidane.ZidaneCode.Powers;
 namespace Zidane.ZidaneCode.Cards.Basic;
 
 public class StrikeZidane()
-    : ZidaneCard(1, CardType.Attack,
-        CardRarity.Basic, TargetType.AnyEnemy)
+    : ZidaneCard(
+        1,
+        CardType.Attack,
+        CardRarity.Basic,
+        TargetType.AnyEnemy)
 {
-    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override HashSet<CardTag> CanonicalTags =>
+        [CardTag.Strike];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -24,47 +28,10 @@ public class StrikeZidane()
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var ownerCreature = Owner?.Creature;
-
-        if (ownerCreature != null &&
-            Owner?.Character is Character.Zidane zidane)
-        {
-            AudioHelper.PlayRandomAttack();
-            
-            var distance = 250f;
-            if (Owner.Creature.HasPower<TrancePower>())
-                distance = 350f;
-
-            _ = zidane.DashTo(
-                ownerCreature, play.Target,
-                0.2f, distance, false, "attack");
-
-            await Task.Delay(150);
-
-            zidane.PlaySwingSfx(ownerCreature);
-
-            await Task.Delay(50);
-
-            zidane.PlayHitVfx(ownerCreature, play.Target);
-
-            await CommonActions.CardAttack(this, play.Target)
-                .Execute(choiceContext);
-
-            await Task.Delay(50);
-
-            await zidane.Retreat(
-                ownerCreature, duration: 0.2f);
-
-            await Task.Delay(50);
-        }
-        else
-        {
-            await CommonActions.CardAttack(this, play.Target)
-                .WithHitFx(
-                    "vfx/vfx_attack_slash",
-                    "res://Zidane/sfx/hit_1.wav")
-                .Execute(choiceContext);
-        }
+        await ZidaneAttackAnimations.Strike(
+            this,
+            choiceContext,
+            play);
     }
 
     protected override void OnUpgrade()

@@ -139,7 +139,8 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     public decimal CurrentCritDamage =>
         BaseCritDamage +
         AgilityCritDamageBonus +
-        _bonusCritDamage;
+        _bonusCritDamage +
+        Owner.Creature.GetPowerAmount<LevelUpPower>() / 100m;
 
     public decimal CurrentCritMultiplier =>
         1m + CurrentCritDamage;
@@ -357,23 +358,21 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         if (card.Owner != Owner)
             return;
 
-        int tranceGain = 0;
-
         bool isAttack = card.Type == CardType.Attack;
         bool isSteal = card is IStealCard;
         bool isThievery = card is IThieveryCard;
 
-        if (isAttack)
-            tranceGain += 5;
+        // Only gain 5 Trance once, regardless of overlapping types.
+        if (isAttack || isSteal || isThievery)
+        {
+            TranceManager.GainTrance(Owner, 5);
 
-        if (isSteal)
-            tranceGain += 5;
-
-        if (isThievery)
-            tranceGain += 5;
-
-        if (tranceGain > 0)
-            TranceManager.GainTrance(Owner, tranceGain);
+            await TranceManager.CheckTranceReady(
+                Owner.Creature,
+                choiceContext,
+                Owner.Creature,
+                card);
+        }
 
         // Agility only increases from Attack cards.
         if (isAttack)
@@ -383,7 +382,8 @@ public abstract class ZidaneRelicBase : ZidaneRelic
                 Owner.Creature,
                 AgilityPerAttack,
                 Owner.Creature,
-                card, true);
+                card,
+                true);
         }
     }
     
@@ -439,9 +439,16 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         if (!room.RoomType.IsCombatRoom())
             return false;
 
-        int gold = (int)Math.Floor(
-            StoredGil * GoldConversionRate);
+        decimal conversionRate = GoldConversionRate;
 
+        int bonusPercent =
+            Owner.Creature.GetPowerAmount<GreedIsGoodPower>();
+
+        conversionRate += bonusPercent / 100m;
+
+        int gold = (int)Math.Floor(
+            StoredGil * conversionRate);
+        
         if (gold <= 0)
             return false;
 
