@@ -37,5 +37,11 @@
   "ZIDANE-TIDAL_FLAME.title": "Tidal Flame",
 
   "ZIDANE-SHIFT_BREAK.description": "Remove all [gold]Block[/gold] from ALL enemies. \nDeal {Damage:diff()} damage to ALL enemies.",
-  "ZIDANE-SHIFT_BREAK.title": "Shift Break"
+  "ZIDANE-SHIFT_BREAK.title": "Shift Break",
+  
+  "ZIDANE-REVERSE_GAIA.title": "Reverse Gaia",
+  "ZIDANE-REVERSE_GAIA.description": "Deal {CalculatedDamage:diff()} damage.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Thief Skill[/gold] played this combat.\nRemove [purple]Trance[/purple].",
+  
+  "ZIDANE-SCOOP_ART.title": "Scoop Art",
+  "ZIDANE-SCOOP_ART.description": "Deal {Damage:diff()} damage twice.\nThis Attack deals double [gold]Critical[/gold] damage."
 }

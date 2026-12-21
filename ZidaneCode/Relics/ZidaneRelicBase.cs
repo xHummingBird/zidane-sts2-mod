@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
+using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Powers;
@@ -269,6 +270,9 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
         if (!_critActivated)
             return 1m;
+        
+        if (cardSource is ScoopArt)
+            return 1m + CurrentCritDamage * 2m;
 
         return CurrentCritMultiplier;
     }

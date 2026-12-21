@@ -63,7 +63,7 @@ public class SwiftAttack()
             
             var distance = 200f;
             if (Owner.Creature.HasPower<TrancePower>())
-                distance = 320f;
+                distance = 350f;
 
             var timer = Stopwatch.StartNew();
 

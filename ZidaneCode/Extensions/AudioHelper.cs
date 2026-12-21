@@ -95,7 +95,8 @@ public static class AudioHelper
         "trance_2.wav",
         "trance_3.wav",
         "trance_4.wav",
-        "trance_5.wav"
+        "trance_5.wav",
+        "steal (3).wav",
     };
     
 
@@ -111,7 +112,6 @@ public static class AudioHelper
     {
         "steal (1).wav",
         "steal (2).wav",
-        "steal (3).wav",
         "steal (4).wav",
         "steal (5).wav",
         "steal (6).wav",

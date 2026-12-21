@@ -51,7 +51,7 @@ public class StellarCircle()
             );
             SfxCmd.Play("res://Zidane/sfx/wind.wav", 0.7f);
             await Task.Delay(550);
-            SfxCmd.Play("res://Zidane/sfx/wind.wav", 0.7f);
+            SfxCmd.Play("res://Zidane/sfx/hit_spin.wav", 0.7f);
             await Task.Delay(50);
         }
         await CommonActions.CardAttack(this, play.Target)

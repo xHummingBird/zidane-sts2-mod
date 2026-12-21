@@ -33,7 +33,7 @@ public class StrikeZidane()
             
             var distance = 250f;
             if (Owner.Creature.HasPower<TrancePower>())
-                distance = 320f;
+                distance = 350f;
 
             _ = zidane.DashTo(
                 ownerCreature, play.Target,
