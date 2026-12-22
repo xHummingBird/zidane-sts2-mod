@@ -85,17 +85,20 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     }
 
     public int GetStealAmount(int baseAmount)
-{
-    if (baseAmount <= 0)
-        return 0;
+    {
+        if (baseAmount <= 0)
+            return 0;
 
-    int amount = baseAmount + CurrentAgility;
+        int amount = baseAmount + CurrentAgility;
 
-    if (Owner.Creature.HasPower<ThiefsPloyPower>())
-        amount *= 2;
+        if (Owner.GetRelic<ThiefsGlove>() != null)
+            amount += 10;
 
-    return amount;
-}
+        if (Owner.Creature.HasPower<ThiefsPloyPower>())
+            amount *= 2;
+
+        return amount;
+    }
 
     public void StealGil(int baseAmount)
     {

@@ -55,6 +55,36 @@ public class TroublePower : ZidanePower
                 null);
     }
 
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (target != Owner)
+            return 1m;
+
+        if (!props.IsPoweredAttack())
+            return 1m;
+
+        if (dealer?.Player == null)
+            return 1m;
+
+        decimal bonus = 0m;
+
+        int vigilanteAmount =
+            dealer.GetPowerAmount<VigilantePower>();
+
+        bonus += vigilanteAmount / 100m;
+
+        if (dealer.Player.GetRelic<TheaterTicket>() != null)
+            bonus += 0.25m;
+
+        return 1m + bonus;
+    }
+
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
         CombatSide side,

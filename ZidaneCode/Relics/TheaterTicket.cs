@@ -1,6 +1,9 @@
-﻿namespace Zidane.ZidaneCode.Relics;
+﻿using MegaCrit.Sts2.Core.Entities.Relics;
 
-public class TheaterTicket
+namespace Zidane.ZidaneCode.Relics;
+
+public class TheaterTicket : ZidaneRelic
 {
-    
+    public override RelicRarity Rarity =>
+        RelicRarity.Shop;
 }

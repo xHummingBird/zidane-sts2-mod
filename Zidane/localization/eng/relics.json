@@ -8,6 +8,30 @@
   "ZIDANE-ULTIMA_WEAPON.flavor": "Considered the most powerful weapon in the world.",
   
   "ZIDANE-EXPLODA.title": "Exploda",
-  "ZIDANE-EXPLODA.description": "Your [purple]Trance[/purple] lasts 1 more turn.",
-  "ZIDANE-EXPLODA.flavor": "Sword made by processing trouble knife."
+  "ZIDANE-EXPLODA.description": "[purple]Trance[/purple] lasts 1 more turn.",
+  "ZIDANE-EXPLODA.flavor": "Sword made by processing trouble knife.",
+
+  "ZIDANE-THEATER_TICKET.title": "Theater Ticket",
+  "ZIDANE-THEATER_TICKET.description": "Enemies with [gold]Trouble[/gold] take 25% more damage.",
+  "ZIDANE-THEATER_TICKET.flavor": "If you look really closely, it actually reads, \"I Want to Be Your Kitty Cat.\"",
+
+  "ZIDANE-BLUTZENS_ARMOR.title": "Blutzen's Armor",
+  "ZIDANE-BLUTZENS_ARMOR.description": "Whenever you play a [purple]Thief Skill[/purple], gain 3 [gold]Block[/gold].",
+  "ZIDANE-BLUTZENS_ARMOR.flavor": "Borrowed from Blutzen. Return date unspecified.",
+
+  "ZIDANE-THIEFS_GLOVE.title": "Thief's Gloves",
+  "ZIDANE-THIEFS_GLOVE.description": "Whenever you [gold]Steal[/gold], gain 10 additional {GilIcon}.",
+  "ZIDANE-THIEFS_GLOVE.flavor": "Gloves used by thieves.",
+
+  "ZIDANE-BUTTERFLY_SWORD.title": "Butterfly Sword",
+  "ZIDANE-BUTTERFLY_SWORD.description": "At the start of each combat, gain 20 {TranceIcon}.",
+  "ZIDANE-BUTTERFLY_SWORD.flavor": "Be sure not to put your eye out when swinging this pointy, many-pronged sword.",
+
+  "ZIDANE-ORICHALCON.title": "Orichalcon",
+  "ZIDANE-ORICHALCON.description": "[purple]Thief Skills[/purple] and [purple]Dyne[/purple] Attacks deal 25% more damage.",
+  "ZIDANE-ORICHALCON.flavor": "The most powerful thief's dagger.",
+
+  "ZIDANE-CINNAS_HAMMER.title": "Cinna's Hammer",
+  "ZIDANE-CINNAS_HAMMER.description": "At the start of each combat, add a random Power into your [gold]Hand[/gold]. It gains [gold]Retain[/gold].",
+  "ZIDANE-CINNAS_HAMMER.flavor": "Just a regular hammer."
 }
