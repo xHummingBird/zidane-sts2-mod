@@ -28,7 +28,7 @@ public class Prestidigitation()
     {
         CardModel? card = CardFactory.GetDistinctForCombat(
             Owner,
-            ModelDb.Character<Zidane>()
+            ModelDb.Character<Character.Zidane>()
                 .CardPool
                 .GetUnlockedCards(
                     Owner.UnlockState,

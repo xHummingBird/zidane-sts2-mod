@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Zidane.ZidaneCode.Cards.Token;
+using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Powers;
 

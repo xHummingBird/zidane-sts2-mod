@@ -106,7 +106,7 @@
   "ZIDANE-CHAIN_MASTER.title": "Chain Master",
   "ZIDANE-CHAIN_MASTER.description": "Every 3 Attacks you play in a turn, gain {ChainMasterPower:diff()} [gold]Strength[/gold].",
 
-  "ZIDANE-GREED_IS_GOOD.title": "Greed is Good",
+  "ZIDANE-GREED_IS_GOOD.title": "Chocograph",
   "ZIDANE-GREED_IS_GOOD.description": "At the end of combat, gain additional [gold]Gold[/gold] equal to {GreedIsGoodPower:diff()}% of your {GilIcon}.",
 
   "ZIDANE-STICKY_FINGERS.title": "Sticky Fingers",
@@ -130,7 +130,7 @@
   "ZIDANE-MUG.title": "Mug",
   "ZIDANE-MUG.description": "Deal {Damage:diff()} damage.\n[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
 
-  "ZIDANE-LIFE_DRAIN.title": "Life Drain",
+  "ZIDANE-LIFE_DRAIN.title": "Soul Steal",
   "ZIDANE-LIFE_DRAIN.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDeal {Damage:diff()} damage.\nHeal HP equal to damage dealt.",
 
   "ZIDANE-SWIPE.title": "Swipe",
@@ -145,7 +145,7 @@
   "ZIDANE-DASH_AND_SLASH.title": "Dash and Slash",
   "ZIDANE-DASH_AND_SLASH.description": "Deal {Damage:diff()} damage.\nYour next Attack costs 0{energyPrefix:energyIcons(1)}.",
 
-  "ZIDANE-SPARE_CHANGE.title": "Spare Change",
+  "ZIDANE-SPARE_CHANGE.title": "Payday",
   "ZIDANE-SPARE_CHANGE.description": "Spend 40 {GilIcon}.\nDeal {Damage:diff()} damage.\nIf you have less than 100 {GilIcon} afterward, hit twice.",
 
   "ZIDANE-QUICK_STRIKE.title": "Quick Strike",
@@ -160,7 +160,7 @@
   "ZIDANE-DETECT.title": "Detect",
   "ZIDANE-DETECT.description": "If the enemy has [gold]Weak[/gold], apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nIf the enemy has [gold]Vulnerable[/gold], apply {WeakPower:diff()} [gold]Weak[/gold].",
 
-  "ZIDANE-GREAT_ENDURANCE.title": "Great Endurance",
+  "ZIDANE-GREAT_ENDURANCE.title": "Something To Protect",
   "ZIDANE-GREAT_ENDURANCE.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Trance:diff()} {TranceIcon}.",
 
   "ZIDANE-HOARD.title": "Hoard",
@@ -172,7 +172,7 @@
   "ZIDANE-MUG_BLOODLUST.title": "Mug Bloodlust",
   "ZIDANE-MUG_BLOODLUST.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {Trance:diff()} {TranceIcon}.",
 
-  "ZIDANE-STRENGTH_DRAIN.title": "Strength Drain",
+  "ZIDANE-STRENGTH_DRAIN.title": "Strength Steal",
   "ZIDANE-STRENGTH_DRAIN.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {StrengthPower:diff()} [gold]Strength[/gold] this turn.",
 
   "ZIDANE-POACH.title": "Poach",

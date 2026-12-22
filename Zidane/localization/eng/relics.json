@@ -20,11 +20,11 @@
   "ZIDANE-BLUTZENS_ARMOR.flavor": "Borrowed from Blutzen. Return date unspecified.",
 
   "ZIDANE-THIEFS_GLOVE.title": "Thief's Gloves",
-  "ZIDANE-THIEFS_GLOVE.description": "Whenever you [gold]Steal[/gold], gain 10 additional {GilIcon}.",
+  "ZIDANE-THIEFS_GLOVE.description": "Whenever you [gold]Steal[/gold], gain 10 additional [gold]Gil[/gold].",
   "ZIDANE-THIEFS_GLOVE.flavor": "Gloves used by thieves.",
 
   "ZIDANE-BUTTERFLY_SWORD.title": "Butterfly Sword",
-  "ZIDANE-BUTTERFLY_SWORD.description": "At the start of each combat, gain 20 {TranceIcon}.",
+  "ZIDANE-BUTTERFLY_SWORD.description": "At the start of each combat, gain 20 [purple]Trance[/purple].",
   "ZIDANE-BUTTERFLY_SWORD.flavor": "Be sure not to put your eye out when swinging this pointy, many-pronged sword.",
 
   "ZIDANE-ORICHALCON.title": "Orichalcon",
@@ -33,5 +33,9 @@
 
   "ZIDANE-CINNAS_HAMMER.title": "Cinna's Hammer",
   "ZIDANE-CINNAS_HAMMER.description": "At the start of each combat, add a random Power into your [gold]Hand[/gold]. It gains [gold]Retain[/gold].",
-  "ZIDANE-CINNAS_HAMMER.flavor": "Just a regular hammer."
+  "ZIDANE-CINNAS_HAMMER.flavor": "Just a regular hammer.",
+
+  "ZIDANE-MINI_PRIMA_VISTA.title": "Mini Prima Vista",
+  "ZIDANE-MINI_PRIMA_VISTA.description": "At the start of each combat, gain 50 [gold]Gil[/gold].",
+  "ZIDANE-MINI_PRIMA_VISTA.flavor": "A miniature replica of the legendary theater ship."
 }

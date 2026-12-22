@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
+using Zidane.ZidaneCode.Powers;
 
 namespace Zidane.ZidaneCode.Cards.Uncommon;
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,14 +28,14 @@ public class ThiefsPloy()
         await PowerCmd.Apply<ThiefsPloyPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars.Power<ThiefsPloyPower>().BaseValue,
+            DynamicVars["ThiefsPloyPower"].BaseValue,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<ThiefsPloyPower>()
+        DynamicVars["ThiefsPloyPower"]
             .UpgradeValueBy(1);
     }
 }

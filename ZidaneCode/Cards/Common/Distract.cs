@@ -13,7 +13,7 @@ public class Distract()
         0,
         CardType.Skill,
         CardRarity.Common,
-        TargetType.AllEnemies), ITrouble
+        TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

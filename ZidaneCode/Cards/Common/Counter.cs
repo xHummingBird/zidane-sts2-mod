@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
+using Zidane.ZidaneCode.Powers;
 
 namespace Zidane.ZidaneCode.Cards.Common;
 

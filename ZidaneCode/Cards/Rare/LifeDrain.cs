@@ -1,4 +1,9 @@
-﻿using BaseLib.Utils;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -12,10 +17,10 @@ namespace Zidane.ZidaneCode.Cards.Rare;
 
 public class LifeDrain()
     : ZidaneCard(
-            2,
-            CardType.Attack,
-            CardRarity.Rare,
-            TargetType.AnyEnemy),
+        2,
+        CardType.Attack,
+        CardRarity.Rare,
+        TargetType.AnyEnemy),
         IStealCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -39,17 +44,33 @@ public class LifeDrain()
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ZidaneAttackAnimations.Strike(
-            this,
-            choiceContext,
-            play,
-            stealVfx: true);
+        // ATTACK WITH STEAL VFX
+        AttackCommand attack =
+            await ZidaneAttackAnimations.Strike(
+                this,
+                choiceContext,
+                play,
+                stealVfx: true);
 
+        // STEAL GIL
         Owner.GetRelic<ZidaneRelicBase>()?
             .StealGil(DynamicVars["Gil"].IntValue);
 
-        // Heal using the actual damage result.
-        // Requires damage-result capture from the attack.
+        // TOTAL DAMAGE DEALT
+        decimal damageDealt =
+            attack.Results
+                .SelectMany(results => results)
+                .Sum(result =>
+                    result.TotalDamage +
+                    result.OverkillDamage);
+
+        // HEAL EQUAL TO DAMAGE DEALT
+        if (damageDealt > 0)
+        {
+            await CreatureCmd.Heal(
+                Owner.Creature,
+                damageDealt);
+        }
     }
 
     protected override void OnUpgrade()

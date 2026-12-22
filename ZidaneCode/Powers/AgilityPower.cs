@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Cards.Common;
+using Zidane.ZidaneCode.Cards.Rare;
 using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Mechanics;
 
@@ -91,5 +92,24 @@ public class AgilityPower : ZidanePower
 
         modifiedCost = 0m;
         return true;
+    }
+    
+    public override decimal ModifyBlockAdditive(
+        Creature target,
+        decimal block,
+        ValueProp props,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (cardSource is not SpeedMaster)
+            return 0m;
+
+        if (cardSource.Owner.Creature != Owner)
+            return 0m;
+
+        if (!props.IsPoweredCardOrMonsterMoveBlock())
+            return 0m;
+
+        return Amount;
     }
 }

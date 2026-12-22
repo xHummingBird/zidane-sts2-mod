@@ -43,14 +43,21 @@ public class SyphonArmor()
             play,
             DynamicVars["Gil"].IntValue);
 
-        await CommonActions.CardBlock(this, play);
-
         if (play.Target == null)
             return;
 
-        // Remove up to DynamicVars.Block.BaseValue
-        // from the target's current Block.
-        // Requires the exact Block removal command.
+        decimal blockAmount = DynamicVars.Block.PreviewValue;
+
+        await CommonActions.CardBlock(this, play);
+
+        if (play.Target.Block > 0)
+        {
+            await CreatureCmd.LoseBlock(
+                choiceContext,
+                play.Target,
+                blockAmount,
+                Owner.Creature);
+        }
     }
 
     protected override void OnUpgrade()
