@@ -85,12 +85,17 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     }
 
     public int GetStealAmount(int baseAmount)
-    {
-        if (baseAmount <= 0)
-            return 0;
+{
+    if (baseAmount <= 0)
+        return 0;
 
-        return baseAmount + CurrentAgility;
-    }
+    int amount = baseAmount + CurrentAgility;
+
+    if (Owner.Creature.HasPower<ThiefsPloyPower>())
+        amount *= 2;
+
+    return amount;
+}
 
     public void StealGil(int baseAmount)
     {
@@ -265,12 +270,12 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     // =============================================================
 
     public override decimal ModifyDamageMultiplicative(
-        Creature? target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
+    Creature? target,
+    decimal amount,
+    ValueProp props,
+    Creature? dealer,
+    CardModel? cardSource,
+    CardPlay? cardPlay)
     {
         if (dealer != Owner.Creature)
             return 1m;
@@ -280,11 +285,16 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
         if (!_critActivated)
             return 1m;
-        
-        if (cardSource is ScoopArt)
-            return 1m + CurrentCritDamage * 2m;
 
-        return CurrentCritMultiplier;
+        decimal critDamageMultiplier =
+            target?.HasPower<WhatsThatPower>() == true
+                ? 2m
+                : 1m;
+
+        if (cardSource is ScoopArt)
+            critDamageMultiplier *= 2m;
+
+        return 1m + CurrentCritDamage * critDamageMultiplier;
     }
 
     // =============================================================

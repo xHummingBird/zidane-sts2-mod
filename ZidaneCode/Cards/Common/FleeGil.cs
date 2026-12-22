@@ -17,7 +17,6 @@ public class FleeGil() : ZidaneCard(1, CardType.Skill,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(5, ValueProp.Move),
-        new PowerVar<BlockNextTurnPower>(5m)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -39,7 +38,7 @@ public class FleeGil() : ZidaneCard(1, CardType.Skill,
             await PowerCmd.Apply<BlockNextTurnPower>(
                 choiceContext,
                 Owner.Creature,
-                DynamicVars["BlockNextTurnPower"].IntValue,
+                DynamicVars.Block.PreviewValue,
                 Owner.Creature,
                 this);
         }
@@ -48,6 +47,5 @@ public class FleeGil() : ZidaneCard(1, CardType.Skill,
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(3m);
-        DynamicVars["BlockNextTurnPower"].UpgradeValueBy(3m);
     }
 }

@@ -1,0 +1,83 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using Zidane.ZidaneCode.Cards.Token;
+using Zidane.ZidaneCode.Mechanics;
+using Zidane.ZidaneCode.Powers;
+
+namespace Zidane.ZidaneCode.Cards.Uncommon;
+
+public class WhatsThat()
+    : ZidaneCard(
+        1,
+        CardType.Skill,
+        CardRarity.Uncommon,
+        TargetType.AnyEnemy),
+        IThieveryCard
+{
+    private bool HasPlayedDyneThisTurn =>
+        CombatManager.Instance.History.CardPlaysFinished.Any(
+            entry =>
+                entry.HappenedThisTurn(CombatState) &&
+                entry.CardPlay.Card.Owner == Owner &&
+                entry.CardPlay.Card is IDyneCard);
+
+    private bool CanActivateDyne =>
+        Owner?.Creature.HasPower<TrancePower>() == true &&
+        !HasPlayedDyneThisTurn;
+
+    protected override bool ShouldGlowGoldInternal =>
+        CanActivateDyne;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new PowerVar<WhatsThatPower>(2)
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        ZidaneStaticHoverTips.ThiefSkill,
+        HoverTipFactory.FromCard<ScoopArt>(),
+    ];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        if (CanActivateDyne)
+        {
+            var card = CombatState.CreateCard<ScoopArt>(Owner);
+
+            if (IsUpgraded)
+                CardCmd.Upgrade(card);
+
+            await CardCmd.AutoPlay(
+                choiceContext,
+                card,
+                play.Target);
+
+            return;
+        }
+
+        if (play.Target == null)
+            return;
+
+        await PowerCmd.Apply<WhatsThatPower>(
+            choiceContext,
+            play.Target,
+            DynamicVars["WhatsThatPower"].BaseValue,
+            Owner.Creature,
+            this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
+    }
+}

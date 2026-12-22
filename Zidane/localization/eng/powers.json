@@ -73,5 +73,9 @@
 
   "ZIDANE-TRANCE_READY_POWER.title": "Trance Ready",
   "ZIDANE-TRANCE_READY_POWER.description": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold].",
-  "ZIDANE-TRANCE_READY_POWER.smartDescription": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold]."
+  "ZIDANE-TRANCE_READY_POWER.smartDescription": "Your [purple]Trance[/purple] gauge is full. You may now use [gold]Trance[/gold].",
+
+  "WHATS_THAT_POWER.title": "What's That",
+  "WHATS_THAT_POWER.description": "[gold]Critical[/gold] hits against this enemy deal double their bonus damage.",
+  "WHATS_THAT_POWER.smartDescription": "[gold]Critical[/gold] hits against this enemy deal double their bonus damage for [blue]{Amount}[/blue] turns."
 }
