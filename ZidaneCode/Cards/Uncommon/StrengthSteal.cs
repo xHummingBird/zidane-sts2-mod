@@ -12,7 +12,7 @@ using Zidane.ZidaneCode.Powers;
 
 namespace Zidane.ZidaneCode.Cards.Uncommon;
 
-public class StrengthDrain()
+public class StrengthSteal()
     : ZidaneCard(
         1,
         CardType.Skill,

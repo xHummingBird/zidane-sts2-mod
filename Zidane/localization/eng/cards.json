@@ -130,8 +130,8 @@
   "ZIDANE-MUG.title": "Mug",
   "ZIDANE-MUG.description": "Deal {Damage:diff()} damage.\n[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
 
-  "ZIDANE-LIFE_DRAIN.title": "Soul Steal",
-  "ZIDANE-LIFE_DRAIN.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDeal {Damage:diff()} damage.\nHeal HP equal to damage dealt.",
+  "ZIDANE-SOUL_STEAL.title": "Soul Steal",
+  "ZIDANE-SOUL_STEAL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDeal {Damage:diff()} damage.\nHeal HP equal to damage dealt.",
 
   "ZIDANE-SWIPE.title": "Swipe",
   "ZIDANE-SWIPE.description": "Deal {Damage:diff()} damage.\nGain [gold]Block[/gold] equal to damage dealt.",
@@ -160,8 +160,8 @@
   "ZIDANE-DETECT.title": "Detect",
   "ZIDANE-DETECT.description": "If the enemy has [gold]Weak[/gold], apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nIf the enemy has [gold]Vulnerable[/gold], apply {WeakPower:diff()} [gold]Weak[/gold].",
 
-  "ZIDANE-GREAT_ENDURANCE.title": "Something To Protect",
-  "ZIDANE-GREAT_ENDURANCE.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Trance:diff()} {TranceIcon}.",
+  "ZIDANE-SOMETHING_TO_PROTECT.title": "Something To Protect",
+  "ZIDANE-SOMETHING_TO_PROTECT.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Trance:diff()} {TranceIcon}.",
 
   "ZIDANE-HOARD.title": "Hoard",
   "ZIDANE-HOARD.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
@@ -172,8 +172,8 @@
   "ZIDANE-MUG_BLOODLUST.title": "Mug Bloodlust",
   "ZIDANE-MUG_BLOODLUST.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {Trance:diff()} {TranceIcon}.",
 
-  "ZIDANE-STRENGTH_DRAIN.title": "Strength Steal",
-  "ZIDANE-STRENGTH_DRAIN.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {StrengthPower:diff()} [gold]Strength[/gold] this turn.",
+  "ZIDANE-STRENGTH_STEAL.title": "Strength Steal",
+  "ZIDANE-STRENGTH_STEAL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {StrengthPower:diff()} [gold]Strength[/gold] this turn.",
 
   "ZIDANE-POACH.title": "Poach",
   "ZIDANE-POACH.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon} from ALL enemies.",

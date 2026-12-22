@@ -9,7 +9,7 @@ using Zidane.ZidaneCode.Mechanics;
 
 namespace Zidane.ZidaneCode.Cards.Rare;
 
-public class GreatEndurance()
+public class SomethingToProtect()
     : ZidaneCard(
         2,
         CardType.Skill,

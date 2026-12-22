@@ -15,7 +15,7 @@ using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Cards.Rare;
 
-public class LifeDrain()
+public class SoulSteal()
     : ZidaneCard(
         2,
         CardType.Attack,
