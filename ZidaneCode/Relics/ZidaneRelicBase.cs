@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
+using Zidane.ZidaneCode.Cards.Rare;
 using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
@@ -273,12 +274,12 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     // =============================================================
 
     public override decimal ModifyDamageMultiplicative(
-    Creature? target,
-    decimal amount,
-    ValueProp props,
-    Creature? dealer,
-    CardModel? cardSource,
-    CardPlay? cardPlay)
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
     {
         if (dealer != Owner.Creature)
             return 1m;
@@ -289,15 +290,23 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         if (!_critActivated)
             return 1m;
 
+        decimal critDamage = CurrentCritDamage;
+
+        // TEMPEST: +25% CRITICAL DAMAGE
+        if (cardSource is Tempest)
+            critDamage += 0.25m;
+
+        // WHAT'S THAT: DOUBLE CRITICAL BONUS
         decimal critDamageMultiplier =
             target?.HasPower<WhatsThatPower>() == true
                 ? 2m
                 : 1m;
 
+        // SCOOP ART: DOUBLE CRITICAL BONUS
         if (cardSource is ScoopArt)
             critDamageMultiplier *= 2m;
 
-        return 1m + CurrentCritDamage * critDamageMultiplier;
+        return 1m + critDamage * critDamageMultiplier;
     }
 
     // =============================================================
@@ -383,17 +392,11 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         bool isAttack = card.Type == CardType.Attack;
         bool isSteal = card is IStealCard;
         bool isThievery = card is IThieveryCard;
+        bool isDyne = card is IDyneCard;
 
-        // Only gain 5 Trance once, regardless of overlapping types.
-        if (isAttack || isSteal || isThievery)
+        if (!isDyne && (isAttack || isSteal || isThievery))
         {
             TranceManager.GainTrance(Owner, 5);
-
-            await TranceManager.CheckTranceReady(
-                Owner.Creature,
-                choiceContext,
-                Owner.Creature,
-                card);
         }
 
         // Agility only increases from Attack cards.
@@ -407,6 +410,12 @@ public abstract class ZidaneRelicBase : ZidaneRelic
                 card,
                 true);
         }
+        
+        await TranceManager.CheckTranceReady(
+            Owner.Creature,
+            choiceContext,
+            Owner.Creature,
+            card);
     }
     
     public override Task AfterPlayerTurnStart(

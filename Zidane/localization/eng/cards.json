@@ -188,7 +188,7 @@
   "ZIDANE-PROTECT_GIRLS.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {TroublePower:diff()} [gold]Trouble[/gold].",
 
   "ZIDANE-RAMPAGE.title": "Rampage",
-  "ZIDANE-RAMPAGE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\nIf you have more than 10 {AgilityIcon}, double the [gold]Vigor[/gold] gained.",
+  "ZIDANE-RAMPAGE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\nIf you have 10+ {AgilityIcon}, double the [gold]Vigor[/gold] gained.",
 
   "ZIDANE-SACRIFICE.title": "Sacrifice",
   "ZIDANE-SACRIFICE.description": "[gold]Exhaust[/gold] up to {Cards:diff()} cards.\nGain {energyPrefix:energyIcons(1)} for each card [gold]Exhausted[/gold].",
@@ -213,6 +213,32 @@
   "ZIDANE-BORROWED_TIME.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {Energy:energyIcons()}.",
 
   "ZIDANE-WHATS_THAT.title": "What's That!?",
-  "ZIDANE-WHATS_THAT.description": "Critical hits against the target deal double bonus damage for {WhatsThatPower:diff()} turns."
-  
+  "ZIDANE-WHATS_THAT.description": "Critical hits against the target deal double bonus damage for {WhatsThatPower:diff()} turns.",
+
+  "ZIDANE-DAGGER_RUSH.title": "Dagger Rush",
+  "ZIDANE-DAGGER_RUSH.description": "Deal {Damage:diff()} damage to ALL enemies.\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "ZIDANE-SWIFT_RAID.title": "Swift Raid",
+  "ZIDANE-SWIFT_RAID.description": "Spend {GilPercent}% of your {GilIcon}.\nDeal damage to ALL enemies equal to {GilIcon} spent.",
+
+  "ZIDANE-RUMBLE_RUSH.title": "Rumble Rush",
+  "ZIDANE-RUMBLE_RUSH.description": "Deal {Damage:diff()} damage 3 times.\nGain {Trance:diff()} {TranceIcon}.",
+
+  "ZIDANE-TEMPEST.title": "Tempest",
+  "ZIDANE-TEMPEST.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.\nThis card has 25% additional Critical damage.",
+
+  "ZIDANE-WILD_HUNT.title": "Wild Hunt",
+  "ZIDANE-WILD_HUNT.description": "Deal {Damage:diff()} damage X times to random enemies.\nIf you have 15+ {AgilityIcon}, increase X by 1.",
+
+  "ZIDANE-CLIMAX_EDGE.title": "Climax Edge",
+  "ZIDANE-CLIMAX_EDGE.description": "Deal {Damage:diff()} damage 4 times.\nGain {AgilityPower:diff()}.",
+
+  "ZIDANE-STORM_IMPULSE.title": "Storm Impulse",
+  "ZIDANE-STORM_IMPULSE.description": "Deal {Damage:diff()} damage for each Attack played this turn.",
+
+  "ZIDANE-VORTEX.title": "Vortex",
+  "ZIDANE-VORTEX.description": "Deal {Damage:diff()} damage.\nThis card deals 50% more damage to enemies with [gold]Trouble[/gold].",
+
+  "ZIDANE-AIR_BREAKER.title": "Air Breaker",
+  "ZIDANE-AIR_BREAKER.description": "Deal {Damage:diff()} damage.\nIf you performed [gold]Steal[/gold] this turn, this card costs 0{energyPrefix:energyIcons(1)}."
 }

@@ -6,6 +6,9 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Zidane.ZidaneCode.Cards.Common;
+using Zidane.ZidaneCode.Cards.Rare;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Powers;
 
@@ -81,6 +84,9 @@ public class TroublePower : ZidanePower
 
         if (dealer.Player.GetRelic<TheaterTicket>() != null)
             bonus += 0.25m;
+        
+        if (cardPlay?.Card is Vortex)
+            bonus += 0.50m;
 
         return 1m + bonus;
     }

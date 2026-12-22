@@ -1,20 +1,17 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
-using Zidane.ZidaneCode.Powers;
 
-namespace Zidane.ZidaneCode.Cards.Uncommon;
+namespace Zidane.ZidaneCode.Cards.Common;
 
 public class MugBloodlust()
     : ZidaneCard(
         1,
         CardType.Skill,
-        CardRarity.Uncommon,
+        CardRarity.Common,
         TargetType.AnyEnemy),
         IStealCard
 {
