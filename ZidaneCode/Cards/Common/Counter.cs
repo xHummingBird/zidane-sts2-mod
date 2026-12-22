@@ -30,7 +30,7 @@ public class Counter() : ZidaneCard(1, CardType.Skill,
     {
         await CommonActions.CardBlock(this, play);
 
-        await PowerCmd.Apply<ThornsPower>(
+        await PowerCmd.Apply<CounterPower>(
             choiceContext,
             Owner.Creature,
             DynamicVars["ThornsPower"].BaseValue,
