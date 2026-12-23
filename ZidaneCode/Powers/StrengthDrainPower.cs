@@ -12,7 +12,7 @@ public class StrengthDrainPower :
     ICustomModel
 {
     public override AbstractModel OriginModel =>
-        ModelDb.Card<StrengthDrain>();
+        ModelDb.Card<StrengthSteal>();
 
     protected override bool IsPositive => true;
 
