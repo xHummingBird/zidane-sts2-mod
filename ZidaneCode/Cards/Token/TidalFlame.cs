@@ -25,6 +25,7 @@ public class TidalFlame()
         TargetType.AllEnemies),
         IDyneCard
 {
+    public override bool CanBeGeneratedInCombat => false;
     // =============================================================
     // DYNAMIC DAMAGE
     // =============================================================

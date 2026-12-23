@@ -22,6 +22,7 @@ public class StellarCircle()
         CardRarity.Token,
         TargetType.AnyEnemy)
 {
+    public override bool CanBeGeneratedInCombat => false;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(24m),

@@ -24,6 +24,7 @@ public class GrandLethal()
         TargetType.AllEnemies),
         IDyneCard
 {
+    public override bool CanBeGeneratedInCombat => false;
     // =============================================================
     // STEAL COUNT
     // =============================================================
