@@ -1,0 +1,125 @@
+[gd_scene load_steps=8 format=3 uid="uid://bq476jsjbtg4h"]
+
+[ext_resource type="Script" uid="uid://tqq7vdnvutpg" path="res://ZidaneCode/Nodes/ZidaneNRestSiteCharacter.cs" id="1_nsbi6"]
+[ext_resource type="Texture2D" uid="uid://cbrrwg04r6w0d" path="res://Zidane/images/spritesheets/rest_merchant.png" id="2_fb1bu"]
+[ext_resource type="PackedScene" uid="uid://5fkryglj1k0e" path="res://Zidane/scenes/selection_reticle.tscn" id="5_t27ad"]
+
+[sub_resource type="Resource" id="Resource_oqwsd"]
+metadata/__load_path__ = "res://Rydia/images/spritesheets/victory/20_victory.png"
+
+[sub_resource type="Animation" id="Animation_ebjc6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("Resource_oqwsd")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xu5ug"]
+resource_name = "rest_site"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_fb1bu")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qe8jq"]
+_data = {
+&"RESET": SubResource("Animation_ebjc6"),
+&"rest_site": SubResource("Animation_xu5ug")
+}
+
+[node name="ZidaneRestSite" type="Node2D"]
+scale = Vector2(1.75, 1.75)
+script = ExtResource("1_nsbi6")
+
+[node name="Visuals" type="Sprite2D" parent="."]
+position = Vector2(138.85713, 1.7142856)
+scale = Vector2(-1, 1)
+hframes = 3
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Visuals")
+libraries = {
+&"": SubResource("AnimationLibrary_qe8jq")
+}
+autoplay = "rest_site"
+
+[node name="ControlRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SelectionReticle" parent="ControlRoot" instance=ExtResource("5_t27ad")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.285713
+offset_top = -155.42857
+offset_right = 223.42856
+offset_bottom = 119.999954
+
+[node name="Hitbox" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 5.142868
+offset_top = -158.0
+offset_right = 228.0
+offset_bottom = 123.99997
+
+[node name="ThoughtBubbleRight" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 161.7143
+offset_top = -109.14286
+offset_right = 161.7143
+offset_bottom = -109.14286
+
+[node name="ThoughtBubbleLeft" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 58.857143
+offset_top = -108.0
+offset_right = 58.857143
+offset_bottom = -108.0

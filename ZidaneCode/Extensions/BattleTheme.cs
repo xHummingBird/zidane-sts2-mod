@@ -176,8 +176,8 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act2Boss =
     [
         new(
-            "res://Zidane/music/410 Challenge.mp3",
-            0f
+            "res://Zidane/music/B09_02.mp3",
+            -7f
         )
     ];
 
