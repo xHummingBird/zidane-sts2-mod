@@ -83,6 +83,7 @@ public class Thievery()
             var card = CombatState.CreateCard<GrandLethal>(Owner);
             if (IsUpgraded)
                 CardCmd.Upgrade(card);
+            card.AddKeyword(CardKeyword.Exhaust);
             await CardCmd.AutoPlay(choiceContext, card, null);
             return;
         }

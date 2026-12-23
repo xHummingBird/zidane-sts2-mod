@@ -63,7 +63,7 @@ public class Detect()
 
             if (IsUpgraded)
                 CardCmd.Upgrade(card);
-
+            card.AddKeyword(CardKeyword.Exhaust);
             await CardCmd.AutoPlay(
                 choiceContext,
                 card,

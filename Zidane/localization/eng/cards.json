@@ -106,8 +106,8 @@
   "ZIDANE-CHAIN_MASTER.title": "Chain Master",
   "ZIDANE-CHAIN_MASTER.description": "Every 3 Attacks you play in a turn, gain {ChainMasterPower:diff()} [gold]Strength[/gold].",
 
-  "ZIDANE-GREED_IS_GOOD.title": "Chocograph",
-  "ZIDANE-GREED_IS_GOOD.description": "At the end of combat, gain additional [gold]Gold[/gold] equal to {GreedIsGoodPower:diff()}% of your {GilIcon}.",
+  "ZIDANE-CHOCOGRAPH.title": "Chocograph",
+  "ZIDANE-CHOCOGRAPH.description": "At the end of combat, gain additional [gold]Gold[/gold] equal to {GreedIsGoodPower:diff()}% of your {GilIcon}.",
 
   "ZIDANE-STICKY_FINGERS.title": "Sticky Fingers",
   "ZIDANE-STICKY_FINGERS.description": "Whenever you play a [gold]Steal[/gold] card, deal {StickyFingersPower:diff()} damage to ALL enemies.",

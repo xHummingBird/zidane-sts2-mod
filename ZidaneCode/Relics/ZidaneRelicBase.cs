@@ -473,7 +473,7 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         decimal conversionRate = GoldConversionRate;
 
         int bonusPercent =
-            Owner.Creature.GetPowerAmount<GreedIsGoodPower>();
+            Owner.Creature.GetPowerAmount<ChocographPower>();
 
         conversionRate += bonusPercent / 100m;
 

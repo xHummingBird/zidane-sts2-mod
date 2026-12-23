@@ -62,8 +62,8 @@ public class ReverseGaia()
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(8m),
-        new ExtraDamageVar(4m),
+        new CalculationBaseVar(20m),
+        new ExtraDamageVar(2m),
 
         new CalculatedDamageVar(ValueProp.Move)
             .WithMultiplier(
@@ -337,7 +337,7 @@ public class ReverseGaia()
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(2m);
+        DynamicVars.CalculationBase.UpgradeValueBy(4m);
         DynamicVars.ExtraDamage.UpgradeValueBy(1m);
     }
 }

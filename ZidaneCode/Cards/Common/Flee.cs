@@ -55,6 +55,7 @@ public class Flee() : ZidaneCard(1, CardType.Skill,
             var card = CombatState.CreateCard<FreeEnergy>(Owner);
             if (IsUpgraded)
                 CardCmd.Upgrade(card);
+            card.AddKeyword(CardKeyword.Exhaust);
             await CardCmd.AutoPlay(choiceContext, card, play.Target);
             return;
         }

@@ -84,6 +84,7 @@ public static class BattleTheme
             "res://Zidane/music/B09_01.mp3",
             -8f
         ),
+
         new (
         "res://Zidane/music/118 Battle.mp3",
         5f
@@ -93,57 +94,33 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act2Normal =
     [
         new(
-            "res://Zidane/music/109 Battle.mp3",
-            0f
+            "res://Zidane/music/B09_01.mp3",
+            -8f
         ),
 
-        new(
-            "res://Zidane/music/211 Blitz Off.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/106 Hurry!!.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/308 Pursuit.mp3",
-            0f
+        new (
+        "res://Zidane/music/205 Hunters Chance.mp3",
+        5f
         )
+    
     ];
 
     private static readonly MusicTrack[] Act3Normal =
     [
         new(
-            "res://Zidane/music/109 Battle.mp3",
-            0f
+            "res://Zidane/music/B09_01.mp3",
+            -8f
         ),
 
         new(
-            "res://Zidane/music/211 Blitz Off.mp3",
-            0f
+            "res://Zidane/music/409 You're Not Alone!.mp3",
+            5f
         ),
 
         new(
-            "res://Zidane/music/106 Hurry!!.mp3",
-            0f
+            "res://Zidane/music/317 Protecting My Devotion.mp3",
+            5f
         ),
-
-        new(
-            "res://Zidane/music/308 Pursuit.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/314 Assault.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/408 Someday the Dream Will End.mp3",
-            0f
-        )
     ];
 
     // ============================================================
@@ -153,44 +130,34 @@ public static class BattleTheme
     private static readonly MusicTrack[] Act1Elite =
     [
         new(
-            "res://Zidane/music/106 Hurry!!.mp3",
-            0f
-        )
+            "res://Zidane/music/106-Feel-My-Blade.mp3",
+            5f
+        ),
     ];
 
     private static readonly MusicTrack[] Act2Elite =
     [
         new(
-            "res://Zidane/music/B09_02.mp3",
-            -7f
+            "res://Zidane/music/123 Run!.mp3",
+            5f
         ),
 
         new(
-            "res://Zidane/music/116 Enemy Attack.mp3",
-            0f
+            "res://Zidane/music/301 Ambush Attack.mp3",
+            5f
         ),
-
-        new(
-            "res://Zidane/music/310 Crisis.mp3",
-            0f
-        )
     ];
 
     private static readonly MusicTrack[] Act3Elite =
     [
         new(
-            "res://Zidane/music/106 Hurry!!.mp3",
-            0f
+            "res://Zidane/music/216 The Sword of Doubt.mp3",
+            5f
         ),
 
         new(
-            "res://Zidane/music/116 Enemy Attack.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/310 Crisis.mp3",
-            0f
+            "res://Zidane/music/B09_02.mp3",
+            -7f
         )
     ];
 
@@ -211,11 +178,6 @@ public static class BattleTheme
         new(
             "res://Zidane/music/410 Challenge.mp3",
             0f
-        ),
-
-        new(
-            "res://Zidane/music/415 Seymour Battle.mp3",
-            0f
         )
     ];
 
@@ -227,13 +189,8 @@ public static class BattleTheme
         ),
 
         new(
-            "res://Zidane/music/417 Aeon Battle.mp3",
-            0f
-        ),
-
-        new(
-            "res://Zidane/music/418 Decisive Battle.mp3",
-            0f
+            "res://Zidane/music/416 Final Battle.mp3",
+            5f
         )
     ];
 
