@@ -12,13 +12,13 @@ public static class ZidaneExtensions
     public static class CombatHelpers
     {
         private const string DefaultHitVfxScene =
-            "res://Rikku/scenes/vfx.tscn";
+            "res://Zidane/scenes/vfx.tscn";
 
         private const string DefaultHitVfx = "hit";
 
         public const string NoHitVfx = "__NONE__";
 
-        public static async Task RikkuFakeHit(
+        public static async Task ZidaneFakeHit(
             Creature attacker,
             Creature target,
             string? attackSfx = null,

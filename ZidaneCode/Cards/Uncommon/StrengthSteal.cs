@@ -42,7 +42,7 @@ public class StrengthSteal()
             play,
             DynamicVars["Gil"].IntValue);
 
-        await PowerCmd.Apply<StrengthDrainPower>(
+        await PowerCmd.Apply<StrengthStealPower>(
             choiceContext,
             Owner.Creature,
             DynamicVars.Strength.BaseValue,

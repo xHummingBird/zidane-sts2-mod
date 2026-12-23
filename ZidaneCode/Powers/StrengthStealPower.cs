@@ -7,7 +7,7 @@ using Zidane.ZidaneCode.Extensions;
 
 namespace Zidane.ZidaneCode.Powers;
 
-public class StrengthDrainPower :
+public class StrengthStealPower :
     TemporaryStrengthPower,
     ICustomModel
 {
