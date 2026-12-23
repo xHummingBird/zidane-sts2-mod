@@ -44,7 +44,7 @@ public class Zidane : PlaceholderCharacterModel
     public override CharacterGender Gender =>
         CharacterGender.Neutral;
 
-    public override int StartingHp => 72;
+    public override int StartingHp => 77;
 
     public override IEnumerable<CardModel> StartingDeck =>
     [
@@ -55,6 +55,7 @@ public class Zidane : PlaceholderCharacterModel
         ModelDb.Card<StrikeZidane>(),
         ModelDb.Card<SwiftAttack>(),
         ModelDb.Card<Steal>(),
+        ModelDb.Card<Flee>(),
         ModelDb.Card<DefendZidane>(),
         ModelDb.Card<DefendZidane>(),
         ModelDb.Card<DefendZidane>(),

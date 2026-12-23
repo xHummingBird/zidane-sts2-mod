@@ -9,7 +9,7 @@ namespace Zidane.ZidaneCode.Powers;
 
 public class StrengthStealPower :
     TemporaryStrengthPower,
-    ICustomModel
+    ICustomPower
 {
     public override AbstractModel OriginModel =>
         ModelDb.Card<StrengthSteal>();

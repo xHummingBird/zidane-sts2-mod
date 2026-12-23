@@ -32,7 +32,7 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
     protected virtual int AgilityPerAttack => 1;
     protected virtual int BaseCritChance => 25;
-    protected virtual decimal BaseCritDamage => 0.25m;
+    protected virtual decimal BaseCritDamage => 0.50m;
     public virtual int MaxGil => 500;
     protected virtual decimal CritChancePerGil => 0.1m;
     protected virtual decimal CritDamagePerAgility => 0.005m;

@@ -11,10 +11,10 @@ using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Powers;
 
-namespace Zidane.ZidaneCode.Cards.Common;
+namespace Zidane.ZidaneCode.Cards.Basic;
 
 public class Flee() : ZidaneCard(1, CardType.Skill,
-    CardRarity.Common, TargetType.Self), IThieveryCard
+    CardRarity.Basic, TargetType.Self), IThieveryCard
 {
     private bool HasPlayedDyneThisTurn =>
         CombatManager.Instance.History.CardPlaysFinished.Any(
@@ -44,7 +44,7 @@ public class Flee() : ZidaneCard(1, CardType.Skill,
     
     protected override IEnumerable<DynamicVar> CanonicalVars => 
         [
-            new BlockVar(8, ValueProp.Move),
+            new BlockVar(7, ValueProp.Move),
             new PowerVar<AgilityPower>(2)
         ];
 

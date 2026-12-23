@@ -22,7 +22,7 @@ public partial class CritDisplay : ZidaneResourceDisplay
     // =============================================================
 
     protected override Vector2 DisplayPosition =>
-        new(-30f, 90f);
+        new(-10f, 60f);
 
     protected override Vector2 LabelOffset =>
         new(0f, 9f);

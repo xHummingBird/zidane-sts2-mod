@@ -152,5 +152,7 @@ public class TrancePower : ZidanePower
                 null,
                 card);
         }
+        
+        
     }
 }

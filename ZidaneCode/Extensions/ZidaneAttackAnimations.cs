@@ -649,8 +649,6 @@ public static class ZidaneAttackAnimations
 
                 var timer = Stopwatch.StartNew();
 
-                AudioHelper.PlayRandomAttack();
-
                 // DEFAULT DASH ANIMATION
                 Task dash = zidane.DashTo(
                     creature,
@@ -768,8 +766,6 @@ public static class ZidaneAttackAnimations
                 Creature? currentTarget = null;
 
                 var timer = Stopwatch.StartNew();
-
-                AudioHelper.PlayRandomPhrase();
 
                 // Initial 200ms dash toward the first enemy.
                 Task dash = zidane.DashTo(

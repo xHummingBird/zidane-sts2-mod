@@ -9,7 +9,7 @@ namespace Zidane.ZidaneCode.Powers;
 
 public class CounterPower :
     TemporaryThornsPower,
-    ICustomModel
+    ICustomPower
 {
     public override AbstractModel OriginModel =>
         ModelDb.Card<Counter>();

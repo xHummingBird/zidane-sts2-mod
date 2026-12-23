@@ -20,8 +20,8 @@ public class Avoidance()
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(12),
-        new BlockVar(5, ValueProp.Move)
+        new CardsVar(1),
+        new BlockVar(12, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(

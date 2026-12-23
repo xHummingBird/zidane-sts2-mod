@@ -28,6 +28,12 @@ public class ReverseGaia()
         TargetType.AnyEnemy),
         IDyneCard
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+    [
+        CardKeyword.Retain
+    ];
+
+    
     // =============================================================
     // CONFIGURATION
     // =============================================================

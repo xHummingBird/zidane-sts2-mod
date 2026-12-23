@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://wbdhnxvq285b"]
+[gd_scene load_steps=60 format=3 uid="uid://wbdhnxvq285b"]
 
 [ext_resource type="Texture2D" uid="uid://cshpff6ywipre" path="res://Zidane/images/spritesheets/vfx/hit_green.png" id="1_iwnln"]
 [ext_resource type="Texture2D" uid="uid://hbjak4yysipe" path="res://Zidane/images/spritesheets/vfx/hit_purple.png" id="2_vu734"]
@@ -34,16 +34,10 @@
 [ext_resource type="Texture2D" uid="uid://c62ryayv0vxc2" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/freya.png" id="33_avk71"]
 [ext_resource type="Texture2D" uid="uid://61tws8amdhsp" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/vivi_vfx.png" id="34_qwlyl"]
 [ext_resource type="Texture2D" uid="uid://67arx2r8ibej" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/garnet.png" id="35_8o6if"]
-[ext_resource type="AudioStream" uid="uid://1gskfstlgngj" path="res://Zidane/sfx/sword_swing.wav" id="35_qwlyl"]
 [ext_resource type="Texture2D" uid="uid://x383y6igrbf7" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/bahamut.png" id="36_6qew3"]
 [ext_resource type="Texture2D" uid="uid://bortg5buaiy4b" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/quina.png" id="37_6qew3"]
 [ext_resource type="Texture2D" uid="uid://cpb5gtgian5od" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/amarant.png" id="37_px3av"]
 [ext_resource type="Texture2D" uid="uid://babrmyjx1t1kc" path="res://Zidane/images/spritesheets/vfx/you_are_not_alone/steiner.png" id="38_7afmn"]
-[ext_resource type="AudioStream" uid="uid://drllev6bxndp8" path="res://Zidane/sounds/steiner.wav" id="39_yu3pw"]
-[ext_resource type="AudioStream" uid="uid://i5sch0x5iqbf" path="res://Zidane/sfx/energy_hit.wav" id="40_xhb8y"]
-[ext_resource type="AudioStream" uid="uid://c3s1e26gsbf0c" path="res://Zidane/sfx/from_tifa/chi_sfx.wav" id="41_yuer7"]
-[ext_resource type="AudioStream" uid="uid://dhfw0eeyl1001" path="res://Zidane/sfx/from_killia/charge_thunder (2).wav" id="42_blti0"]
-[ext_resource type="AudioStream" uid="uid://dna88wfknfap3" path="res://Zidane/sfx/from_tifa/explode.wav" id="44_ggp1r"]
 
 [sub_resource type="Animation" id="Animation_td8ro"]
 length = 0.001
@@ -2874,7 +2868,7 @@ tracks/1/path = NodePath("vfx1:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.6),
+"times": PackedFloat32Array(0, 2.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -2886,7 +2880,7 @@ tracks/2/path = NodePath("vfx1:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 2.3333333, 2.6),
+"times": PackedFloat32Array(0, 0.2, 2.3333333, 2.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -2987,96 +2981,6 @@ tracks/10/keys = {
 "update": 1,
 "values": [false]
 }
-tracks/11/type = "audio"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("AudioStreamPlayer2D")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.026935179,
-"stream": ExtResource("39_yu3pw")
-}],
-"times": PackedFloat32Array(0.026935179)
-}
-tracks/11/use_blend = true
-tracks/12/type = "audio"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("AudioStreamPlayer2D")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("40_xhb8y")
-}],
-"times": PackedFloat32Array(0.8)
-}
-tracks/12/use_blend = true
-tracks/13/type = "audio"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath("AudioStreamPlayer2D")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("41_yuer7")
-}],
-"times": PackedFloat32Array(0.4)
-}
-tracks/13/use_blend = true
-tracks/14/type = "audio"
-tracks/14/imported = false
-tracks/14/enabled = true
-tracks/14/path = NodePath("AudioStreamPlayer2D")
-tracks/14/interp = 1
-tracks/14/loop_wrap = true
-tracks/14/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("42_blti0")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/14/use_blend = true
-tracks/15/type = "audio"
-tracks/15/imported = false
-tracks/15/enabled = true
-tracks/15/path = NodePath("AudioStreamPlayer2D")
-tracks/15/interp = 1
-tracks/15/loop_wrap = true
-tracks/15/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("35_qwlyl")
-}],
-"times": PackedFloat32Array(0.36666667)
-}
-tracks/15/use_blend = true
-tracks/16/type = "audio"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("AudioStreamPlayer2D")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("44_ggp1r")
-}],
-"times": PackedFloat32Array(1.3)
-}
-tracks/16/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wx2a3"]
 _data = {
