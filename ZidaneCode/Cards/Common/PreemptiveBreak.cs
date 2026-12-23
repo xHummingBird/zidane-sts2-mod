@@ -41,7 +41,7 @@ public class PreemptiveBreak()
         await PowerCmd.Apply<TroublePower>(
             choiceContext,
             play.Target,
-            DynamicVars.Power<TroublePower>().BaseValue,
+            DynamicVars["TroublePower"].BaseValue,
             Owner.Creature,
             this);
     }

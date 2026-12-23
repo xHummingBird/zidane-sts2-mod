@@ -14,6 +14,7 @@ namespace Zidane.ZidaneCode.Cards.Token;
 public class FreeEnergy() : ZidaneCard(0, CardType.Attack,
     CardRarity.Token, TargetType.AnyEnemy), IDyneCard
 {
+    public override bool CanBeGeneratedInCombat => false;
     protected override IEnumerable<DynamicVar> CanonicalVars => 
         [
             new DamageVar(15, ValueProp.Move)

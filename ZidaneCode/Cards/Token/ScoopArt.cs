@@ -22,6 +22,7 @@ public class ScoopArt()
         TargetType.AnyEnemy),
         IDyneCard
 {
+    public override bool CanBeGeneratedInCombat => false;
     private const string VfxScene =
         "res://Zidane/scenes/vfx.tscn";
 

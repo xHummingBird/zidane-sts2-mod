@@ -16,6 +16,7 @@ namespace Zidane.ZidaneCode.Cards.Token;
 public class ShiftBreak() : ZidaneCard(0, CardType.Attack,
     CardRarity.Token, TargetType.AllEnemies)
 {
+    public override bool CanBeGeneratedInCombat => false;
     protected override IEnumerable<DynamicVar> CanonicalVars => 
         [
             new DamageVar(22, ValueProp.Move),
