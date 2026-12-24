@@ -1,4 +1,9 @@
-﻿using MegaCrit.Sts2.Core.Entities.Cards;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -22,13 +27,30 @@ public class Swipe()
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await ZidaneAttackAnimations.Strike(
-            this,
-            choiceContext,
-            play);
+        // ATTACK
+        AttackCommand attack =
+            await ZidaneAttackAnimations.Strike(
+                this,
+                choiceContext,
+                play);
 
-        // Gain Block equal to actual damage dealt.
-        // Requires damage-result capture.
+        // TOTAL DAMAGE DEALT
+        decimal damageDealt =
+            attack.Results
+                .SelectMany(results => results)
+                .Sum(result =>
+                    result.TotalDamage +
+                    result.OverkillDamage);
+
+        // GAIN BLOCK EQUAL TO DAMAGE DEALT
+        if (damageDealt > 0)
+        {
+            await CreatureCmd.GainBlock(
+                Owner.Creature,
+                damageDealt,
+                ValueProp.Unpowered,
+                play);
+        }
     }
 
     protected override void OnUpgrade()
