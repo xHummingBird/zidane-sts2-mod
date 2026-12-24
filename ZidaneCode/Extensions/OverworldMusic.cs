@@ -27,19 +27,19 @@ public static class OverworldMusic
 
     private static readonly MusicTrack Act1 =
         new(
-            "res://Zidane/music/",
+            "res://Zidane/music/125 Crossing Those Hills.mp3",
             5f,
             20f);
 
     private static readonly MusicTrack Act2 =
         new(
-            "res://Zidane/music/Act2Run.mp3",
+            "res://Zidane/music/R09.mp3",
             -8f,
             5f);
 
     private static readonly MusicTrack Act3 =
         new(
-            "res://Zidane/music/Act3Run.mp3",
+            "res://Zidane/music/413 Place of Memory.mp3",
             5f,
             30f);
 
