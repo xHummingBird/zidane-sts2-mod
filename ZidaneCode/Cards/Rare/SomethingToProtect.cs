@@ -20,8 +20,8 @@ public class SomethingToProtect()
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new BlockVar(20, ValueProp.Move),
-        new DynamicVar("Trance", 20)
+        new BlockVar(25, ValueProp.Move),
+        new DynamicVar("Trance", 35)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -52,7 +52,7 @@ public class SomethingToProtect()
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(5);
-        DynamicVars["Trance"].UpgradeValueBy(5);
+        DynamicVars.Block.UpgradeValueBy(7);
+        DynamicVars["Trance"].UpgradeValueBy(10);
     }
 }

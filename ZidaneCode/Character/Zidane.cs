@@ -130,10 +130,10 @@ public class Zidane : PlaceholderCharacterModel
     public override string CustomMerchantAnimPath =>
         "res://Zidane/scenes/zidane_merchant.tscn";
     
-    public virtual string? CustomArmPointingTexturePath => "hand_zidane_point.png".CharacterUiPath();
-    public virtual string? CustomArmRockTexturePath => "hand_zidane_rock.png".CharacterUiPath();
-    public virtual string? CustomArmPaperTexturePath => "hand_zidane_paper.png".CharacterUiPath();
-    public virtual string? CustomArmScissorsTexturePath => "hand_zidane_scissor.png".CharacterUiPath();
+    public override string? CustomArmPointingTexturePath => "hand_zidane_point.png".CharacterUiPath();
+    public override string? CustomArmRockTexturePath => "hand_zidane_rock.png".CharacterUiPath();
+    public override string? CustomArmPaperTexturePath => "hand_zidane_paper.png".CharacterUiPath();
+    public override string? CustomArmScissorsTexturePath => "hand_zidane_scissor.png".CharacterUiPath();
 
     public override string CharacterSelectSfx =>
         ZidaneConfig.Voice switch

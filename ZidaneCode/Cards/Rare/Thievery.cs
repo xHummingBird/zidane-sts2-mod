@@ -8,8 +8,10 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Runs;
@@ -39,6 +41,12 @@ public class Thievery()
                 entry.CardPlay.Card.Owner == card.Owner &&
                 entry.CardPlay.Card is IStealCard);
     }
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        ZidaneStaticHoverTips.ThiefSkill,
+        HoverTipFactory.FromCard<GrandLethal>(IsUpgraded),
+    ];
     
 
     private bool HasPlayedDyneThisTurn =>
@@ -122,6 +130,7 @@ public class Thievery()
                 }
             })
             .Execute(choiceContext);
+        CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
     }
 
     protected override void OnUpgrade()

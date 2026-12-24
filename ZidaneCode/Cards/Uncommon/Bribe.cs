@@ -21,8 +21,8 @@ public class Bribe()
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new GilVar(70),
-        new EnergyVar(1),
+        new DynamicVar("GilSpent",40),
+        new EnergyVar(2),
         new CardsVar(2)
     ];
 
@@ -39,7 +39,7 @@ public class Bribe()
     protected override bool IsPlayable =>
         base.IsPlayable &&
         Owner?.GetRelic<ZidaneRelicBase>()?.StoredGil >=
-        DynamicVars["Gil"].IntValue;
+        DynamicVars["GilSpent"].IntValue;
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -53,7 +53,7 @@ public class Bribe()
         SfxCmd.Play(PlayerCmd.goldMediumSfx);
 
         relic.SpendGil(
-            DynamicVars["Gil"].IntValue);
+            DynamicVars["GilSpent"].IntValue);
 
         await PlayerCmd.GainEnergy(
             DynamicVars.Energy.IntValue,
@@ -67,6 +67,6 @@ public class Bribe()
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Gil"].UpgradeValueBy(-20);
+        DynamicVars["GilSpent"].UpgradeValueBy(-20);
     }
 }

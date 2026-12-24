@@ -25,29 +25,29 @@ public class CritManager
         return relic.CurrentCritChance;
     }
 
-    public static void AddCriticalChance(Player player, int amount)
-    {
-        if (amount <= 0)
-            return;
-
-        FindZidaneRelic(player)?.AddCriticalChance(amount);
-    }
-
-    public static void RemoveCriticalChance(Player player, int amount)
-    {
-        if (amount <= 0)
-            return;
-
-        FindZidaneRelic(player)?.RemoveCriticalChance(amount);
-    }
-
-    public static void RemoveCriticalChance(Player player, decimal amount)
-    {
-        if (amount <= 0)
-            return;
-
-        FindZidaneRelic(player)?.RemoveCriticalChance(amount);
-    }
+    // public static void AddCriticalChance(Player player, int amount)
+    // {
+    //     if (amount <= 0)
+    //         return;
+    //
+    //     FindZidaneRelic(player)?.AddCriticalChance(amount);
+    // }
+    //
+    // public static void RemoveCriticalChance(Player player, int amount)
+    // {
+    //     if (amount <= 0)
+    //         return;
+    //
+    //     FindZidaneRelic(player)?.RemoveCriticalChance(amount);
+    // }
+    //
+    // public static void RemoveCriticalChance(Player player, decimal amount)
+    // {
+    //     if (amount <= 0)
+    //         return;
+    //
+    //     FindZidaneRelic(player)?.RemoveCriticalChance(amount);
+    // }
 
     public static void AddCriticalDamage(Player player, decimal amount)
     {

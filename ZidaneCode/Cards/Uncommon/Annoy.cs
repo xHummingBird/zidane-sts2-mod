@@ -51,7 +51,7 @@ public class Annoy()
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         ZidaneStaticHoverTips.ThiefSkill,
-        HoverTipFactory.FromCard<StellarCircle>(),
+        HoverTipFactory.FromCard<StellarCircle>(IsUpgraded),
         HoverTipFactory.FromPower<TroublePower>(),
         HoverTipFactory.FromPower<WeakPower>()
     ];

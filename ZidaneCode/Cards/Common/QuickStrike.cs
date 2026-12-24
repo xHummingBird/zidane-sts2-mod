@@ -25,7 +25,7 @@ public class QuickStrike()
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(6, ValueProp.Move)
+        new DamageVar(7, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(

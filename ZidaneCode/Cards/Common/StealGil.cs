@@ -19,7 +19,7 @@ public class StealGil()
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new GilVar(30)
+        new GilVar(50)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

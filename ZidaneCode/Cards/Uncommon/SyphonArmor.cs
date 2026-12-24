@@ -24,7 +24,7 @@ public class SyphonArmor()
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new GilVar(50),
+        new GilVar(30),
         new BlockVar(7, ValueProp.Move)
     ];
 
@@ -62,6 +62,7 @@ public class SyphonArmor()
 
     protected override void OnUpgrade()
     {
+        DynamicVars["Gil"].UpgradeValueBy(20);
         DynamicVars.Block.UpgradeValueBy(3);
     }
 }

@@ -32,7 +32,7 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
     protected virtual int AgilityPerAttack => 1;
     protected virtual int BaseCritChance => 25;
-    protected virtual decimal BaseCritDamage => 0.50m;
+    protected virtual decimal BaseCritDamage => 0.35m;
     public virtual int MaxGil => 500;
     protected virtual decimal CritChancePerGil => 0.1m;
     protected virtual decimal CritDamagePerAgility => 0.005m;
@@ -114,6 +114,12 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
     public decimal AgilityCritDamagePercent =>
         CurrentAgility * CritDamagePerAgility * 100m;
+    
+    public void NotifyCriticalChanged()
+    {
+        CriticalChanged?.Invoke();
+    }
+
 
     // =============================================================
     // AGILITY
@@ -137,13 +143,24 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     public bool IsTranceActive =>
         Owner.Creature.HasPower<TrancePower>();
 
-    public decimal CurrentCritChance =>
-        Math.Clamp(
-            BaseCritChance +
-            StoredGil * CritChancePerGil +
-            _bonusCritChance,
-            0m,
-            100m);
+    public decimal CurrentCritChance
+    {
+        get
+        {
+            decimal critChance =
+                BaseCritChance +
+                StoredGil * CritChancePerGil +
+                _bonusCritChance;
+
+            if (Owner.Creature.HasPower<BrightEyesPower>())
+                critChance *= 2m;
+
+            return Math.Clamp(
+                critChance,
+                0m,
+                100m);
+        }
+    }
 
     public decimal CurrentCritDamage =>
         BaseCritDamage +

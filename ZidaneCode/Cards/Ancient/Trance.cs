@@ -2,10 +2,12 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Powers;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Cards.Ancient;
 
@@ -14,7 +16,18 @@ public class Trance() : ZidaneCard(0, CardType.Skill,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => 
     [
-        new PowerVar<TrancePower>(2)
+        new PowerVar<TrancePower>(3)
+    ];
+    
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+    [
+        CardKeyword.Retain,
+        CardKeyword.Exhaust
+    ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromCard<ReverseGaia>(Owner.GetRelic<UltimaWeapon>() != null)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

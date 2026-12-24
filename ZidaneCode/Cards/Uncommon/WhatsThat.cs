@@ -44,7 +44,7 @@ public class WhatsThat()
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         ZidaneStaticHoverTips.ThiefSkill,
-        HoverTipFactory.FromCard<ScoopArt>(),
+        HoverTipFactory.FromCard<ScoopArt>(IsUpgraded),
     ];
 
     protected override async Task OnPlay(

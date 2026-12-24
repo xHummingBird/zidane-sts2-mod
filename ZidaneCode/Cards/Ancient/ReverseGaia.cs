@@ -9,14 +9,17 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using Zidane.ZidaneCode.Cards.Token;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Powers;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Cards.Ancient;
 

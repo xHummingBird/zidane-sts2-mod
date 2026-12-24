@@ -62,7 +62,8 @@ public class StellarCircle()
 
     protected override void OnUpgrade()
     {
-        DynamicVars.ExtraDamage.UpgradeValueBy(6m);
+        DynamicVars.ExtraDamage.UpgradeValueBy(2m);
+        DynamicVars.CalculationBase.UpgradeValueBy(4m);
     }
 
     private static bool ShouldCountPower(PowerModel power)

@@ -8,7 +8,7 @@ using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Cards.Common;
 
-public class SpareChange()
+public class Payday()
     : ZidaneCard(
         0,
         CardType.Attack,
@@ -17,7 +17,7 @@ public class SpareChange()
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(7, ValueProp.Move)
+        new DamageVar(11, ValueProp.Move)
     ];
 
     protected override bool IsPlayable =>

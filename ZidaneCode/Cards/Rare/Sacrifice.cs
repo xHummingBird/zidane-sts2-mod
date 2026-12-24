@@ -37,6 +37,11 @@ public class Sacrifice()
 
     protected override bool ShouldGlowGoldInternal =>
         CanActivateDyne;
+    
+    public override TargetType TargetType =>
+        CanActivateDyne
+            ? TargetType.AllEnemies
+            : TargetType.Self;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -46,7 +51,7 @@ public class Sacrifice()
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         ZidaneStaticHoverTips.ThiefSkill,
-        HoverTipFactory.FromCard<MeoTwister>()
+        HoverTipFactory.FromCard<MeoTwister>(IsUpgraded)
     ];
 
     protected override async Task OnPlay(
@@ -64,7 +69,7 @@ public class Sacrifice()
             await CardCmd.AutoPlay(
                 choiceContext,
                 card,
-                play.Target);
+                null);
 
             return;
         }

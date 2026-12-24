@@ -23,13 +23,13 @@
   "ZIDANE-DISTRACT.description": "Apply {TroublePower:diff()} [gold]Trouble[/gold] to ALL enemies.",
   "ZIDANE-DISTRACT.title": "Distract",
 
-  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [gold]Free Energy[/gold]",
+  "ZIDANE-FLEE.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {AgilityPower:diff()} {AgilityIcon}. \n{TranceIcon}: Play [blue]Free Energy[/blue]",
   "ZIDANE-FLEE.title": "Flee",
 
   "ZIDANE-FLEE_GIL.description": "Gain {Block:diff()} [gold]Block[/gold]. \nIf you have more than 150 {GilIcon}, gain {Block:diff()} [gold]Block[/gold] next turn.",
   "ZIDANE-FLEE_GIL.title": "Flee-Gil",
 
-  "ZIDANE-GAMBLE_DEFENSE.description": "Spend {IfUpgraded:show:30|50} {GilIcon}. \nGain {Block:diff()} [gold]Block[/gold].",
+  "ZIDANE-GAMBLE_DEFENSE.description": "Spend {IfUpgraded:show:30|40} {GilIcon}. \nGain {Block:diff()} [gold]Block[/gold].",
   "ZIDANE-GAMBLE_DEFENSE.title": "Gamble Defense",
 
   "ZIDANE-LEAVE_IT_TO_ME.description": "Draw {Cards:diff()} {Cards:plural:card|cards}. \nGain {AgilityPower:diff()} {AgilityIcon}.",
@@ -50,7 +50,7 @@
   "ZIDANE-FREE_ENERGY.title": "Free Energy",
   "ZIDANE-FREE_ENERGY.description": "Deal {Damage:diff()} damage.\nDeal additional damage equal to your {AgilityIcon}.",
 
-  "ZIDANE-TRANCE.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turns.",
+  "ZIDANE-TRANCE.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turns. \nAdd [purple]Reverse Gaia[/purple] to your hand.",
   "ZIDANE-TRANCE.title": "Trance",
 
   "ZIDANE-MEO_TWISTER.description": "Deal {Damage:diff()} damage to ALL enemies. \n[gold]Exhaust[/gold] up to 2 cards from your [gold]Hand[/gold].\nDeal {ExtraDamage:diff()} additional damage for each card [gold]Exhausted[/gold]",
@@ -61,7 +61,7 @@
   "ZIDANE-STELLAR_CIRCLE.description": "Deal {CalculatedDamage:diff()} damage.\nDeal {IfUpgraded:show:75|50}% more damage to enemies with debuffs.",
   
   "ZIDANE-THIEVERY.title": "Thievery",
-  "ZIDANE-THIEVERY.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Steal[/gold] card played this combat.",
+  "ZIDANE-THIEVERY.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Steal[/gold] card played this combat. \n{TranceIcon}: Play [purple]Grand Lethal[/purple].",
   
   "ZIDANE-GRAND_LETHAL.title": "Grand Lethal",
   "ZIDANE-GRAND_LETHAL.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Steal[/gold] card played this combat.",
@@ -106,7 +106,7 @@
   "ZIDANE-DUAL_WIELD.description": "The first non-[purple]Dyne[/purple] Attack you play each turn is played an additional time.",
   
   "ZIDANE-CHAIN_MASTER.title": "Chain Master",
-  "ZIDANE-CHAIN_MASTER.description": "Every 3 Attacks you play in a turn, gain {ChainMasterPower:diff()} [gold]Strength[/gold].",
+  "ZIDANE-CHAIN_MASTER.description": "Every 3 Attacks you play, gain {ChainMasterPower:diff()} [gold]Strength[/gold].",
 
   "ZIDANE-CHOCOGRAPH.title": "Chocograph",
   "ZIDANE-CHOCOGRAPH.description": "At the end of combat, gain additional [gold]Gold[/gold] equal to {GreedIsGoodPower:diff()}% of your {GilIcon}.",
@@ -123,7 +123,7 @@
   "ZIDANE-HIGH_TIDE.title": "High Tide",
   "ZIDANE-HIGH_TIDE.description": "[purple]Dyne[/purple] is always [gold]Upgraded[/gold].\nGain {HighTidePower:diff()} [purple]Trance[/purple] at the start of each turn.",
 
-  "ZIDANE-NIMBLE_SLASH.title": "Nimble Slash",
+  "ZIDANE-NIMBLE_SLASH.title": "Booster 8",
   "ZIDANE-NIMBLE_SLASH.description": "Deal damage equal to your {AgilityIcon}.{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
 
   "ZIDANE-EYE_FOR_EYE.title": "Eye 4 Eye",
@@ -147,20 +147,20 @@
   "ZIDANE-DASH_AND_SLASH.title": "Dash and Slash",
   "ZIDANE-DASH_AND_SLASH.description": "Deal {Damage:diff()} damage.\nYour next Attack costs 0{energyPrefix:energyIcons(1)}.",
 
-  "ZIDANE-SPARE_CHANGE.title": "Payday",
-  "ZIDANE-SPARE_CHANGE.description": "Spend 40 {GilIcon}.\nDeal {Damage:diff()} damage.\nIf you have less than 100 {GilIcon} afterward, hit twice.",
+  "ZIDANE-PAYDAY.title": "Payday",
+  "ZIDANE-PAYDAY.description": "Spend 40 {GilIcon}.\nDeal {Damage:diff()} damage.\nIf you have less than 100 {GilIcon} afterward, hit twice.",
 
   "ZIDANE-QUICK_STRIKE.title": "Quick Strike",
   "ZIDANE-QUICK_STRIKE.description": "Deal {Damage:diff()} damage.\nIf you have 10+ {AgilityIcon}, this costs 0{energyPrefix:energyIcons(1)}.",
 
   "ZIDANE-ANNOY.title": "Annoy",
-  "ZIDANE-ANNOY.description": "Apply {TroublePower:diff()} [gold]Trouble[/gold].\nIf there is only 1 enemy, also apply {WeakPower:diff()} [gold]Weak[/gold].",
+  "ZIDANE-ANNOY.description": "Apply {TroublePower:diff()} [gold]Trouble[/gold].\nIf there is only 1 enemy, also apply {WeakPower:diff()} [gold]Weak[/gold]. \n{TranceIcon}: Play [purple]Stellar Circle 5[/purple].",
 
   "ZIDANE-BRIBE.title": "Bribe",
-  "ZIDANE-BRIBE.description": "Spend {Gil:diff()} {GilIcon}.\nGain {Energy:energyIcons()}.\nDraw {Cards:diff()} cards.",
+  "ZIDANE-BRIBE.description": "Spend {GilSpent:diff()} {GilIcon}.\nGain {Energy:energyIcons()}.\nDraw {Cards:diff()} cards.",
 
   "ZIDANE-DETECT.title": "Detect",
-  "ZIDANE-DETECT.description": "If the enemy has [gold]Weak[/gold], apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nIf the enemy has [gold]Vulnerable[/gold], apply {WeakPower:diff()} [gold]Weak[/gold].",
+  "ZIDANE-DETECT.description": "If the enemy has [gold]Weak[/gold], apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nIf the enemy has [gold]Vulnerable[/gold], apply {WeakPower:diff()} [gold]Weak[/gold]. \n{TranceIcon}: Play [red]Tidal Flame[/red].",
 
   "ZIDANE-SOMETHING_TO_PROTECT.title": "Something To Protect",
   "ZIDANE-SOMETHING_TO_PROTECT.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Trance:diff()} {TranceIcon}.",
@@ -193,7 +193,7 @@
   "ZIDANE-RAMPAGE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\nIf you have 10+ {AgilityIcon}, double the [gold]Vigor[/gold] gained.",
 
   "ZIDANE-SACRIFICE.title": "Sacrifice",
-  "ZIDANE-SACRIFICE.description": "[gold]Exhaust[/gold] up to {Cards:diff()} cards.\nGain {energyPrefix:energyIcons(1)} for each card [gold]Exhausted[/gold].",
+  "ZIDANE-SACRIFICE.description": "[gold]Exhaust[/gold] up to {Cards:diff()} cards.\nGain {energyPrefix:energyIcons(1)} for each card [gold]Exhausted[/gold]. \n{TranceIcon}: Play [red]Meo Twister[/red].",
   "ZIDANE-SACRIFICE.selectionScreenPrompt": "Choose up to 2 cards to Exhaust.",
 
   "ZIDANE-SENSE.title": "Sense",
@@ -215,7 +215,7 @@
   "ZIDANE-BORROWED_TIME.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {Energy:energyIcons()}.",
 
   "ZIDANE-WHATS_THAT.title": "What's That!?",
-  "ZIDANE-WHATS_THAT.description": "Critical hits against the target deal double bonus damage for {WhatsThatPower:diff()} turns.",
+  "ZIDANE-WHATS_THAT.description": "Critical hits against the target deal double bonus damage for {WhatsThatPower:diff()} turns. \n{TranceIcon}: Play [purple]Scoop Art[/purple].",
 
   "ZIDANE-DAGGER_RUSH.title": "Dagger Rush",
   "ZIDANE-DAGGER_RUSH.description": "Deal {Damage:diff()} damage to ALL enemies.\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
@@ -242,5 +242,24 @@
   "ZIDANE-VORTEX.description": "Deal {Damage:diff()} damage.\nThis card deals 50% more damage to enemies with [gold]Trouble[/gold].",
 
   "ZIDANE-AIR_BREAKER.title": "Air Breaker",
-  "ZIDANE-AIR_BREAKER.description": "Deal {Damage:diff()} damage.\nIf you performed [gold]Steal[/gold] this turn, this card costs 0{energyPrefix:energyIcons(1)}."
+  "ZIDANE-AIR_BREAKER.description": "Deal {Damage:diff()} damage.\nIf you performed [gold]Steal[/gold] this turn, this card costs 0{energyPrefix:energyIcons(1)}.",
+
+  "ZIDANE-YOU_ARE_NOT_ALONE.title": "You Are Not Alone",
+  "ZIDANE-YOU_ARE_NOT_ALONE.description": "Deal {Damage:diff()} damage to ALL enemies.\nCosts 1 {energyPrefix:energyIcons(1)} less for each card played this turn.",
+
+  "ZIDANE-SOUL_BLADE.title": "Soul Blade",
+  "ZIDANE-SOUL_BLADE.description": "Deal {Damage:diff()} damage.\nRemove all [gold]Artifact[/gold].\nRandomly apply {TroublePower:diff()} [gold]Trouble[/gold], [gold]Weak[/gold], or [gold]Vulnerable[/gold].\n{TranceIcon}: Play [gold]Shift Break[/gold].",
+
+  "ZIDANE-LUCKY_SEVEN.title": "Lucky Seven",
+  "ZIDANE-LUCKY_SEVEN.description": "Deal 7 unblockable damage.\nIf your HP contains a 7, deal 17 damage instead.\n{TranceIcon}: Play [red]Solution 9[/red].",
+
+  "ZIDANE-SOLUTION.title": "Solution 9",
+  "ZIDANE-SOLUTION.description": "Deal {Damage:diff()} damage.\nIf the enemy has [gold]Block[/gold], deal 50% more damage.",
+
+  "ZIDANE-THROW.title": "Throw",
+  "ZIDANE-THROW.description": "Deal {Damage:diff()} damage.\nYou may [gold]Exhaust[/gold] 1 card from your hand.\nIf it is an Attack, deal additional damage equal to its damage.",
+  "ZIDANE-THROW.selectionScreenPrompt": "Choose up to 1 card to Exhaust.",
+
+  "ZIDANE-GENOME_AWAKENING.title": "Genome Awakening",
+  "ZIDANE-GENOME_AWAKENING.description": "Gain [purple]Trance[/purple] for {TrancePower:diff()} turn.\nAdd a random [gold]Thief Skill[/gold] to your hand.\nIt is free to play this turn."
 }

@@ -37,6 +37,11 @@ public class Detect()
 
     protected override bool ShouldGlowGoldInternal =>
         CanActivateDyne;
+    
+    public override TargetType TargetType =>
+        CanActivateDyne
+            ? TargetType.AllEnemies
+            : TargetType.AnyEnemy;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -47,7 +52,7 @@ public class Detect()
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         ZidaneStaticHoverTips.ThiefSkill,
-        HoverTipFactory.FromCard<TidalFlame>(),
+        HoverTipFactory.FromCard<TidalFlame>(IsUpgraded),
         HoverTipFactory.FromPower<WeakPower>(),
         HoverTipFactory.FromPower<VulnerablePower>()
     ];
@@ -67,7 +72,7 @@ public class Detect()
             await CardCmd.AutoPlay(
                 choiceContext,
                 card,
-                play.Target);
+                null);
 
             return;
         }

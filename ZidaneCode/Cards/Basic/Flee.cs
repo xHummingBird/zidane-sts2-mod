@@ -38,7 +38,7 @@ public class Flee() : ZidaneCard(1, CardType.Skill,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         ZidaneStaticHoverTips.ThiefSkill, 
-        HoverTipFactory.FromCard<FreeEnergy>(),
+        HoverTipFactory.FromCard<FreeEnergy>(IsUpgraded),
         HoverTipFactory.FromPower<AgilityPower>()
     ];
     

@@ -22,13 +22,13 @@ public partial class CritDisplay : ZidaneResourceDisplay
     // =============================================================
 
     protected override Vector2 DisplayPosition =>
-        new(-10f, 60f);
+        new(-30f, 90f);
 
     protected override Vector2 LabelOffset =>
         new(0f, 9f);
 
     protected override Vector2 TipOffset =>
-        new(-80f, -340f);
+        new(-50f, -370f);
 
     protected override int FontSize => 19;
 

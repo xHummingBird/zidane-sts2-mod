@@ -106,7 +106,7 @@ public class AirBreaker() : ZidaneCard(
                     creature.HasPower<TrancePower>();
 
                 float distance =
-                    isTrance ? 350f : 200f;
+                    isTrance ? 350f : 250f;
 
                 int retreatTime =
                     isTrance ? 650 : 800;
@@ -164,21 +164,41 @@ public class AirBreaker() : ZidaneCard(
                 // =================================================
                 // 400MS: SECOND SWING
                 // =================================================
+                if (isTrance)
+                {
+                    await WaitUntil(timer, 400);
 
-                await WaitUntil(timer, 400);
+                    zidane.PlaySwingSfx(creature);
 
-                zidane.PlaySwingSfx(creature);
+                    // =================================================
+                    // 450MS: REAL HIT
+                    // =================================================
 
-                // =================================================
-                // 450MS: REAL HIT
-                // =================================================
+                    await WaitUntil(timer, 450);
 
-                await WaitUntil(timer, 450);
+                    zidane.PlayVfxOnTarget(
+                        target,
+                        VfxScene,
+                        "hit_trance");
+                }
 
-                zidane.PlayVfxOnTarget(
-                    target,
-                    VfxScene,
-                    "hit_trance");
+                else
+                {
+                    await WaitUntil(timer, 567);
+
+                    zidane.PlaySwingSfx(creature);
+
+                    // =================================================
+                    // 450MS: REAL HIT
+                    // =================================================
+
+                    await WaitUntil(timer, 617);
+
+                    zidane.PlayVfxOnTarget(
+                        target,
+                        VfxScene,
+                        "hit_trance");
+                }
 
                 await DamageCmd.Attack(
                         DynamicVars.Damage.BaseValue)
@@ -187,6 +207,7 @@ public class AirBreaker() : ZidaneCard(
                     .WithNoAttackerAnim()
                     .WithHitVfxNode(_ => null)
                     .Execute(choiceContext);
+                
 
                 // =================================================
                 // RETREAT

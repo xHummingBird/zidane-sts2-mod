@@ -1,6 +1,5 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -9,23 +8,13 @@ namespace Zidane.ZidaneCode.Powers;
 
 public class ChainMasterPower : ZidanePower
 {
-    private int _attacksThisTurn;
+    private int _attackCount;
 
     public override PowerType Type =>
         PowerType.Buff;
 
     public override PowerStackType StackType =>
         PowerStackType.Counter;
-
-    public override Task AfterPlayerTurnStart(
-        PlayerChoiceContext choiceContext,
-        Player player)
-    {
-        if (player == Owner.Player)
-            _attacksThisTurn = 0;
-
-        return Task.CompletedTask;
-    }
 
     public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -37,11 +26,13 @@ public class ChainMasterPower : ZidanePower
         if (cardPlay.Card.Type != CardType.Attack)
             return;
 
-        _attacksThisTurn++;
+        _attackCount++;
 
-        // Trigger only on the third Attack.
-        if (_attacksThisTurn != 3)
+        if (_attackCount < 3)
             return;
+
+        // Reset after every 3 Attacks.
+        _attackCount = 0;
 
         Flash();
 

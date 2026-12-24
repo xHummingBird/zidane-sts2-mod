@@ -436,4 +436,76 @@ public static class YouAreNotAloneAttacks
             CenterCardCinematic.End(netId);
         }
     }
+    
+    public static async Task Eiko(
+        ZidaneCard card,
+        PlayerChoiceContext context,
+        CardPlay play)
+    {
+        ulong netId = RunManager.Instance.NetService.NetId;
+        CenterCardCinematic.Start(netId);
+        try
+        {
+            if (card.CombatState.HittableEnemies.Count == 0)
+                return;
+            
+            var firstEnemy =
+                card.CombatState.HittableEnemies[0];
+
+            var timer = Stopwatch.StartNew();
+
+            if (card.Owner?.Character is Character.Zidane zidane &&
+                card.CombatState.HittableEnemies.Count > 0)
+            {
+
+                PlayPartyVoice("eiko.wav");
+                zidane.PlayVfxOnTarget(firstEnemy, "res://Zidane/scenes/vfx.tscn", "eiko");
+                SfxCmd.Play("res://Zidane/sfx/magic_cast.mp3", 1.1f);
+                // 333ms: Energy sound.
+                await WaitUntil(timer, 100);
+                
+                SfxCmd.Play(
+                    "res://Zidane/sfx/from_tifa/final_heaven_swing_2.wav");
+                
+                await WaitUntil(timer, 367);
+
+                SfxCmd.Play(
+                    "res://Zidane/sfx/from_tifa/kick_hit_hard.wav");
+                
+                await WaitUntil(timer, 400);
+                await CreatureCmd.TriggerAnim(firstEnemy, "Hit", 0f);
+                
+                await WaitUntil(timer, 567);
+                SfxCmd.Play(
+                    "res://Zidane/sfx/from_tifa/kick_critical_3.wav");
+                await WaitUntil(timer, 600);
+                await CreatureCmd.TriggerAnim(firstEnemy, "Hit", 0f);
+                
+                await WaitUntil(timer, 767);
+                SfxCmd.Play(
+                    "res://Zidane/sfx/from_tifa/kick_critical_3.wav");
+                await WaitUntil(timer, 800);
+                await CreatureCmd.TriggerAnim(firstEnemy, "Hit", 0f);
+                
+                await WaitUntil(timer, 967);
+
+                SfxCmd.Play(
+                    "res://Zidane/sfx/from_tifa/kick_hit_hard.wav");
+                
+                await WaitUntil(timer, 1000);
+                await DamageCmd.Attack(
+                        card.DynamicVars.Damage.BaseValue)
+                    .FromCard(card, play)
+                    .TargetingAllOpponents(card.CombatState)
+                    .WithNoAttackerAnim()
+                    .Execute(context);
+                
+                await WaitUntil(timer, 1600);
+            }
+        }
+        finally
+        {
+            CenterCardCinematic.End(netId);
+        }
+    }
 }

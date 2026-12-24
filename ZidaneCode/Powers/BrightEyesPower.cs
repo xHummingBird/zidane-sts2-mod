@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 using System.Collections.Generic;
 using System.Linq;
 using Zidane.ZidaneCode.Mechanics;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Powers;
 
@@ -19,28 +20,6 @@ public class BrightEyesPower : ZidanePower
 
     public override PowerStackType StackType =>
         PowerStackType.Counter;
-
-    private int _appliedCritChance;
-
-    public override Task AfterApplied(
-        Creature? applier,
-        CardModel? cardSource)
-    {
-        var player = Owner.Player;
-
-        _appliedCritChance = (int)Math.Round(CritManager.GetCritical(player));
-        CritManager.AddCriticalChance(player, _appliedCritChance);
-
-        return Task.CompletedTask;
-    }
-
-    public override Task AfterRemoved(Creature oldOwner)
-    {
-        if (oldOwner.Player != null)
-            CritManager.RemoveCriticalChance(oldOwner.Player, _appliedCritChance);
-
-        return Task.CompletedTask;
-    }
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
@@ -54,5 +33,23 @@ public class BrightEyesPower : ZidanePower
             return;
 
         await PowerCmd.Decrement(this);
+    }
+    
+    public override Task AfterApplied(
+        Creature? applier,
+        CardModel? cardSource)
+    {
+        Owner.Player.GetRelic<ZidaneRelicBase>()?
+            .NotifyCriticalChanged();
+
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        oldOwner.Player.GetRelic<ZidaneRelicBase>()?
+            .NotifyCriticalChanged();
+
+        return Task.CompletedTask;
     }
 }

@@ -11,7 +11,7 @@ namespace Zidane.ZidaneCode.Cards.Uncommon;
 
 public class ThiefsPloy()
     : ZidaneCard(
-        1,
+        0,
         CardType.Skill,
         CardRarity.Uncommon,
         TargetType.Self)

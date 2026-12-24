@@ -13,7 +13,7 @@ namespace Zidane.ZidaneCode.Cards.Common;
 public class GambleDefense() : ZidaneCard(0, CardType.Skill,
     CardRarity.Common, TargetType.Self)
 {
-    private int GilCost => IsUpgraded ? 30 : 50;
+    private int GilCost => IsUpgraded ? 30 : 40;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
