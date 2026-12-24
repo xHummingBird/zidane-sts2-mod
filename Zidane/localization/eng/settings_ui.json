@@ -1,0 +1,11 @@
+{
+  "ZIDANE-AUDIO.title": "Audio",
+  "ZIDANE-VOICE.title": "Voice",
+
+  "ZIDANE-ENABLE_CUSTOM_BATTLE_MUSIC.title": "Custom Battle Music",
+  "ZIDANE-ENABLE_CUSTOM_OVERWORLD_MUSIC.title": "Custom Overworld Music",
+  "ZIDANE-ENABLE_CUSTOM_VICTORY_MUSIC.title": "Custom Victory Music",
+  "ZIDANE-ENABLE_CUSTOM_GAME_OVER_MUSIC.title": "Custom Game Over Music",
+  "ZIDANE-ENABLE_VOICE.title": "Enable Character Voices",
+  "ZIDANE-VOICE_LANGUAGE.title": "Voice Language"
+}

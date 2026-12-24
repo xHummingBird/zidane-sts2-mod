@@ -1,6 +1,6 @@
 {
   "ZIDANE_CRITICAL.title": "Critical",
-  "ZIDANE_CRITICAL.description": "[gold]Critical Damage:[/gold] %CRIT_DAMAGE%%\n[gold]Critical Chance:[/gold] %CRIT_CHANCE%%\nEvery [green]Agility[/green] increases [gold]Critical[/gold] damage by 0.5%.\nEvery 10 [gold]Gil[/gold] increases [gold]Critical Chance[/gold] by 1%.",
+  "ZIDANE_CRITICAL.description": "[gold]Critical Damage:[/gold] %CRIT_DAMAGE%%\n[gold]Critical Chance:[/gold] %CRIT_CHANCE%%\nEvery [green]Agility[/green] increases [gold]Critical[/gold] damage by 1%.\nEvery 10 [gold]Gil[/gold] increases [gold]Critical Chance[/gold] by 1%.",
 
   "ZIDANE_GIL.title": "Gil",
   "ZIDANE_GIL.description": "[gold]Gil[/gold] is primarily gained through [gold]Steal[/gold].\nEvery 10 [gold]Gil[/gold] increases [gold]Critical Chance[/gold] by 1%.\nAt the end of combat, 10% of remaining [gold]Gil[/gold] is converted into Gold.\nMaximum 500 [gold]Gil[/gold].",

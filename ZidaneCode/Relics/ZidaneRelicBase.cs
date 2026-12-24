@@ -35,7 +35,7 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     protected virtual decimal BaseCritDamage => 0.35m;
     public virtual int MaxGil => 500;
     protected virtual decimal CritChancePerGil => 0.1m;
-    protected virtual decimal CritDamagePerAgility => 0.005m;
+    protected virtual decimal CritDamagePerAgility => 0.01m;
 
     protected virtual decimal GoldConversionRate => 0.10m;
 
@@ -413,8 +413,16 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
         if (!isDyne && (isAttack || isSteal || isThievery))
         {
-            TranceManager.GainTrance(Owner, 5);
+            int tranceGain =
+                Owner.GetRelic<UltimaWeapon>() != null
+                    ? 7
+                    : 5;
+
+            TranceManager.GainTrance(
+                Owner,
+                tranceGain);
         }
+
 
         // Agility only increases from Attack cards.
         if (isAttack)

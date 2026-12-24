@@ -86,8 +86,8 @@ public static class BattleTheme
         ),
 
         new (
-        "res://Zidane/music/118 Battle.mp3",
-        5f
+        "res://Zidane/music/battle_1.mp3",
+        -8f
         )
     ];
 
@@ -167,9 +167,14 @@ public static class BattleTheme
 
     private static readonly MusicTrack[] Act1Boss =
     [
+        // new(
+        //     "res://Zidane/music/B09_02.mp3",
+        //     -7f
+        // ),
+        
         new(
-            "res://Zidane/music/B09_02.mp3",
-            -7f
+        "res://Zidane/music/battle_2.mp3",
+        -3f
         )
     ];
 
@@ -198,6 +203,34 @@ public static class BattleTheme
     // VANILLA MUSIC CONTROL
     // ============================================================
 
+    public static void RefreshVanillaMusicStop()
+    {
+        if (!ZidaneConfig.EnableCustomBattleMusic)
+            return;
+
+        var controller = NRunMusicController.Instance;
+
+        if (controller == null)
+            return;
+
+        var proxyField = AccessTools.Field(
+            typeof(NRunMusicController),
+            "_proxy");
+
+        if (proxyField == null)
+            return;
+
+        var proxy =
+            proxyField.GetValue(controller) as Node;
+
+        if (proxy == null)
+            return;
+
+        proxy.Call("stop_music");
+
+        _vanillaMusicMuted = true;
+    }
+    
     public static void StopVanillaMusicOnly()
     {
         if (_vanillaMusicMuted)
@@ -373,7 +406,8 @@ public static class BattleTheme
         StopFanfare();
         StopGameOverMusic();
 
-        StopVanillaMusicOnly();
+        //StopVanillaMusicOnly();
+        RefreshVanillaMusicStop();
 
         MusicTrack[] pool =
             GetPool(actIndex, roomType);
