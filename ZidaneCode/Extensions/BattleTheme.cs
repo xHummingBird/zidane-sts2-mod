@@ -51,6 +51,13 @@ public static class BattleTheme
 
     public static bool IsBattleThemeActive =>
         _vanillaMusicMuted;
+    
+    public static void StopCustomMusicOnly()
+    {
+        StopBattleMusic();
+        StopFanfare();
+        StopGameOverMusic();
+    }
 
     // ============================================================
     // VICTORY / GAME OVER
@@ -87,7 +94,7 @@ public static class BattleTheme
 
         new (
         "res://Zidane/music/battle_1.mp3",
-        -8f
+        -6f
         )
     ];
 
@@ -167,22 +174,17 @@ public static class BattleTheme
 
     private static readonly MusicTrack[] Act1Boss =
     [
-        // new(
-        //     "res://Zidane/music/B09_02.mp3",
-        //     -7f
-        // ),
-        
         new(
-        "res://Zidane/music/battle_2.mp3",
-        -3f
-        )
+            "res://Zidane/music/B09_02.mp3",
+            -7f
+        ),
     ];
 
     private static readonly MusicTrack[] Act2Boss =
     [
         new(
-            "res://Zidane/music/B09_02.mp3",
-            -7f
+            "res://Zidane/music/battle_2.mp3",
+            1f
         )
     ];
 
@@ -205,9 +207,6 @@ public static class BattleTheme
 
     public static void RefreshVanillaMusicStop()
     {
-        if (!ZidaneConfig.EnableCustomBattleMusic)
-            return;
-
         var controller = NRunMusicController.Instance;
 
         if (controller == null)
@@ -299,10 +298,14 @@ public static class BattleTheme
             "update_music",
             currentTrack);
 
-        proxy.Call(
-            "update_global_parameter",
-            "Progress",
-            7);
+        var state =
+            RunManager.Instance.DebugOnlyGetState();
+
+        if (state?.CurrentRoom != null)
+        {
+            controller.UpdateTrack(
+                state.CurrentRoom.RoomType);
+        }
     }
 
     public static void RestoreVanillaMusic()
@@ -401,7 +404,7 @@ public static class BattleTheme
 
         if (!IsLocalPlayer(netId))
             return;
-
+        OverworldMusic.Pause();
         StopBattleMusic();
         StopFanfare();
         StopGameOverMusic();
@@ -777,6 +780,15 @@ public static class StopZidaneMusicOnProceedPatch
     [HarmonyPostfix]
     public static void Postfix()
     {
+        if (OverworldMusic.CanPlay())
+        {
+            BattleTheme.StopCustomMusicOnly();
+
+            OverworldMusic.OnProceed();
+
+            return;
+        }
+
         BattleTheme.Stop();
     }
 }

@@ -3,67 +3,52 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
-using MegaCrit.Sts2.Core.Saves;
+using STS2RitsuLib.Audio;
 
 namespace Zidane.ZidaneCode.Extensions;
 
 public static class OverworldMusic
 {
     // ============================================================
-    // CONFIGURATION
+    // FMOD EVENTS
     // ============================================================
 
-    private const float FadeDuration = 1.5f;
+    private const string Act1 =
+        "event:/music/zidane/act1";
 
-    private const float RestartThreshold = 15f;
+    private const string Act2 =
+        "event:/music/zidane/act2";
 
-    // Change these for your actual music.
-    private sealed record MusicTrack(
-        string Path,
-        float VolumeDb,
-        float LoopPoint);
-
-    private static readonly MusicTrack Act1 =
-        new(
-            "res://Zidane/music/125 Crossing Those Hills.mp3",
-            5f,
-            20f);
-
-    private static readonly MusicTrack Act2 =
-        new(
-            "res://Zidane/music/R09.mp3",
-            -8f,
-            5f);
-
-    private static readonly MusicTrack Act3 =
-        new(
-            "res://Zidane/music/413 Place of Memory.mp3",
-            5f,
-            30f);
+    private const string Act3 =
+        "event:/music/zidane/act3";
 
     // ============================================================
     // STATE
     // ============================================================
 
-    private static AudioStreamPlayer? _player;
-
-    private static Tween? _fadeTween;
-
-    private static MusicTrack? _currentTrack;
+    private static GodotObject? _event;
+    private static GodotObject? _fmodServer;
 
     private static int _currentAct = -1;
 
-    private static bool _wasPausedForCombat;
-
+    private static bool _paused;
     private static bool _subscribed;
 
+    public static bool IsActive =>
+        _event != null &&
+        GodotObject.IsInstanceValid(_event);
+
+    public static bool IsPlaying =>
+        IsActive && !_paused;
+
     // ============================================================
-    // PLAYER CHECK
+    // LOCAL PLAYER CHECK
     // ============================================================
 
-    private static bool CanPlay()
+    public static bool CanPlay()
     {
         if (!ZidaneConfig.EnableCustomOverworldMusic)
             return false;
@@ -85,10 +70,28 @@ public static class OverworldMusic
     }
 
     // ============================================================
+    // FMOD SERVER
+    // ============================================================
+
+    private static GodotObject? GetServer()
+    {
+        if (_fmodServer != null &&
+            GodotObject.IsInstanceValid(_fmodServer))
+        {
+            return _fmodServer;
+        }
+
+        _fmodServer =
+            Engine.GetSingleton("FmodServer");
+
+        return _fmodServer;
+    }
+
+    // ============================================================
     // TRACK SELECTION
     // ============================================================
 
-    private static MusicTrack GetTrack(int actIndex)
+    private static string GetTrack(int actIndex)
     {
         return actIndex switch
         {
@@ -99,150 +102,60 @@ public static class OverworldMusic
     }
 
     // ============================================================
-    // VOLUME
+    // CREATE FMOD EVENT
     // ============================================================
 
-    private static float GetTargetVolume()
+    private static bool CreateEvent(int actIndex)
     {
-        float bgmVolume =
-            SaveManager.Instance?
-                .SettingsSave?
-                .VolumeBgm ?? 1f;
+        string path = GetTrack(actIndex);
 
-        if (bgmVolume <= 0f)
-            return -80f;
+        GodotObject? instance =
+            FmodStudioEventInstances.TryCreate(path);
 
-        float baseVolume =
-            _currentTrack?.VolumeDb ?? 0f;
-
-        float linear =
-            Mathf.DbToLinear(baseVolume) *
-            bgmVolume;
-
-        return Mathf.LinearToDb(
-            Math.Max(linear, 0.0001f));
-    }
-
-    public static void RefreshVolume()
-    {
-        if (_player == null ||
-            !GodotObject.IsInstanceValid(_player))
-            return;
-
-        if (_fadeTween != null &&
-            GodotObject.IsInstanceValid(_fadeTween) &&
-            _fadeTween.IsRunning())
-            return;
-
-        _player.VolumeDb = GetTargetVolume();
-    }
-
-    // ============================================================
-    // START / CHANGE ACT
-    // ============================================================
-
-    public static void UpdateTrack()
-    {
-        if (!CanPlay())
-        {
-            Stop();
-            return;
-        }
-
-        var state =
-            RunManager.Instance.DebugOnlyGetState();
-
-        if (state == null)
-            return;
-
-        int actIndex = state.CurrentActIndex;
-
-        if (_currentAct == actIndex &&
-            _player != null &&
-            GodotObject.IsInstanceValid(_player))
-            return;
-
-        StopPlayer();
-
-        _currentAct = actIndex;
-
-        _currentTrack = GetTrack(actIndex);
-
-        AudioStream? stream =
-            GD.Load<AudioStream>(_currentTrack.Path);
-
-        if (stream == null)
+        if (instance == null)
         {
             GD.PrintErr(
-                $"Failed to load overworld music: " +
-                _currentTrack.Path);
+                $"Zidane: Failed to create FMOD event: {path}");
 
-            _currentAct = -1;
-            _currentTrack = null;
-            return;
+            return false;
         }
 
-        // Normal looping from the beginning.
-        if (stream is AudioStreamMP3 mp3)
-            mp3.Loop = true;
-
-        var player = new AudioStreamPlayer
+        if (!FmodStudioEventInstances.TryStart(instance))
         {
-            Name = "ZidaneOverworldMusic",
+            GD.PrintErr(
+                $"Zidane: Failed to start FMOD event: {path}");
 
-            Stream = stream,
+            FmodStudioEventInstances.TryRelease(instance);
 
-            Bus = "Master",
-
-            VolumeDb = GetTargetVolume()
-        };
-
-        Node? parent = NRun.Instance;
-
-        if (parent == null)
-            parent = NGame.Instance;
-
-        if (parent == null)
-        {
-            player.QueueFree();
-            return;
+            return false;
         }
 
-        parent.AddChild(player);
-
-        _player = player;
-
-        player.Play();
-
-        _wasPausedForCombat = false;
+        _event = instance;
+        _currentAct = actIndex;
+        _paused = false;
 
         GD.Print(
-            $"Playing Zidane overworld music: " +
-            _currentTrack.Path);
+            $"Playing Zidane FMOD overworld: {path}");
+
+        return true;
     }
 
     // ============================================================
-    // PAUSE FOR COMBAT
+    // PAUSE
     // ============================================================
 
     public static void Pause()
     {
-        if (_player == null ||
-            !GodotObject.IsInstanceValid(_player))
+        if (!IsActive || _paused)
             return;
 
-        if (_player.StreamPaused)
-            return;
+        _event!.Call("set_paused", true);
 
-        StopFade();
-
-        _player.StreamPaused = true;
-
-        _wasPausedForCombat = true;
+        _paused = true;
     }
 
     // ============================================================
-    // RESUME AFTER COMBAT
+    // RESUME
     // ============================================================
 
     public static void Resume()
@@ -250,136 +163,92 @@ public static class OverworldMusic
         if (!CanPlay())
             return;
 
-        UpdateTrack();
-
-        if (_player == null ||
-            !GodotObject.IsInstanceValid(_player))
+        if (!IsActive)
             return;
 
-        // Only perform the special resume logic after combat.
-        if (!_wasPausedForCombat)
+        if (!_paused)
             return;
 
-        StopFade();
+        _event!.Call("set_paused", false);
 
-        float position =
-            _player.GetPlaybackPosition();
-
-        float length =
-            (float)(_player.Stream?.GetLength() ?? 0);
-
-        float remaining =
-            length - position;
-
-        // Only jump to the loop point when leaving combat
-        // and the track is near its end.
-        if (length > 0f &&
-            remaining <= RestartThreshold &&
-            _currentTrack != null)
-        {
-            float loopPoint =
-                Math.Clamp(
-                    _currentTrack.LoopPoint,
-                    0f,
-                    Math.Max(0f, length - 1f));
-
-            _player.Seek(loopPoint);
-        }
-
-        _player.VolumeDb = -80f;
-
-        _player.StreamPaused = false;
-
-        _wasPausedForCombat = false;
-
-        _fadeTween = _player.CreateTween();
-
-        _fadeTween.TweenProperty(
-            _player,
-            "volume_db",
-            GetTargetVolume(),
-            FadeDuration);
-
-        GD.Print(
-            "Resumed Zidane overworld music.");
+        _paused = false;
     }
 
     // ============================================================
-    // FADE CLEANUP
+    // STOP FMOD EVENT
     // ============================================================
 
-    private static void StopFade()
+    private static void StopEvent()
     {
-        if (_fadeTween != null &&
-            GodotObject.IsInstanceValid(_fadeTween))
-        {
-            _fadeTween.Kill();
-        }
+        GodotObject? instance = _event;
 
-        _fadeTween = null;
-    }
-
-    // ============================================================
-    // STOP PLAYER
-    // ============================================================
-
-    private static void StopPlayer()
-    {
-        StopFade();
-
-        var player = _player;
-
-        _player = null;
-
-        if (player == null ||
-            !GodotObject.IsInstanceValid(player))
-            return;
-
-        player.Stop();
-        player.QueueFree();
-    }
-
-    // ============================================================
-    // CLEANUP
-    // ============================================================
-
-    public static void Stop()
-    {
-        StopPlayer();
-
-        _currentTrack = null;
+        _event = null;
         _currentAct = -1;
-        _wasPausedForCombat = false;
-    }
+        _paused = false;
 
-    // ============================================================
-    // RUN EVENTS
-    // ============================================================
-
-    public static void Initialize()
-    {
-        if (_subscribed)
+        if (instance == null ||
+            !GodotObject.IsInstanceValid(instance))
+        {
             return;
+        }
 
-        var manager = RunManager.Instance;
+        FmodStudioEventInstances.TryStop(
+            instance,
+            allowFadeOut: false);
 
-        manager.RoomEntered += OnRoomEntered;
-        manager.ActEntered += OnActEntered;
-
-        _subscribed = true;
-
-        UpdateTrack();
-        OnRoomEntered();
+        FmodStudioEventInstances.TryRelease(instance);
     }
 
-    private static void OnActEntered()
+
+    // ============================================================
+    // CHANGE ACT
+    // ============================================================
+
+    public static bool UpdateTrack()
     {
         if (!CanPlay())
-            return;
+        {
+            Stop();
+            return false;
+        }
 
-        UpdateTrack();
-        OnRoomEntered();
+        var state =
+            RunManager.Instance.DebugOnlyGetState();
+
+        if (state == null)
+            return false;
+
+        int actIndex = state.CurrentActIndex;
+
+        if (IsActive && _currentAct == actIndex)
+            return true;
+
+        StopEvent();
+
+        return CreateEvent(actIndex);
     }
+
+    // ============================================================
+    // VANILLA MUSIC CONTROL
+    // ============================================================
+
+    private static void SuppressVanilla()
+    {
+        BattleTheme.RefreshVanillaMusicStop();
+    }
+
+    private static void RestoreVanilla(
+        RoomType roomType)
+    {
+        BattleTheme.ResumeVanillaMusic();
+
+        NRunMusicController.Instance?
+            .UpdateTrack(roomType);
+    }
+
+    // ============================================================
+    // ROOM TRANSITIONS
+    // ============================================================
 
     private static void OnRoomEntered()
     {
@@ -395,10 +264,12 @@ public static class OverworldMusic
         if (state?.CurrentRoom == null)
             return;
 
-        UpdateTrack();
-
         RoomType roomType =
             state.CurrentRoom.RoomType;
+
+        // ========================================================
+        // COMBAT
+        // ========================================================
 
         if (roomType.IsCombatRoom())
         {
@@ -406,8 +277,111 @@ public static class OverworldMusic
             return;
         }
 
-        // Exploration room.
+        // ========================================================
+        // SHOP / REST SITE
+        // ========================================================
+
+        if (roomType == RoomType.Shop ||
+            roomType == RoomType.RestSite)
+        {
+            Pause();
+
+            RestoreVanilla(roomType);
+
+            return;
+        }
+
+        // ========================================================
+        // EXPLORATION
+        // ========================================================
+
+        if (!UpdateTrack())
+        {
+            // Leave vanilla music alone if the custom event
+            // cannot be created.
+            BattleTheme.ResumeVanillaMusic();
+            return;
+        }
+
+        SuppressVanilla();
+
         Resume();
+    }
+
+    // ============================================================
+    // ACT TRANSITIONS
+    // ============================================================
+
+    private static void OnActEntered()
+    {
+        OnRoomEntered();
+    }
+
+    // ============================================================
+    // PROCEED
+    // ============================================================
+
+    public static void OnProceed()
+    {
+        if (!CanPlay())
+            return;
+
+        var state =
+            RunManager.Instance.DebugOnlyGetState();
+
+        if (state?.CurrentRoom == null)
+            return;
+
+        RoomType roomType =
+            state.CurrentRoom.RoomType;
+
+        if (!roomType.IsCombatRoom())
+            return;
+
+        // BattleTheme's Proceed patch handles stopping
+        // battle and victory music.
+
+        if (!UpdateTrack())
+            return;
+
+        SuppressVanilla();
+
+        Resume();
+    }
+
+    // ============================================================
+    // INITIALIZATION
+    // ============================================================
+
+    public static void Initialize()
+    {
+        if (!_subscribed)
+        {
+            var manager = RunManager.Instance;
+
+            manager.RoomEntered += OnRoomEntered;
+            manager.ActEntered += OnActEntered;
+
+            _subscribed = true;
+        }
+
+        // Synchronize immediately if a room is already loaded.
+        var state =
+            RunManager.Instance.DebugOnlyGetState();
+
+        if (state?.CurrentRoom != null)
+        {
+            OnRoomEntered();
+        }
+    }
+
+    // ============================================================
+    // CLEANUP
+    // ============================================================
+
+    public static void Stop()
+    {
+        StopEvent();
     }
 
     public static void CleanUp()
@@ -431,8 +405,8 @@ public static class OverworldMusic
 // ================================================================
 
 [HarmonyPatch(
-    typeof(NRun),
-    "_Ready")]
+    typeof(RunManager),
+    nameof(RunManager.Launch))]
 public static class ZidaneOverworldInitializePatch
 {
     [HarmonyPostfix]
@@ -443,7 +417,7 @@ public static class ZidaneOverworldInitializePatch
 }
 
 // ================================================================
-// SAVE & QUIT / RUN CLEANUP
+// RUN CLEANUP
 // ================================================================
 
 [HarmonyPatch(
