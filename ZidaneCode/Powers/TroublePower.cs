@@ -1,4 +1,7 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -20,6 +23,32 @@ public class TroublePower : ZidanePower
     public override PowerStackType StackType =>
         PowerStackType.Counter;
 
+    private List<Creature> _otherEnemies = new();
+
+    public override Task BeforeDamageReceived(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource)
+    {
+        if (target != Owner)
+            return Task.CompletedTask;
+
+        if (!props.IsPoweredAttack())
+            return Task.CompletedTask;
+
+        _otherEnemies = CombatState
+            .GetTeammatesOf(target)
+            .Where(enemy =>
+                enemy != target &&
+                enemy.IsHittable)
+            .ToList();
+
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterDamageReceived(
         PlayerChoiceContext choiceContext,
         Creature target,
@@ -37,18 +66,20 @@ public class TroublePower : ZidanePower
         if (!props.IsPoweredAttack())
             return;
 
-        var otherEnemies = CombatState
-            .GetTeammatesOf(Owner)
-            .Where(enemy =>
-                enemy != Owner &&
-                enemy.IsHittable)
-            .ToList();
+        var otherEnemies = _otherEnemies.ToList();
+
+        _otherEnemies.Clear();
 
         if (otherEnemies.Count == 0)
             return;
 
         Flash();
+
         foreach (var enemy in otherEnemies)
+        {
+            if (!enemy.IsHittable)
+                continue;
+
             await CreatureCmd.Damage(
                 choiceContext,
                 enemy,
@@ -56,6 +87,16 @@ public class TroublePower : ZidanePower
                 ValueProp.Unpowered,
                 null,
                 null);
+        }
+    }
+
+    public override bool ShouldPowerBeRemovedOnDeath(
+        PowerModel power)
+    {
+        if (power == this)
+            return false;
+
+        return true;
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -84,7 +125,7 @@ public class TroublePower : ZidanePower
 
         if (dealer.Player.GetRelic<TheaterTicket>() != null)
             bonus += 0.25m;
-        
+
         if (cardPlay?.Card is Vortex)
             bonus += 0.50m;
 

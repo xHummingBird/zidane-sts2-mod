@@ -16,11 +16,6 @@ public class NimbleSlash()
         CardRarity.Uncommon,
         TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CardKeyword.Retain
-    ];
-
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(0m),
@@ -42,5 +37,10 @@ public class NimbleSlash()
                 this,
                 choiceContext,
                 play);
+    }
+    
+    protected override void OnUpgrade()
+    {
+        AddKeyword(CardKeyword.Retain);
     }
 }
