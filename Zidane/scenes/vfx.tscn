@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://wbdhnxvq285b"]
+[gd_scene load_steps=71 format=3 uid="uid://wbdhnxvq285b"]
 
 [ext_resource type="Texture2D" uid="uid://cshpff6ywipre" path="res://Zidane/images/spritesheets/vfx/hit_green.png" id="1_iwnln"]
 [ext_resource type="Texture2D" uid="uid://hbjak4yysipe" path="res://Zidane/images/spritesheets/vfx/hit_purple.png" id="2_vu734"]
@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://b603xuxrn08nl" path="res://Zidane/images/spritesheets/vfx/soul_blade.png" id="41_px3av"]
 [ext_resource type="Texture2D" uid="uid://b3oliivrqs2dl" path="res://Zidane/images/spritesheets/vfx/explosion.png" id="42_7afmn"]
 [ext_resource type="Texture2D" uid="uid://bmjwq62jbti8s" path="res://Zidane/images/spritesheets/vfx/solution_9.png" id="43_qnlq5"]
+[ext_resource type="Texture2D" uid="uid://ch53ek80r3i1d" path="res://Zidane/images/spritesheets/vfx/throw.png" id="44_7afmn"]
 
 [sub_resource type="Animation" id="Animation_td8ro"]
 length = 0.001
@@ -3616,6 +3617,142 @@ tracks/10/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_yuer7"]
+resource_name = "throw"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("vfx1:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("44_7afmn")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("vfx1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("vfx1:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("vfx1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("vfx1:hframes")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("vfx1:vframes")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("vfx1:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.06666665, 0.13333337, 0.20000003, 0.2666667, 0.33333337),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("vfx1:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9, -74)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("vfx1:skew")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("vfx1:z_index")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("vfx2:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wx2a3"]
 _data = {
 &"RESET": SubResource("Animation_td8ro"),
@@ -3640,6 +3777,7 @@ _data = {
 &"steiner": SubResource("Animation_crlev"),
 &"stellar_circle": SubResource("Animation_1ihmv"),
 &"thievery": SubResource("Animation_i6fir"),
+&"throw": SubResource("Animation_yuer7"),
 &"tidal_flame": SubResource("Animation_csu58"),
 &"vivi": SubResource("Animation_cv3ei")
 }
