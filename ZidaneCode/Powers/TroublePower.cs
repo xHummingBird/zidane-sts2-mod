@@ -126,7 +126,7 @@ public class TroublePower : ZidanePower
         if (dealer.Player.GetRelic<TheaterTicket>() != null)
             bonus += 0.25m;
 
-        if (cardPlay?.Card is Vortex)
+        if (cardSource is Vortex)
             bonus += 0.50m;
 
         return 1m + bonus;
