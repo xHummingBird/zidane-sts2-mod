@@ -2,7 +2,7 @@
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using Zidane.ZidaneCode.Powers;
+using Zidane.ZidaneCode.Relics;
 
 namespace Zidane.ZidaneCode.Mechanics;
 
@@ -26,9 +26,14 @@ public class GilVar : DynamicVar
         if (card.Owner == null)
             return;
 
-        int agility =
-            card.Owner.Creature.GetPowerAmount<AgilityPower>();
+        var relic =
+            card.Owner.GetRelic<ZidaneRelicBase>();
 
-        PreviewValue = BaseValue + agility;
+        if (relic == null)
+            return;
+
+        PreviewValue =
+            relic.GetStealAmount(
+                (int)BaseValue);
     }
 }

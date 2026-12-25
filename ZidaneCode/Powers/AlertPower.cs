@@ -29,7 +29,7 @@ public class AlertPower : ZidanePower
         if (cardPlay.Card.Owner != Owner.Player)
             return;
 
-        if (cardPlay.Card is not IStealCard)
+        if (cardPlay.Card is not IThieveryCard)
             return;
 
         Flash();

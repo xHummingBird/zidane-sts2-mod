@@ -38,6 +38,7 @@ public class Hoard()
         CardPlay play)
     {
         await ZidaneStealAnimations.Steal(
+            choiceContext,
             this,
             play,
             DynamicVars["Gil"].IntValue);

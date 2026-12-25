@@ -94,7 +94,7 @@
   "ZIDANE-MASTER_THIEF.description": "The first time you play a [gold]Steal[/gold] card each turn, gain {energyPrefix:energyIcons(1)}.",
 
   "ZIDANE-ALERT.title": "Alert",
-  "ZIDANE-ALERT.description": "Whenever you play a [gold]Steal[/gold] card, gain {AlertPower:diff()} [gold]Block[/gold].",
+  "ZIDANE-ALERT.description": "Whenever you play a [gold]Thief Skill[/gold], gain {AlertPower:diff()} [gold]Block[/gold].",
 
   "ZIDANE-LEVEL_UP.title": "Level Up",
   "ZIDANE-LEVEL_UP.description": "Increase your [gold]Critical[/gold] Damage by [blue]25%[/blue].",
@@ -206,7 +206,7 @@
   "ZIDANE-STEAL_GIL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
 
   "ZIDANE-SYPHON_ARMOR.title": "Syphon Armor",
-  "ZIDANE-SYPHON_ARMOR.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain {Block:diff()} [gold]Block[/gold].\nIf the enemy has [gold]Block[/gold], reduce it by the same amount.",
+  "ZIDANE-SYPHON_ARMOR.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nGain [gold]Block[/gold] equal to 10% of {GilIcon} stolen.\nIf the enemy has [gold]Block[/gold], reduce it by the same amount.",
 
   "ZIDANE-THIEFS_PLOY.title": "Thief's Ploy",
   "ZIDANE-THIEFS_PLOY.description": "Double the amount of {GilIcon} stolen for {ThiefsPloyPower:diff()} turns.",

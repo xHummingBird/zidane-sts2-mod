@@ -40,6 +40,7 @@ public class Pilfer()
             amount *= 2;
 
         await ZidaneStealAnimations.Steal(
+            choiceContext,
             this,
             play,
             amount);

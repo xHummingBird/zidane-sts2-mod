@@ -45,9 +45,11 @@ public abstract class ZidaneRelicBase : ZidaneRelic
 
     [SavedProperty]
     public int StoredGil { get; internal set; }
-
+    
     public event Action? GilChanged;
     public event Action? CriticalChanged;
+
+    public int GilForReward;
 
     public override bool ShowCounter =>
         CombatManager.Instance.IsInProgress;
@@ -460,6 +462,10 @@ public abstract class ZidaneRelicBase : ZidaneRelic
     public override async Task AfterCombatVictory(CombatRoom room)
     {
         Creature? creature = Owner?.Creature;
+        
+        GilForReward = StoredGil;
+        
+        SetGil(0);
     
         if (creature == null)
             return;
@@ -503,7 +509,7 @@ public abstract class ZidaneRelicBase : ZidaneRelic
         conversionRate += bonusPercent / 100m;
 
         int gold = (int)Math.Floor(
-            StoredGil * conversionRate);
+            GilForReward * conversionRate);
         
         if (gold <= 0)
             return false;

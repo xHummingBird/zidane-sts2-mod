@@ -24,8 +24,7 @@ public class SyphonArmor()
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new GilVar(30),
-        new BlockVar(7, ValueProp.Move)
+        new GilVar(50),
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -39,6 +38,7 @@ public class SyphonArmor()
         CardPlay play)
     {
         await ZidaneStealAnimations.Steal(
+            choiceContext,
             this,
             play,
             DynamicVars["Gil"].IntValue);
@@ -46,9 +46,9 @@ public class SyphonArmor()
         if (play.Target == null)
             return;
 
-        decimal blockAmount = DynamicVars.Block.PreviewValue;
+        decimal blockAmount = DynamicVars["Gil"].BaseValue/10;
 
-        await CommonActions.CardBlock(this, play);
+        await CreatureCmd.GainBlock(Owner.Creature, blockAmount, ValueProp.Unpowered, play);
 
         if (play.Target.Block > 0)
         {
@@ -62,7 +62,6 @@ public class SyphonArmor()
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Gil"].UpgradeValueBy(20);
-        DynamicVars.Block.UpgradeValueBy(3);
+        DynamicVars["Gil"].UpgradeValueBy(30);
     }
 }

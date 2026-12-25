@@ -40,6 +40,7 @@ public class BorrowedTime()
         CardPlay play)
     {
         await ZidaneStealAnimations.Steal(
+            choiceContext,
             this,
             play,
             DynamicVars["Gil"].IntValue);

@@ -9,7 +9,7 @@
   "ZIDANE_TRANCE.description": "At 100 [purple]Trance[/purple], transform for 3 turns. \nDuring [purple]Trance[/purple], [gold]Thief Skills[/gold] activate their [purple]Dyne[/purple] counterparts, and all Attacks have 100% [gold]Critical[/gold] chance.\nGain 3 [purple]Trance[/purple] at the start of each turn and when dealing [gold]Critical[/gold] damage.\nGain 5 [purple]Trance[/purple] whenever you play an Attack, [gold]Steal[/gold], or [gold]Thievery[/gold] card.",
 
   "ZIDANE_STEAL.title": "Steal",
-  "ZIDANE_STEAL.description": "Gain 5 [purple]Trance[/purple] when played. Increase [gold]Gil[/gold] stolen by your [green]Agility[/green].",
+  "ZIDANE_STEAL.description": "Gain 5 [purple]Trance[/purple] when played. Deal fixed damage equal to 10% of [gold]Gil[/gold] stolen. Increase [gold]Gil[/gold] stolen by your [green]Agility[/green].",
 
   "ZIDANE_THIEF_SKILL.title": "Thief Skill",
   "ZIDANE_THIEF_SKILL.description": "Gain 5 [purple]Trance[/purple] when played.\nDuring [purple]Trance[/purple], your first Thief Skill each turn is played as its [purple]Dyne[/purple] counterpart."

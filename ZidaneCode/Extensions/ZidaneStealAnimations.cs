@@ -2,6 +2,8 @@ using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Cards;
 
 namespace Zidane.ZidaneCode.Extensions;
@@ -9,6 +11,7 @@ namespace Zidane.ZidaneCode.Extensions;
 public static class ZidaneStealAnimations
 {
     public static async Task Steal(
+        PlayerChoiceContext choiceContext,
         ZidaneCard card,
         CardPlay play,
         int gilAmount)
@@ -59,13 +62,12 @@ public static class ZidaneStealAnimations
             0.7f);
 
         // ENEMY HIT REACTION
-        await CreatureCmd.TriggerAnim(
-            target,
-            "Hit",
-            0f);
+        var relic =
+            card.Owner.GetRelic<Relics.ZidaneRelicBase>();
 
-        if (target.Monster?.HasHurtSfx == true)
-            SfxCmd.Play(target.Monster.HurtSfx);
+        int actualGil =
+            relic?.GetStealAmount(gilAmount) ?? gilAmount;
+        await CreatureCmd.Damage(choiceContext, target, actualGil/10, ValueProp.Unpowered, card, play);
 
         // STEAL GIL
         card.Owner

@@ -38,6 +38,7 @@ public class Pickpocket()
     {
         // Steal Gil using the shared animation.
         await ZidaneStealAnimations.Steal(
+            choiceContext,
             this,
             play,
             DynamicVars["Gil"].IntValue);

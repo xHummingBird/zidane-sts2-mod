@@ -24,8 +24,8 @@
   "ZIDANE-MASTER_THIEF_POWER.smartDescription": "The first time you play a [gold]Steal[/gold] card each turn, gain {Amount} {energyPrefix:energyIcons(1)}.",
 
   "ZIDANE-ALERT_POWER.title": "Alert",
-  "ZIDANE-ALERT_POWER.description": "Whenever you play a [gold]Steal[/gold] card, gain [blue]4[/blue] [gold]Block[/gold].",
-  "ZIDANE-ALERT_POWER.smartDescription": "Whenever you play a [gold]Steal[/gold] card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "ZIDANE-ALERT_POWER.description": "Whenever you play a [gold]Thief Skill[/gold] card, gain [blue]4[/blue] [gold]Block[/gold].",
+  "ZIDANE-ALERT_POWER.smartDescription": "Whenever you play a [gold]Thief Skill[/gold] card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
 
   "ZIDANE-LEVEL_UP_POWER.title": "Level Up",
   "ZIDANE-LEVEL_UP_POWER.description": "Increases [gold]Critical[/gold] Damage.",

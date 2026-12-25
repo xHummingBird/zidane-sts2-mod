@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 using Zidane.ZidaneCode.Extensions;
 using Zidane.ZidaneCode.Mechanics;
 using Zidane.ZidaneCode.Relics;
@@ -82,20 +83,18 @@ public class Poach()
                 "res://Zidane/sfx/steal.wav",
                 0.7f);
 
+            decimal gilPerEnemy =
+                relic?.GetStealAmount(
+                    (int)DynamicVars["Gil"].BaseValue) ?? 0;
+            
             // COIN VFX AND HIT REACTIONS
             foreach (var enemy in enemies)
             {
                 VfxCmd.PlayOnCreatureCenter(
                     enemy,
                     VfxCmd.coinExplosionRegularPath);
-
-                await CreatureCmd.TriggerAnim(
-                    enemy,
-                    "Hit",
-                    0f);
-
-                if (enemy.Monster?.HasHurtSfx == true)
-                    SfxCmd.Play(enemy.Monster.HurtSfx);
+                
+                await CreatureCmd.Damage(choiceContext, enemy, gilPerEnemy/10, ValueProp.Unpowered, this, play);
             }
 
             // STEAL GIL
@@ -113,6 +112,14 @@ public class Poach()
         else
         {
             relic?.StealGil(gilAmount*enemies.Count);
+            foreach (var enemy in enemies)
+            {
+                VfxCmd.PlayOnCreatureCenter(
+                    enemy,
+                    VfxCmd.coinExplosionRegularPath);
+                
+                await CreatureCmd.Damage(choiceContext, enemy, DynamicVars["Gil"].BaseValue/10, ValueProp.Unpowered, this, play);
+            }
         }
     }
 
