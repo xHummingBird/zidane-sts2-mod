@@ -133,7 +133,7 @@
   "ZIDANE-MUG.description": "Deal {Damage:diff()} damage.\n[gold]Steal[/gold] {Gil:diff()} {GilIcon}.",
 
   "ZIDANE-SOUL_STEAL.title": "Soul Steal",
-  "ZIDANE-SOUL_STEAL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nDeal {Damage:diff()} damage.\nHeal HP equal to damage dealt.",
+  "ZIDANE-SOUL_STEAL.description": "[gold]Steal[/gold] {Gil:diff()} {GilIcon}.\nHeal HP equal to 10% of {GilIcon} stolen.",
 
   "ZIDANE-SWIPE.title": "Swipe",
   "ZIDANE-SWIPE.description": "Deal {Damage:diff()} damage.\nGain [gold]Block[/gold] equal to damage dealt.",
