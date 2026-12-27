@@ -18,6 +18,8 @@ public abstract partial class ZidaneResourceDisplay : Control
     protected abstract string TexturePath { get; }
     protected abstract Vector2 DisplayPosition { get; }
     protected abstract IHoverTip HoverTip { get; }
+    
+    private string? _lastTexturePath;
 
     protected virtual Vector2 LabelOffset => new(1f, 10f);
     protected virtual Vector2 TipOffset => new(-10f, -550f);
@@ -156,14 +158,32 @@ public abstract partial class ZidaneResourceDisplay : Control
 
         _display.MouseFilter = MouseFilterEnum.Stop;
 
-        _overlay.Texture =
-            GD.Load<Texture2D>(TexturePath);
+        UpdateTexture();
 
         _overlay.Visible = true;
         _overlay.MouseFilter = MouseFilterEnum.Ignore;
 
         _display.MouseEntered += OnHovered;
         _display.MouseExited += OnUnhovered;
+    }
+    
+    private void UpdateTexture()
+    {
+        if (_overlay == null)
+            return;
+
+        string path = TexturePath;
+
+        if (path == _lastTexturePath)
+            return;
+
+        Texture2D? texture = GD.Load<Texture2D>(path);
+
+        if (texture == null)
+            return;
+
+        _overlay.Texture = texture;
+        _lastTexturePath = path;
     }
 
     private void ConfigureLabel()
@@ -319,6 +339,7 @@ public abstract partial class ZidaneResourceDisplay : Control
 
     public override void _Process(double delta)
     {
+        UpdateTexture();
         UpdateDisplay();
         RenderTipValues();
     }
@@ -392,7 +413,8 @@ public abstract partial class ZidaneResourceDisplay : Control
         }
 
         ForgetTip();
-
+        
+        _lastTexturePath = null;
         Player = null;
         Relic = null;
 
