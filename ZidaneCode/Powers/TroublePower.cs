@@ -33,17 +33,19 @@ public class TroublePower : ZidanePower
         Creature? dealer,
         CardModel? cardSource)
     {
+        _otherEnemies.Clear();
+
         if (target != Owner)
             return Task.CompletedTask;
 
         if (!props.IsPoweredAttack())
             return Task.CompletedTask;
 
-        _otherEnemies = CombatState
-            .GetTeammatesOf(target)
-            .Where(enemy =>
-                enemy != target &&
-                enemy.IsHittable)
+        _otherEnemies = CombatState.Creatures
+            .Where(creature =>
+                creature.Monster != null &&
+                creature != target &&
+                creature.IsHittable)
             .ToList();
 
         return Task.CompletedTask;

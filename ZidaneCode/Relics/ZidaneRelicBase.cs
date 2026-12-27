@@ -445,14 +445,18 @@ public abstract class ZidaneRelicBase : ZidaneRelic
             card);
     }
     
-    public override Task AfterPlayerTurnStart(
+    public override async Task AfterPlayerTurnStart(
         PlayerChoiceContext choiceContext,
         Player player)
     {
         if (player == Owner)
             TranceManager.GainTrance(Owner, 3);
-
-        return Task.CompletedTask;
+        
+        await TranceManager.CheckTranceReady(
+            Owner.Creature,
+            choiceContext,
+            Owner.Creature,
+            null);
     }
 
     // =============================================================
