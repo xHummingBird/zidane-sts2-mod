@@ -20,6 +20,8 @@ public abstract partial class ZidaneResourceDisplay : Control
     protected abstract IHoverTip HoverTip { get; }
     
     private string? _lastTexturePath;
+    
+    protected virtual bool ShouldHideLabel => false;
 
     protected virtual Vector2 LabelOffset => new(1f, 10f);
     protected virtual Vector2 TipOffset => new(-10f, -550f);
@@ -355,6 +357,8 @@ public abstract partial class ZidaneResourceDisplay : Control
                 .FirstOrDefault();
 
         decimal value = GetValue();
+        
+        _label.Visible = !ShouldHideLabel;
 
         if (value == _lastValue)
             return;

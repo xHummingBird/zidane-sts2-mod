@@ -14,6 +14,9 @@ public partial class TranceDisplay : ZidaneResourceDisplay
         Player?.Creature.HasPower<TrancePower>() == true
             ? "res://Zidane/images/charui/trance_full.png"
             : "res://Zidane/images/charui/trance_ui.png";
+    
+    protected override bool ShouldHideLabel =>
+        Player?.Creature.HasPower<TrancePower>() == true;
 
     protected override Vector2 DisplayPosition =>
         new(-50f, -50f);
