@@ -43,7 +43,7 @@ public class TroublePower : ZidanePower
 
         _otherEnemies = CombatState.Creatures
             .Where(creature =>
-                creature.Monster != null &&
+                creature.Side == CombatSide.Enemy &&
                 creature != target &&
                 creature.IsHittable)
             .ToList();
