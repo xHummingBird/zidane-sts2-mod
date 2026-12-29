@@ -23,7 +23,9 @@ public class TroublePower : ZidanePower
     public override PowerStackType StackType =>
         PowerStackType.Counter;
 
-    private List<Creature> _otherEnemies = new();
+    // Lethal hits skip AfterDamageReceived, so the amount is cached from AfterCurrentHpChanged.
+    private bool _hitIsPowered;
+    private decimal _pendingDeathDamage;
 
     public override Task BeforeDamageReceived(
         PlayerChoiceContext choiceContext,
@@ -33,21 +35,7 @@ public class TroublePower : ZidanePower
         Creature? dealer,
         CardModel? cardSource)
     {
-        _otherEnemies.Clear();
-
-        if (target != Owner)
-            return Task.CompletedTask;
-
-        if (!props.IsPoweredAttack())
-            return Task.CompletedTask;
-
-        _otherEnemies = CombatState.Creatures
-            .Where(creature =>
-                creature.Side == target.Side &&
-                creature != target &&
-                creature.IsHittable)
-            .ToList();
-
+        _hitIsPowered = target == Owner && props.IsPoweredAttack();
         return Task.CompletedTask;
     }
 
@@ -59,36 +47,54 @@ public class TroublePower : ZidanePower
         Creature? dealer,
         CardModel? cardSource)
     {
-        if (target != Owner)
+        if (target != Owner || result.UnblockedDamage <= 0 || !props.IsPoweredAttack())
             return;
 
-        if (result.UnblockedDamage <= 0)
+        await SpreadDamage(target, choiceContext, result.UnblockedDamage);
+    }
+
+    public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
+    {
+        if (creature == Owner && delta < 0)
+        {
+            _pendingDeathDamage = _hitIsPowered ? -delta : 0m;
+            _hitIsPowered = false;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public override async Task BeforeDeath(Creature target)
+    {
+        if (target != Owner || _pendingDeathDamage <= 0)
             return;
 
-        if (!props.IsPoweredAttack())
-            return;
+        var amount = _pendingDeathDamage;
+        _pendingDeathDamage = 0m;
 
-        var otherEnemies = _otherEnemies.ToList();
+        await SpreadDamage(target, new ThrowingPlayerChoiceContext(), amount);
+    }
 
-        _otherEnemies.Clear();
+    private async Task SpreadDamage(Creature target, PlayerChoiceContext choiceContext, decimal amount)
+    {
+        var otherEnemies = CombatState.Creatures
+            .Where(creature =>
+                creature.Side == target.Side &&
+                creature != target &&
+                creature.IsHittable)
+            .ToList();
 
         if (otherEnemies.Count == 0)
             return;
 
         Flash();
 
-        foreach (var enemy in otherEnemies)
+        foreach (var otherEnemy in otherEnemies)
         {
-            if (!enemy.IsHittable)
+            if (!otherEnemy.IsHittable)
                 continue;
 
-            await CreatureCmd.Damage(
-                choiceContext,
-                enemy,
-                result.UnblockedDamage,
-                ValueProp.Unpowered,
-                null,
-                null);
+            await CreatureCmd.Damage(choiceContext, otherEnemy, amount, ValueProp.Unpowered, null, null);
         }
     }
 
