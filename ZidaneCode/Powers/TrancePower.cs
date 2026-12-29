@@ -136,7 +136,7 @@ public class TrancePower : ZidanePower
     public override async Task AfterRemoved(Creature oldOwner)
     {
         TranceManager.Reset(oldOwner.Player);
-        
+
         if (oldOwner.Player?.Character is Character.Zidane zidane)
         {
             zidane.PlayAnimation(
@@ -144,7 +144,7 @@ public class TrancePower : ZidanePower
                 "idle");
         }
 
-        var reverseGaiaCards = oldOwner.Player.PlayerCombatState?
+        var reverseGaiaCards = oldOwner.Player?.PlayerCombatState?
             .AllCards
             .OfType<ReverseGaia>()
             .Where(card => card.Pile?.Type != PileType.Exhaust)
@@ -156,10 +156,8 @@ public class TrancePower : ZidanePower
         foreach (var card in reverseGaiaCards)
         {
             await CardCmd.Exhaust(
-                null,
+                new ThrowingPlayerChoiceContext(),
                 card);
         }
-        
-        
     }
 }
