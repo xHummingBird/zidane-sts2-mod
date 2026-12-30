@@ -35,9 +35,8 @@ public class Annoy()
         Owner?.Creature.HasPower<TrancePower>() == true &&
         !HasPlayedDyneThisTurn;
 
-    private bool IsOnlyEnemy =>
-        CombatState?.Creatures.Count(
-            c => c.Monster != null && c.IsAlive) == 1;
+    private bool IsOnlyEnemy => CombatState.HittableEnemies.Count() == 1;
+        
 
     protected override bool ShouldGlowGoldInternal =>
         CanActivateDyne || IsOnlyEnemy;
