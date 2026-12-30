@@ -41,9 +41,7 @@ public class Poach()
 
         int gilAmount = DynamicVars["Gil"].IntValue;
 
-        var enemies = CombatState.Creatures
-            .Where(c => c.Monster != null && c.IsAlive)
-            .ToList();
+        var enemies = CombatState.HittableEnemies;
 
         if (enemies.Count == 0)
             return;
