@@ -27,7 +27,9 @@ public class Trance() : ZidaneCard(0, CardType.Skill,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromCard<ReverseGaia>(Owner.GetRelic<UltimaWeapon>() != null)
+        HoverTipFactory.FromCard<ReverseGaia>(
+            !IsCanonical &&
+            Owner.GetRelic<UltimaWeapon>() != null)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

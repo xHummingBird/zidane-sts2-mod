@@ -57,6 +57,7 @@ public class Thievery()
                 entry.CardPlay.Card is IDyneCard);
 
     private bool CanActivateDyne =>
+        !IsCanonical &&
         Owner?.Creature.HasPower<TrancePower>() == true &&
         !HasPlayedDyneThisTurn;
 

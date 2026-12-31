@@ -29,6 +29,7 @@ public class Flee() : ZidaneCard(1, CardType.Skill,
             : TargetType.Self;
 
     private bool CanActivateDyne =>
+        !IsCanonical &&
         Owner?.Creature.HasPower<TrancePower>() == true &&
         !HasPlayedDyneThisTurn;
 
